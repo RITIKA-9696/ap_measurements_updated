@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Measurement Microphone Sets - CRYSOUND</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Include Script (Header/Footer) -->
+    <script src="../include.js"></script>
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Header/Footer CSS -->
+    <link rel="stylesheet" href="../Header/header.css">
+    <link rel="stylesheet" href="../Footer/footer.css">
+
+    <style>
+        /* Base Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: #ffffff; color: #374151; line-height: 1.6; overflow-x: hidden; }
+        
+        /* Brand Colors */
+        .text-brand { color: #120A4B; }
+        .bg-brand { background-color: #120A4B; }
+        .hover-bg-brand:hover { background-color: #1e1565; }
+        .border-brand { border-color: #120A4B; }
+        
+        /* Top Hero Section */
+        .hero-section { padding: 5rem 0 3rem; }
+        .eyebrow { color: #3b82f6; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.1em; text-transform: uppercase; display: flex; align-items: center; gap: 0.5rem; }
+        .eyebrow-line { width: 30px; height: 2px; background-color: #3b82f6; }
+
+        /* Floating Images Container */
+        .floating-images-container {
+            position: relative;
+            height: 400px;
+            background: #f8f9fa;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .floating-img-wrapper { position: absolute; display: flex; align-items: center; transition: transform 0.3s ease; }
+        .floating-img-wrapper img { height: auto; object-fit: contain; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15)); }
+
+        .img-1 { top: 10%; left: 10%; width: 80%; z-index: 3; transform: rotate(-5deg); }
+        .img-2 { top: 35%; left: 15%; width: 70%; z-index: 2; transform: rotate(2deg); }
+        .img-3 { bottom: 10%; right: 10%; width: 60%; z-index: 1; transform: rotate(-10deg); }
+
+        /* Labels */
+        .img-label {
+            position: absolute;
+            right: -20px;
+            background: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #120A4B;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .label-dot { width: 6px; height: 6px; background: #0ea5e9; border-radius: 50%; }
+
+        /* Stats Row */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            margin-top: 3rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .stat-item { padding: 1.25rem; border-right: 1px solid #e5e7eb; }
+        .stat-item:last-child { border-right: none; }
+        .stat-title { font-size: 1.25rem; font-weight: 700; color: #120A4B; margin-bottom: 0.25rem; }
+        .stat-sub { font-size: 0.8rem; color: #6b7280; }
+
+        /* Sub Nav */
+        .sub-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; padding-bottom: 1rem; border-bottom: 1px solid #e5e7eb; }
+        .sub-nav-links { display: flex; gap: 2rem; font-size: 0.95rem; font-weight: 500; color: #4b5563; }
+        .sub-nav-links a { text-decoration: none; color: inherit; transition: color 0.2s; }
+        .sub-nav-links a:hover { color: #120A4B; }
+
+        /* Compact Cards */
+        .info-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.25rem; /* Compact padding */
+            background: #ffffff;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .info-card:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.05); transform: translateY(-2px); }
+        .info-icon {
+            width: 36px; /* Smaller icon */
+            height: 36px;
+            background: #F3F0FF;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #120A4B;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Table */
+        .app-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .app-table th { background: #120A4B; color: white; padding: 1rem 1.25rem; font-weight: 500; font-size: 0.85rem; }
+        .app-table th:first-child { border-top-left-radius: 8px; }
+        .app-table th:last-child { border-top-right-radius: 8px; text-align: right; }
+        .app-table td { padding: 1rem 1.25rem; border-bottom: 1px solid #f3f4f6; vertical-align: middle; font-size: 0.9rem; }
+        .app-table td:last-child { text-align: right; }
+        .app-table tr:hover { background-color: #fafafa; }
+        .table-img { width: 80px; height: 50px; object-fit: contain; background: #f8f9fa; border-radius: 6px; padding: 4px; }
+
+        /* Inquiry Section */
+        .inquiry-section {
+            background-color: #120A4B;
+            background-image: radial-gradient(circle at 50% 50%, #1e1565 0%, #120A4B 100%);
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .form-input {
+            width: 100%; padding: 0.65rem 1rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.85rem; background: white; outline: none; transition: border 0.2s;
+        }
+        .form-input:focus { border-color: #120A4B; }
+        
+        /* FAQ */
+        .faq-item { border-bottom: 1px solid #e5e7eb; }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; cursor: pointer; font-weight: 500; color: #120A4B; font-size: 1rem; }
+        .faq-answer { display: none; padding-bottom: 1rem; color: #6b7280; font-size: 0.9rem; line-height: 1.6; }
+        .faq-question i { transition: transform 0.3s ease; color: #120A4B; font-size: 0.85rem; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        .faq-item.active .faq-answer { display: block; }
+
+        @media (max-width: 768px) {
+            .floating-images-container { height: 300px; }
+            .stats-container { grid-template-columns: 1fr 1fr; }
+            .stat-item { border-bottom: 1px solid #e5e7eb; }
+            .stat-item:nth-child(even) { border-right: none; }
+            .sub-nav { flex-direction: column; gap: 1rem; align-items: flex-start; }
+            .sub-nav-links { flex-wrap: wrap; gap: 1rem; }
+            .app-table th:nth-child(3), .app-table td:nth-child(3), .app-table th:nth-child(2), .app-table td:nth-child(2) { display: none; }
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+
+    <!-- HEADER INCLUDE -->
+    <div data-include="/Header/header.html"></div>
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section container mx-auto px-4 md:px-8 max-w-7xl">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Left Content -->
+            <div>
+                <div class="eyebrow mb-3">
+                    <span class="eyebrow-line"></span> SENSORS
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold text-brand mb-4 leading-tight">
+                    Measurement <br>Microphone Sets
+                </h1>
+                <p class="text-gray-600 mb-6 text-base leading-relaxed">
+                    IEC 61094 compliant microphones paired with matched preamplifiers. Available in 1/4", 1/2", and 1" sizes for acoustic testing, NVH, and noise measurement.
+                </p>
+                
+                <ul class="space-y-2 mb-6">
+                    <li class="flex items-center gap-3 text-brand font-medium text-sm">
+                        <i class="fas fa-check-circle"></i> Complete set (mic + preamp)
+                    </li>
+                    <li class="flex items-center gap-3 text-brand font-medium text-sm">
+                        <i class="fas fa-check-circle"></i> 10-year limited warranty
+                    </li>
+                </ul>
+
+                <div class="flex flex-wrap gap-3">
+                    <button class="bg-brand text-white px-6 py-2.5 rounded-lg font-semibold hover-bg-brand transition text-sm">Get a Quote</button>
+                    <button class="border-2 border-brand text-brand px-6 py-2.5 rounded-lg font-semibold hover:bg-gray-50 transition text-sm">Compare Models</button>
+                </div>
+            </div>
+
+            <!-- Right Content (Floating Images) -->
+            <div class="floating-images-container">
+                <div class="floating-img-wrapper img-1">
+                    <img src="/Microphones/hero1.webp" alt="1 inch Mic">
+                    <div class="img-label"><span class="label-dot"></span> 1" · 50 mV/Pa</div>
+                </div>
+                <div class="floating-img-wrapper img-2">
+                    <img src="/Microphones/hero2.webp" alt="1/2 inch Mic">
+                    <div class="img-label"><span class="label-dot"></span> 1/2" · 50 mV/Pa</div>
+                </div>
+                <div class="floating-img-wrapper img-3">
+                    <img src="/Microphones/hero3.webp" alt="1/4 inch Mic">
+                    <div class="img-label"><span class="label-dot"></span> 1/4" · up to 90 kHz</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-title">1/4", 1/2", 1"</div>
+                <div class="stat-sub">free-field and pressure-field</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-title">0.14 to 450 mV/Pa</div>
+                <div class="stat-sub">sensitivity</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-title">Up to 90 kHz</div>
+                <div class="stat-sub">frequency response</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-title">Up to 180 dB</div>
+                <div class="stat-sub">high-level set</div>
+            </div>
+        </div>
+
+        <!-- Sub Nav -->
+        <div class="sub-nav">
+            <div class="sub-nav-links">
+                <a href="#how-to-choose">How to choose</a>
+                <a href="#free-field">Free-field</a>
+                <a href="#pressure-field">Pressure-field</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <button class="bg-brand text-white px-5 py-2 rounded-lg font-semibold text-sm hover-bg-brand transition">Get a Quote</button>
+        </div>
+    </section>
+
+    <!-- 2. HOW TO CHOOSE SECTION -->
+    <section id="how-to-choose" class="py-12 bg-white">
+        <div class="container mx-auto px-4 md:px-8 max-w-7xl">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-brand mb-2">How to Choose a Measurement Microphone</h2>
+                <p class="text-gray-600 text-sm">Start with the sound field, then pick the size.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-5">
+                <!-- Card 1 -->
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-volume-up"></i></div>
+                    <h3 class="text-md font-bold text-brand mb-2">Free-field microphones</h3>
+                    <p class="text-gray-600 text-sm mb-3">Pointed at the source in an open sound field.</p>
+                    <a href="#" class="text-brand text-sm font-semibold hover:underline">10 free-field sets</a>
+                </div>
+                <!-- Card 2 -->
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-box"></i></div>
+                    <h3 class="text-md font-bold text-brand mb-2">Pressure-field microphones</h3>
+                    <p class="text-gray-600 text-sm mb-3">For couplers, small cavities, or flush-mounted surfaces.</p>
+                    <a href="#" class="text-brand text-sm font-semibold hover:underline">9 pressure-field sets</a>
+                </div>
+                <!-- Card 3 -->
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-ruler-combined"></i></div>
+                    <h3 class="text-md font-bold text-brand mb-2">1/4", 1/2" or 1"</h3>
+                    <p class="text-gray-600 text-sm mb-3">Smaller for high freq/SPL; larger for lower noise.</p>
+                    <a href="#" class="text-brand text-sm font-semibold hover:underline">See all sizes</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PICK BY APPLICATION (TABLE) -->
+    <section class="py-8 bg-white pb-16">
+        <div class="container mx-auto px-4 md:px-8 max-w-7xl">
+            <h2 class="text-lg font-bold text-brand mb-4">Pick by application</h2>
+            
+            <div class="overflow-x-auto rounded-xl border border-gray-200">
+                <table class="app-table">
+                    <thead>
+                        <tr>
+                            <th>Application and model</th>
+                            <th>Type</th>
+                            <th>Sensitivity</th>
+                            <th>Frequency response</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="flex items-center gap-4">
+                                <img src="/Microphones/app1.webp" class="table-img" alt="Mic">
+                                <div>
+                                    <div class="font-bold text-brand">General acoustic measurement</div>
+                                    <div class="text-xs text-gray-500">CRY3203-S01</div>
+                                </div>
+                            </td>
+                            <td class="text-gray-600">1/2" free-field</td>
+                            <td class="text-gray-600">50 mV/Pa</td>
+                            <td class="text-gray-600">3.15 Hz–20 kHz</td>
+                            <td><button class="border border-brand text-brand px-3 py-1.5 rounded font-medium text-xs hover:bg-gray-50">Get Quote</button></td>
+                        </tr>
+                        <tr>
+                            <td class="flex items-center gap-4">
+                                <img src="/Microphones/app2.webp" class="table-img" alt="Mic">
+                                <div>
+                                    <div class="font-bold text-brand">Low noise</div>
+                                    <div class="text-xs text-gray-500">CRY3261-S02</div>
+                                </div>
+                            </td>
+                            <td class="text-gray-600">1/2" free-field</td>
+                            <td class="text-gray-600">450 mV/Pa</td>
+                            <td class="text-gray-600">10 Hz–16 kHz</td>
+                            <td><button class="border border-brand text-brand px-3 py-1.5 rounded font-medium text-xs hover:bg-gray-50">Get Quote</button></td>
+                        </tr>
+                        <tr>
+                            <td class="flex items-center gap-4">
+                                <img src="/Microphones/app3.webp" class="table-img" alt="Mic">
+                                <div>
+                                    <div class="font-bold text-brand">High sound pressure</div>
+                                    <div class="text-xs text-gray-500">CRY3408-S01</div>
+                                </div>
+                            </td>
+                            <td class="text-gray-600">1/4" pressure-field</td>
+                            <td class="text-gray-600">0.14 mV/Pa</td>
+                            <td class="text-gray-600">10 Hz–20 kHz</td>
+                            <td><button class="border border-brand text-brand px-3 py-1.5 rounded font-medium text-xs hover:bg-gray-50">Get Quote</button></td>
+                        </tr>
+                        <tr>
+                            <td class="flex items-center gap-4">
+                                <img src="/Microphones/app4.webp" class="table-img" alt="Mic">
+                                <div>
+                                    <div class="font-bold text-brand">High frequency</div>
+                                    <div class="text-xs text-gray-500">CRY3403-S01</div>
+                                </div>
+                            </td>
+                            <td class="text-gray-600">1/4" free-field</td>
+                            <td class="text-gray-600">4 mV/Pa</td>
+                            <td class="text-gray-600">4 Hz–90 kHz</td>
+                            <td><button class="border border-brand text-brand px-3 py-1.5 rounded font-medium text-xs hover:bg-gray-50">Get Quote</button></td>
+                        </tr>
+                        <tr>
+                            <td class="flex items-center gap-4">
+                                <img src="/Microphones/app5.webp" class="table-img" alt="Mic">
+                                <div>
+                                    <div class="font-bold text-brand">NVH & outdoor</div>
+                                    <div class="text-xs text-gray-500">CRY3213</div>
+                                </div>
+                            </td>
+                            <td class="text-gray-600">1/2" free-field, IP67</td>
+                            <td class="text-gray-600">50 mV/Pa</td>
+                            <td class="text-gray-600">3.15 Hz–20 kHz</td>
+                            <td><button class="border border-brand text-brand px-3 py-1.5 rounded font-medium text-xs hover:bg-gray-50">Get Quote</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INQUIRY FORM SECTION -->
+    <section class="inquiry-section">
+        <div class="container mx-auto px-4 md:px-8 max-w-7xl">
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                
+                <div class="text-white">
+                    <h2 class="text-2xl font-bold mb-3">Not sure which model fits?</h2>
+                    <p class="text-gray-300 mb-6 text-sm">Tell us your application and our engineers will recommend a configuration.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-7 h-7 rounded-full border border-blue-400 text-blue-400 flex items-center justify-center font-bold text-xs">1</div>
+                            <span class="text-gray-200 text-sm">Tell us what you want to measure</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-7 h-7 rounded-full border border-blue-400 text-blue-400 flex items-center justify-center font-bold text-xs">2</div>
+                            <span class="text-gray-200 text-sm">Engineer recommends a microphone set</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-7 h-7 rounded-full border border-blue-400 text-blue-400 flex items-center justify-center font-bold text-xs">3</div>
+                            <span class="text-gray-200 text-sm">Receive quotation by email</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-2xl">
+                    <form>
+                        <div class="grid grid-cols-2 gap-3 mb-3">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Name</label>
+                                <input type="text" class="form-input" placeholder="">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Work email</label>
+                                <input type="email" class="form-input" placeholder="">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-3 mb-3">
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Company</label>
+                                <input type="text" class="form-input" placeholder="">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">Model of interest</label>
+                                <select class="form-input bg-white">
+                                    <option>Not sure yet</option>
+                                    <option>CRY3203-S01</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="block text-xs font-medium text-gray-700 mb-1">What to measure?</label>
+                            <select class="form-input bg-white">
+                                <option>Select an application</option>
+                                <option>Acoustic testing</option>
+                                <option>NVH</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Message <span class="text-gray-400 font-normal">(optional)</span></label>
+                            <textarea class="form-input" rows="2" placeholder="Sound field, level, quantity..."></textarea>
+                        </div>
+
+                        <button type="button" class="w-full bg-brand text-white font-bold py-2.5 rounded-lg hover-bg-brand transition text-sm">Send Inquiry</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FAQ SECTION -->
+    <section id="faq" class="py-12 bg-white">
+        <div class="container mx-auto px-4 md:px-8 max-w-7xl">
+            <h2 class="text-xl font-bold text-brand mb-6">Measurement Microphone FAQ</h2>
+            
+            <div class="max-w-4xl border-t border-gray-200">
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>What is a measurement microphone set?</span>
+                        <i class="fas fa-chevron-up"></i>
+                    </div>
+                    <div class="faq-answer">
+                        A microphone paired with a matched preamplifier. CRYSOUND sets use IEC 61094 compliant mics in 1/4", 1/2", and 1" sizes.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Free-field or pressure-field: which one?</span>
+                        <i class="fas fa-chevron-up"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Free-field for open sound fields pointed at the source. Pressure-field for couplers, small cavities, or flush-mounted surfaces.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Which size should I choose?</span>
+                        <i class="fas fa-chevron-up"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Smaller sizes reach higher frequencies and SPL; larger sizes have lower noise. E.g., 1/4" for 90 kHz, 1/2" for low-noise.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Which sets measure very high SPL?</span>
+                        <i class="fas fa-chevron-up"></i>
+                    </div>
+                    <div class="faq-answer">
+                        The 1/4" pressure-field CRY3408-S01 measures up to 180 dB, and the CRY3404-S01 up to 175 dB.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER INCLUDE -->
+    <div data-include="/Footer/footer.html"></div>
+
+    <!-- JavaScript for FAQ -->
+    <script>
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const answer = element.nextElementSibling;
+            const isActive = item.classList.contains('active');
+
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+                faq.querySelector('.faq-answer').style.display = 'none';
+            });
+
+            if (!isActive) {
+                item.classList.add('active');
+                answer.style.display = 'block';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const firstFaq = document.querySelector('.faq-item');
+            if(firstFaq) {
+                firstFaq.classList.add('active');
+                firstFaq.querySelector('.faq-answer').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>

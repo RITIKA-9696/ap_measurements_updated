@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png">
+<link rel="manifest" href="/favicon_io/site.webmanifest">
+    <title>Product Details - Sensor Catalog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./include.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./Header/header.css">
+    <link rel="stylesheet" href="./Footer/footer.css">
+</head>
+ <style>
+        
+        
+        /* Animated orange square boxes */
+        .background-boxes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .box {
+            position: absolute;
+            border: 2px solid rgba(209, 98, 8, 0.511); /* Orange-500 with transparency */
+            border-radius: 4px;
+            pointer-events: none;
+        }
+        
+        /* Box animations */
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, -30px) rotate(180deg); }
+        }
+        
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-40px, 20px) rotate(-180deg); }
+        }
+        
+        @keyframes float3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, 40px) scale(1.2); }
+        }
+        
+        @keyframes float4 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, -40px) rotate(90deg); }
+        }
+        
+        @keyframes float5 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, -20px) scale(0.8); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.4; }
+        }
+        
+        /* Custom animations for content */
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        .slide-up {
+            animation: slideUp 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        .slide-left {
+            animation: slideLeft 1s ease-out forwards;
+            opacity: 0;
+        }
+
+      .slide-right {
+    animation: slideRight 1s ease-out forwards;
+    opacity: 0;
+}
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Feature dropdown animation */
+        .lawyer-feature-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.3s ease;
+        }
+
+        .lawyer-feature-content.open {
+            padding: 25px;
+            max-height: 500px;
+        }
+
+        .lawyer-feature-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .lawyer-feature-arrow.open {
+            transform: rotate(180deg);
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Adjust text colors for dark background */
+        .text-gray-800 {
+            color: #e6f1ff;
+        }
+        
+        .text-gray-600 {
+            color: #a8b2d1;
+        }
+        
+        .text-gray-900 {
+            color: #ffffff;
+        }
+        
+        /* Section backgrounds */
+        .bg-gray-50 {
+            background-color: #112240;
+        }
+        
+        .bg-white {
+            background-color: #112240;
+            border: 1px solid #233554;
+        }
+        
+        .bg-gray-900 {
+            background-color: #0a192f;
+            border-top: 1px solid #233554;
+            border-bottom: 1px solid #233554;
+        }
+        
+        /* Table adjustments */
+        table tbody tr:hover {
+            background-color: #1a2d4d !important;
+        }
+        
+        .divide-gray-200 > * + * {
+            border-color: #233554;
+        }
+        
+        /* Card hover effects */
+        .hover\\:shadow-lg:hover {
+            box-shadow: 0 10px 25px rgba(251, 146, 60, 0.15) !important;
+        }
+        
+        .shadow-md {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3) !important;
+        }
+    </style>
+<body class="mt-32 min-h-screen">
+
+    <!-- Animated Background Boxes -->
+    <div class="background-boxes">
+        <!-- Orange square boxes with different sizes and animations -->
+        <div class="box box-1" style="width: 80px; height: 80px; top: 10%; left: 5%; animation: float1 20s infinite ease-in-out, pulse 8s infinite;"></div>
+        <div class="box box-2" style="width: 120px; height: 120px; top: 30%; right: 10%; animation: float2 25s infinite ease-in-out, pulse 10s infinite 1s;"></div>
+        <div class="box box-3" style="width: 60px; height: 60px; bottom: 20%; left: 15%; animation: float3 18s infinite ease-in-out, pulse 7s infinite 2s;"></div>
+        <div class="box box-4" style="width: 100px; height: 100px; top: 15%; right: 20%; animation: float4 22s infinite ease-in-out, pulse 9s infinite 0.5s;"></div>
+        <div class="box box-5" style="width: 70px; height: 70px; bottom: 30%; right: 5%; animation: float5 30s infinite ease-in-out, pulse 12s infinite 1.5s;"></div>
+        <div class="box box-6" style="width: 90px; height: 90px; top: 60%; left: 5%; animation: float1 24s infinite ease-in-out reverse, pulse 11s infinite 0.8s;"></div>
+        <div class="box box-7" style="width: 110px; height: 110px; bottom: 10%; right: 20%; animation: float2 28s infinite ease-in-out, pulse 13s infinite 2.5s;"></div>
+        <div class="box box-8" style="width: 50px; height: 50px; top: 40%; left: 20%; animation: float3 16s infinite ease-in-out, pulse 6s infinite 3s;"></div>
+        <div class="box box-9" style="width: 130px; height: 130px; bottom: 40%; left: 30%; animation: float4 32s infinite ease-in-out, pulse 14s infinite 0.3s;"></div>
+        <div class="box box-10" style="width: 85px; height: 85px; top: 70%; right: 15%; animation: float5 26s infinite ease-in-out, pulse 15s infinite 1.8s;"></div>
+    </div>
+    <!-- header -->
+    <div data-include="./Header/header.html"></div>
+    
+    <!-- Back Link -->
+    <div class="shadow-sm mb-8">
+        <div class="max-w-4xl mx-auto px-5">
+            <a href="accelerometer.html" class="inline-flex items-center text-blue-500 hover:text-blue-700 font-medium transition-colors ml-4 lg:ml-0">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Catalog
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="max-w-4xl mx-auto px-5">
+        <!-- Product Detail Container -->
+        <div class="flex flex-col lg:flex-row gap-8 mb-8">
+            <!-- Left Side: Product Image -->
+            <div class="lg:w-2/5">
+                <div class="bg-[#F4F4F4] rounded-lg shadow-md p-6 flex items-center justify-center h-64 lg:h-80">
+                    <div id="product-image-container" class="w-full h-full flex items-center justify-center">
+                        <!-- Image will be loaded dynamically -->
+                        <div class="w-full h-full bg-gray-100 rounded flex items-center justify-center">
+                            <i class="fas fa-microchip text-3xl text-blue-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Product Information -->
+            <div class="lg:w-3/5">
+                <div class="mb-4">
+                    <span id="product-category" class="inline-block bg-blue-50 text-blue-500 px-3 py-1 rounded-full text-sm font-medium">
+                        LOADING...
+                    </span>
+                </div>
+                
+                <div id="product-code" class="text-2xl lg:text-3xl font-bold text-gray-700 mb-2">
+                    LOADING...
+                </div>
+                
+                <h1 id="product-name" class="text-xl lg:text-xl font-bold text-gray-700 mb-6">
+                    Loading Product...
+                </h1>
+                
+                <div id="product-highlights" class="mb-6">
+                    <!-- Highlights will be loaded dynamically -->
+                    <div class="flex items-center mb-3">
+                        <div class="text-blue-500 mr-3 w-5">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                        <div class="text-gray-600">
+                            Loading...
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-gray-600">
+                    <strong class="text-gray-800">SKU:</strong> <span id="product-sku">LOADING...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs Section: Description, Specifications, Downloads -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <!-- Tabs Navigation -->
+            <div class="flex border-b border-gray-200 mb-6">
+                <button data-tab="description" class="tab-button px-6 py-3 font-semibold text-gray-500 hover:text-blue-500 border-b-2 border-transparent hover:border-blue-500 transition-all focus:outline-none active">
+                    Description
+                </button>
+                <button data-tab="specifications" class="tab-button px-6 py-3 font-semibold text-gray-500 hover:text-blue-500 border-b-2 border-transparent hover:border-blue-500 transition-all focus:outline-none">
+                    Specifications
+                </button>
+                <!-- <button data-tab="downloads" class="tab-button px-6 py-3 font-semibold text-gray-500 hover:text-blue-500 border-b-2 border-transparent hover:border-blue-500 transition-all focus:outline-none">
+                    Downloads
+                </button> -->
+            </div>
+            
+            <!-- Tab Contents -->
+            <div class="tab-contents">
+                <!-- Description Tab Content -->
+                <div id="description-content" class="tab-content active">
+                    <div id="description-text" class="text-gray-600 leading-relaxed">
+                        <p><strong>Loading description...</strong></p>
+                    </div>
+                </div>
+                
+                <!-- Specifications Tab Content -->
+                <div id="specifications-content" class="tab-content hidden">
+                    <table class="w-full" id="specifications-table">
+                        <!-- Specifications will be loaded dynamically -->
+                        <tr class="border-b border-gray-200">
+                            <td class="py-3 pr-4 font-semibold text-gray-800 w-2/5">Loading...</td>
+                            <td class="py-3 text-gray-600">...</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <!-- Downloads Tab Content -->
+                <!-- <div id="downloads-content" class="tab-content hidden">
+                    <div class="text-center py-8">
+                        <a href="#" id="download-brochure" class="inline-flex items-center bg-blue-500 hover:bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg shadow-md hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300 focus:outline-none">
+                            <i class="fas fa-file-pdf mr-3"></i> Download Datasheet (PDF)
+                        </a>
+                        <p class="mt-4 text-gray-500" id="datasheet-name">Datasheet: Loading...</p>
+                        <p class="mt-2 text-gray-500">
+                            <a href="#" target="_blank" id="manufacturer-link" class="text-blue-500 hover:text-blue-700">
+                                Additional Information on Manufacturer Website
+                            </a>
+                        </p>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+
+        <!-- Related Products Section -->
+        <div class="mb-12">
+            <h2 class="text-xl lg:text-2xl font-bold text-gray-800 mb-6 pb-2 border-b border-gray-200">
+                Related Products
+            </h2>
+            <div id="related-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Related products will be loaded here -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 text-center p-8">
+                    <i class="fas fa-spinner fa-spin text-3xl text-blue-500 mb-4"></i>
+                    <p class="text-sm text-gray-600">Loading related products...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <div data-include="./Footer/footer.html"></div>
+
+    <script>
+        // Import the product data from the index page structure
+        // This is the same data structure used in index.html
+       const productData = {
+    "general-purpose": [
+        { 
+            code: "B02BG2", 
+            name: "Base-Isolated IEPE Accelerometer", 
+            type: "Uniaxial", 
+            category: "General Purpose", 
+            img: "./assets/accelerometer/B02BG2.png.png", 
+            sensitivity: "10mV/g", 
+            range: "±500g",
+            frequency: "1-8k Hz",
+            tempRange: "-50~120°C",
+            connector: "Side",
+            mount: "10-32/M5 Female"
+        },
+        { 
+            code: "B06BG2", 
+            name: "General Purpose Sensor", 
+            type: "Standard Model", 
+            category: "General Purpose", 
+            img: "./assets/accelerometer/B06BG2.png.webp", 
+            sensitivity: "100mV/g",
+            range: "±50g",
+            frequency: "1-7k Hz",
+            tempRange: "-50~120°C",
+            connector: "Side",
+            mount: "10-32/M5 Female"
+        },
+        { 
+            code: "B01BG2", 
+            name: "Premium General Sensor", 
+            type: "High-End Model", 
+            category: "General Purpose", 
+            img: "./assets/accelerometer/B01BG2.png.webp", 
+            sensitivity: "5mV/g",
+            range: "",
+            frequency: "",
+            tempRange: "",
+            connector: "",
+            mount: ""
+        },
+        { 
+            code: "B02A00", 
+            name: "Advanced General Sensor", 
+            type: "Enhanced Model", 
+            category: "General Purpose", 
+            img: "./assets/accelerometer/B02A00.png.webp", 
+            sensitivity: "10mV/g",
+            range: "±500g",
+            frequency: "2-10kHz",
+            tempRange: "-40~120°C",
+            connector: "Top",
+            mount: "10-32/M5 Female"
+        },
+        { 
+            code: "B06A00", 
+            name: "Basic General Sensor", 
+            type: "Entry Level", 
+            category: "General Purpose", 
+            img: "./assets/accelerometer/B06A00.png", 
+            sensitivity: "100mV/g",
+            range: "±50g",
+            frequency: "1-8kHz",
+            tempRange: "-40~120°C",
+            connector: "Top",
+            mount: "10-32/M5 Female"
+        },
+        { 
+            code: "B02B00", 
+            name: "Industrial General Sensor", 
+            type: "Rugged Design", 
+            category: "General Purpose", 
+            img: "./assets/accelerometer/B02B00.png", 
+            sensitivity: "10mV/g",
+            range: "±500g",
+            frequency: "2-10kHz",
+            tempRange: "-40~120°C",
+            connector: "Side",
+            mount: "10-32/M5 Female"
+        },
+        { 
+            code: "B06B00", 
+            name: "Professional General Sensor", 
+            type: "Commercial Grade", 
+            category: "General Purpose", 
+            img: "./assets/accelerometer/B06B00.png.webp", 
+            sensitivity: "100mV/g",
+            range: "±50g",
+            frequency: "1-8kHz",
+            tempRange: "-40~120°C",
+            connector: "Side",
+            mount: "10-32/M5 Female"
+        },
+        { 
+            code: "B06H46", 
+            name: "Seat Cushion IEPE Accelerometer", 
+            type: "Triaxial", 
+            category: "General Purpose", 
+            img: "./assets/accelerometer/B06H46.png.webp", 
+            sensitivity: "100mV/g",
+            range: "±50g",
+            frequency: "1-4kHz",
+            tempRange: "-40~120°C",
+            connector: "1/4-28 4pin",
+            mount: "-"
+        }
+    ],
+    "miniature": [
+        { 
+            code: "B02A01", 
+            name: "Miniature Sensor", 
+            type: "Compact Design", 
+            category: "Miniature", 
+            img: "./assets/accelerometer/B01A01.png.webp",
+            sensitivity: "10mV/g",
+            range: "±500g",
+            frequency: "1-10kHz",
+            tempRange: "-40~120°C",
+            connector: "Top",
+            mount: "M3 Female"
+        },
+        { 
+            code: "B06A01", 
+            name: "Advanced Miniature Sensor", 
+            type: "High Precision", 
+            category: "Miniature", 
+            img: "./assets/accelerometer/B06A00.png",
+            sensitivity: "",
+            range: "",
+            frequency: "",
+            tempRange: "",
+            connector: "",
+            mount: ""
+        },
+        { 
+            code: "B02B01", 
+            name: "Micro Sensor", 
+            type: "Ultra Compact", 
+            category: "Miniature", 
+            img: "./assets/accelerometer/B02B01.png",
+            sensitivity: "10mV/g",
+            range: "±500g",
+            frequency: "1-10kHz",
+            tempRange: "-40~120°C",
+            connector: "Side (M3)",
+            mount: "M3 Female"
+        },
+        { 
+            code: "B06A14", 
+            name: "Nano Sensor", 
+            type: "Microscopic Design", 
+            category: "Miniature", 
+            img: "./assets/accelerometer/B06A14.png.webp",
+            sensitivity: "100mV/g",
+            range: "±50g",
+            frequency: "1-10kHz",
+            tempRange: "-40~120°C",
+            connector: "Top",
+            mount: "10-32/M5 Female"
+        },
+        { 
+            code: "B06B14", 
+            name: "Pico Sensor", 
+            type: "Extreme Miniature", 
+            category: "Miniature", 
+            img: "./assets/accelerometer/B06B14.png.webp",
+            sensitivity: "100mV/g",
+            range: "±50g",
+            frequency: "1-10kHz",
+            tempRange: "-40~120°C",
+            connector: "Top",
+            mount: "10-32/M5 Female"
+        }
+    ],
+    "triaxial": [
+        { 
+            code: "B02Y31", 
+            name: "Triaxial Sensor", 
+            type: "3-Axis Model", 
+            category: "Triaxial", 
+            img: "./assets/accelerometer/B02Y31.png.webp",
+            sensitivity: "10mV/g",
+            range: "±500g",
+            frequency: "1-8kHz",
+            tempRange: "-40~120°C",
+            connector: "1/4-28 4pin",
+            mount: "M2.5 Female/Adhesive"
+        },
+        { 
+            code: "B06Y31", 
+            name: "Advanced Triaxial Sensor", 
+            type: "High Sensitivity", 
+            category: "Triaxial", 
+            img: "./assets/accelerometer/B06Y31-Triaxial.png.webp",
+            sensitivity: "100mV/g",
+            range: "±50g",
+            frequency: "1-7kHz",
+            tempRange: "-40~120°C",
+            connector: "1/4-28 4pin",
+            mount: "M2.5 Female/Adhesive"
+        },
+        { 
+            code: "B02Y32", 
+            name: "Precision Triaxial Sensor", 
+            type: "Calibrated", 
+            category: "Triaxial", 
+            img: "./assets/accelerometer/B02Y32.png.webp",
+            sensitivity: "10mV/g",
+            range: "±500g",
+            frequency: "1-10kHz",
+            tempRange: "-50~120°C",
+            connector: "1/4-28 4pin",
+            mount: "M2.5 Female/Adhesive"
+        },
+        { 
+            code: "B06Y32", 
+            name: "Industrial Triaxial Sensor", 
+            type: "Rugged 3-Axis", 
+            category: "Triaxial", 
+            img: "./assets/accelerometer/B06Y32.png.webp",
+            sensitivity: "100mV/g",
+            range: "±50g",
+            frequency: "1-8kHz",
+            tempRange: "-50~120°C",
+            connector: "1/4-28 4pin",
+            mount: "M2.5 Female/Adhesive"
+        },
+        { 
+            code: "B02Y36", 
+            name: "Professional Triaxial Sensor", 
+            type: "Laboratory Grade", 
+            category: "Triaxial", 
+            img: "./assets/accelerometer/B02Y36.png.webp",
+            sensitivity: "10mV/g",
+            range: "±500g",
+            frequency: "5-8kHz",
+            tempRange: "-50~100°C",
+            connector: "Integral Cable",
+            mount: "Adhesive"
+        }
+    ],
+    "teardrop": [
+        { 
+            code: "B02BM1", 
+            name: "Teardrop Sensor", 
+            type: "Aerodynamic Design", 
+            category: "Teardrop", 
+            img: "./assets/accelerometer/B05BM1.png.webp",
+            sensitivity: "10mV/g",
+            range: "±500g",
+            frequency: "1-10kHz",
+            tempRange: "-50~120°C",
+            connector: "Side (M3)",
+            mount: "Adhesive"
+        },
+        { 
+            code: "B06BM1", 
+            name: "Advanced Teardrop Sensor", 
+            type: "High Flow", 
+            category: "Teardrop", 
+            img: "./assets/accelerometer/B06BM1.png.webp",
+            sensitivity: "100mV/g",
+            range: "±50g",
+            frequency: "1-10kHz",
+            tempRange: "-50~120°C",
+            connector: "Side (M3)",
+            mount: "Adhesive"
+        },
+        { 
+            code: "B06CM1", 
+            name: "Precision Teardrop Sensor", 
+            type: "Calibrated", 
+            category: "Teardrop", 
+            img: "./assets/accelerometer/B06CM1.png",
+            sensitivity: "100mV/g",
+            range: "±50g",
+            frequency: "1-10kHz",
+            tempRange: "-50~120°C",
+            connector: "Integral",
+            mount: "Adhesive"
+        },
+        { 
+            code: "B01CM5", 
+            name: "Industrial Teardrop Sensor", 
+            type: "Heavy Duty", 
+            category: "Teardrop", 
+            img: "./assets/accelerometer/B01CM5.png",
+            sensitivity: "4mV/g",
+            range: "±1250g",
+            frequency: "3-10kHz",
+            tempRange: "-50~120°C",
+            connector: "Integral",
+            mount: "Adhesive"
+        }
+    ],
+    "low-frequency": [
+        { 
+            code: "B12A00", 
+            name: "Low-Frequency Sensor", 
+            type: "Sub-Hz Range", 
+            category: "Low-Frequency", 
+            img: "./assets/accelerometer/B12A00.png.webp",
+            sensitivity: "10000mV/g",
+            range: "±0.5g",
+            frequency: "0.5-1kHz",
+            tempRange: "-40~120°C",
+            connector: "Top",
+            mount: "10-32/M5 Female"
+        },
+        { 
+            code: "B10Y35", 
+            name: "Advanced Low-Frequency Sensor", 
+            type: "Ultra Low Noise", 
+            category: "Low-Frequency", 
+            img: "./assets/accelerometer/B10Y35.png.webp",
+            sensitivity: "1000mV/g",
+            range: "±5g",
+            frequency: "0.5-5kHz",
+            tempRange: "-40~120°C",
+            connector: "1/4-28 4pin",
+            mount: "10-32/M5 Female"
+        },
+        { 
+            code: "B12A53", 
+            name: "Precision Low-Frequency Sensor", 
+            type: "High Stability", 
+            category: "Low-Frequency", 
+            img: "./assets/accelerometer/B12A53.png",
+            sensitivity: "10000mV/g",
+            range: "±0.5g",
+            frequency: "0.15-1k Hz",
+            tempRange: "-40~85°C",
+            connector: "Top",
+            mount: "1/4-28 Female"
+        }
+    ],
+    "high-temperature": [
+        { 
+            code: "B02A90", 
+            name: "High-Temperature Sensor", 
+            type: "Up to 200°C", 
+            category: "High-Temperature", 
+            img: "./assets/accelerometer/B03A90.png.webp",
+            sensitivity: "10mV/g",
+            range: "±500g",
+            frequency: "1-10kHz",
+            tempRange: "-50~160°C",
+            connector: "Top",
+            mount: "10-32/M5 Female"
+        },
+        { 
+            code: "B06A90", 
+            name: "Advanced High-Temp Sensor", 
+            type: "Up to 300°C", 
+            category: "High-Temperature", 
+            img: "./assets/accelerometer/B05A90.png.webp",
+            sensitivity: "100mV/g",
+            range: "±50g",
+            frequency: "1-9kHz",
+            tempRange: "-50~160°C",
+            connector: "Top",
+            mount: "10-32/M5 Female"
+        },
+        { 
+            code: "B02B90", 
+            name: "Extreme High-Temp Sensor", 
+            type: "Up to 500°C", 
+            category: "High-Temperature", 
+            img: "./assets/accelerometer/B06B90.png",
+            sensitivity: "10mV/g",
+            range: "±500g",
+            frequency: "1-10kHz",
+            tempRange: "-50~160°C",
+            connector: "Side",
+            mount: "10-32/M5 Female"
+        },
+        { 
+            code: "B06B90", 
+            name: "Ultra High-Temp Sensor", 
+            type: "Up to 800°C", 
+            category: "High-Temperature", 
+            img: "./assets/accelerometer/B06B90.png",
+            sensitivity: "100mV/g",
+            range: "±50g",
+            frequency: "1-9kHz",
+            tempRange: "-50~160°C",
+            connector: "Side",
+            mount: "10-32/M5 Female"
+        },
+        { 
+            code: "B02Y91", 
+            name: "Industrial High-Temp Sensor", 
+            type: "Rugged Design", 
+            category: "High-Temperature", 
+            img: "./assets/accelerometer/B06Y91.png.webp",
+            sensitivity: "10mV/g",
+            range: "±500g",
+            frequency: "1-8kHz",
+            tempRange: "-50~160°C",
+            connector: "1/4-28 4pin",
+            mount: "M2.5 Female"
+        },
+        { 
+            code: "B06Y91", 
+            name: "Professional High-Temp Sensor", 
+            type: "Laboratory Grade", 
+            category: "High-Temperature", 
+            img: "./assets/accelerometer/B06Y91.png.webp",
+            sensitivity: "100mV/g",
+            range: "±50g",
+            frequency: "1-8kHz",
+            tempRange: "-50~160°C",
+            connector: "1/4-28 4pin",
+            mount: "M2.5 Female"
+        }
+    ]
+};
+
+        // Product specifications data (based on your image content)
+        // Product specifications data (based on your image content)
+const productSpecs = {
+    "B01BG2": {
+        description: "Base-Isolated IEPE Accelerometer, Uniaxial with 5mV/g sensitivity and ±1000g range. Features frequency range of 1-9k Hz and temperature range of -50~120°C.",
+        specifications: {
+            "Sensitivity (mV/g)": "5",
+            "Range (g)": "1000",
+            "Broadband Resolution (g rms)": "0.002",
+            "Linearity": "1%",
+            "Frequency Range [5%] (Hz)": "1-9k",
+            "Min Frequency [5%] (Hz)": "1",
+            "Max Frequency [5%] (Hz)": "9000",
+            "Frequency Range [10%] (Hz)": "0.5-10k",
+            "Resonant Frequency (kHz)": "≥40",
+            "Discharge Time Constant (s)": "≤1",
+            "Transverse Sensitivity": "≤5%",
+            "Excitation Voltage (Vdc)": "20-30 Vdc",
+            "Constant Current Excitation (mA)": "2-20 mA",
+            "Output Impedance (Ω)": "≤100",
+            "Output Bias Voltage (V)": "8-12 Vdc",
+            "Max Acceleration (g)": "2500",
+            "Max Shock (g)": "8000",
+            "Temperature Range (°C)": "-50~120",
+            "Min Temperature (°C)": "-50",
+            "Max Temperature (°C)": "120",
+            "Sensitivity Temperature Coefficient (%/°C)": "-0.1",
+            "Sealing": "Laser Welding IP68",
+            "Housing Material": "Titanium Alloy",
+            "Output Connector": "10-32 (Side), M5 (Side)",
+            "Mounting": "10-32 Female, M5 Female",
+            "Weight (grams)": "7.5",
+            "Sensor Type": "Isolated",
+            "Output Type": "IEPE",
+            "Axis": "Uniaxial",
+            "TEDS Optional": "No"
+        },
+        highlights: [
+            { icon: "fa-bullseye", label: "Sensitivity", value: "5mV/g" },
+            { icon: "fa-arrows-alt-h", label: "Range", value: "±1000g" },
+            { icon: "fa-wave-square", label: "Frequency (5%)", value: "1-9k Hz" },
+            { icon: "fa-thermometer-half", label: "Temp Range", value: "-50~120°C" },
+            { icon: "fa-plug", label: "Connector", value: "Side" },
+            { icon: "fa-tools", label: "Mount", value: "10-32/MS Female" },
+            { icon: "fa-shipping-fast", label: "Fast Lead Time", value: "" }
+        ]
+    },
+    "B02BG2": {
+        description: "Base-Isolated IEPE Accelerometer designed for general purpose applications with reliable performance and durability.",
+        specifications: {
+            "Sensitivity (mV/g)": "10",
+            "Range (g)": "500",
+            "Broadband Resolution (g rms)": "0.005",
+            "Linearity": "1.5%",
+            "Frequency Range [5%] (Hz)": "2-8k",
+            "Excitation Voltage (Vdc)": "18-30 Vdc",
+            "Constant Current Excitation (mA)": "2-20 mA",
+            "Output Impedance (Ω)": "≤100",
+            "Output Bias Voltage (V)": "8-12 Vdc",
+            "Max Acceleration (g)": "2500",
+            "Max Shock (g)": "8000",
+            "Temperature Range (°C)": "-50~120",
+            "Min Temperature (°C)": "-50",
+            "Max Temperature (°C)": "120",
+            "Sensitivity Temperature Coefficient (%/°C)": "-0.1",
+            "Sealing": "Laser Welding IP68",
+            "Housing Material": "Titanium Alloy",
+            "Output Connector": "10-32 (Side), M5 (Side)",
+            "Mounting": "10-32 Female, M5 Female",
+            "Weight (grams)": "7.5",
+            "Sensor Type": "Isolated",
+            "Output Type": "IEPE",
+            "Axis": "Uniaxial",
+            "TEDS Optional": "No"
+        },
+        highlights: [
+            { icon: "fa-bullseye", label: "Sensitivity", value: "10mV/g" },
+            { icon: "fa-arrows-alt-h", label: "Range", value: "±500g" },
+            { icon: "fa-wave-square", label: "Frequency (5%)", value: "2-8k Hz" },
+            { icon: "fa-thermometer-half", label: "Temp Range", value: "-40~100°C" }
+        ]
+    },
+    "B06BG2": {
+        description: "Advanced general purpose sensor with enhanced features for industrial applications.",
+        specifications: {
+            "Sensitivity (mV/g)": "20",
+            "Range (g)": "200",
+            "Linearity": "0.8%",
+            "Frequency Range [5%] (Hz)": "1-10k",
+            "Excitation Voltage (Vdc)": "20-28 Vdc",
+            "Constant Current Excitation (mA)": "2-20 mA",
+            "Output Impedance (Ω)": "≤100",
+            "Output Bias Voltage (V)": "8-12 Vdc",
+            "Max Acceleration (g)": "2500",
+            "Max Shock (g)": "8000",
+            "Temperature Range (°C)": "-50~120",
+            "Min Temperature (°C)": "-50",
+            "Max Temperature (°C)": "120",
+            "Sensitivity Temperature Coefficient (%/°C)": "-0.1",
+            "Sealing": "Laser Welding IP68",
+            "Housing Material": "Titanium Alloy",
+            "Output Connector": "10-32 (Side), M5 (Side)",
+            "Mounting": "10-32 Female, M5 Female",
+            "Weight (grams)": "7.5",
+            "Sensor Type": "Isolated",
+            "Output Type": "IEPE",
+            "Axis": "Uniaxial",
+            "TEDS Optional": "No"
+        },
+        highlights: [
+            { icon: "fa-bullseye", label: "Sensitivity", value: "20mV/g" },
+            { icon: "fa-arrows-alt-h", label: "Range", value: "±200g" },
+            { icon: "fa-wave-square", label: "Frequency (5%)", value: "1-10k Hz" },
+            { icon: "fa-thermometer-half", label: "Temp Range", value: "-55~125°C" }
+        ]
+    },
+    "B02A00": {
+        description: "Basic general purpose sensor for entry-level applications with cost-effective performance.",
+        specifications: {
+            "Sensitivity (mV/g)": "50",
+            "Range (g)": "100",
+            "Linearity": "2%",
+            "Frequency Range [5%] (Hz)": "5-5k",
+            "Excitation Voltage (Vdc)": "15-30 Vdc",
+            "Constant Current Excitation (mA)": "2-20 mA",
+            "Output Impedance (Ω)": "≤100",
+            "Output Bias Voltage (V)": "8-12 Vdc",
+            "Max Acceleration (g)": "2500",
+            "Max Shock (g)": "8000",
+            "Temperature Range (°C)": "-50~120",
+            "Min Temperature (°C)": "-50",
+            "Max Temperature (°C)": "120",
+            "Sensitivity Temperature Coefficient (%/°C)": "-0.1",
+            "Sealing": "Laser Welding IP68",
+            "Housing Material": "Titanium Alloy",
+            "Output Connector": "10-32 (Side), M5 (Side)",
+            "Mounting": "10-32 Female, M5 Female",
+            "Weight (grams)": "7.5",
+            "Sensor Type": "Isolated",
+            "Output Type": "IEPE",
+            "Axis": "Uniaxial",
+            "TEDS Optional": "No"
+        },
+        highlights: [
+            { icon: "fa-bullseye", label: "Sensitivity", value: "50mV/g" },
+            { icon: "fa-arrows-alt-h", label: "Range", value: "±100g" },
+            { icon: "fa-wave-square", label: "Frequency (5%)", value: "5-5k Hz" },
+            { icon: "fa-thermometer-half", label: "Temp Range", value: "-20~80°C" }
+        ]
+    },
+     "B06H46": {
+        description: "IEPE cushion type accelerometer with specially installed seat cushion and elastic base. Features memory alloy fasteners, shear structure, and broadband frequency response. Ideal for seat vibration measurement applications.",
+        specifications: {
+            "Sensitivity (mV/g)": "100",
+            "Measurement Range (g peak)": "±50",
+            "Broadband Resolution (ms)": "0.0001",
+            "Non-Linearity": "1%",
+            "Frequency (±5%) (Hz)": "1-4000",
+            "Frequency (±10%) (Hz)": "0.5-5000",
+            "Resonance Frequency (kHz)": ">20",
+            "Discharge Time Constant (s)": "<1",
+            "Transverse Sensitivity": "<5%",
+            "Excitation Voltage (VDC)": "20-30",
+            "Constant Current Excitation (mA)": "2-20",
+            "Output Impedance (Ω)": "≤100",
+            "Output Bias Voltage (V)": "8-12",
+            "Max Acceleration (g)": "400",
+            "Shock Limit (g peak)": "2000",
+            "Temperature Range (°C)": "-40~120",
+            "Min Temperature (°C)": "-40",
+            "Max Temperature (°C)": "120",
+            "Sensitivity Temperature Coefficient (%/℃)": "-0.07",
+            "Sealing": "Laser welding Pb8",
+            "Housing Material": "Titanium alloy",
+            "Output Connector": "1/4-28 4pin",
+            "Mounting Thread": "540",
+            "Mounting": "Adhesive",
+            "weight": "340 g",
+            "Sensor Type": "Seat Cushion",
+            "Output Type": "IEPE",
+            "Axis": "Triaxial",
+            "TEDS Optional": "No"
+        },
+        highlights: [
+            { icon: "fa-bullseye", label: "Sensitivity", value: "100mV/g" },
+            { icon: "fa-arrows-alt-h", label: "Range", value: "±50g peak" },
+            { icon: "fa-wave-square", label: "Frequency Range", value: "1-4kHz (±5%)" },
+            { icon: "fa-thermometer-half", label: "Temp Range", value: "-40~120°C" },
+            { icon: "fa-couch", label: "Type", value: "Seat Cushion IEPE" },
+            { icon: "fa-plug", label: "Connector", value: "BNCCS / MIL-C-5015 2pin" },
+            { icon: "fa-bolt", label: "Shock Limit", value: "2000g peak" }
+        ]
+    }
+};
+
+// Default specifications for products not in the specs database
+const defaultSpecs = {
+    description: "High-performance sensor designed for reliable operation in various applications.",
+    specifications: {
+        "Sensitivity (mV/g)": "10",
+        "Range (g)": "500",
+        "Linearity": "1%",
+        "Frequency Range [5%] (Hz)": "1-8k",
+        "Excitation Voltage (Vdc)": "18-30 Vdc",
+        "Constant Current Excitation (mA)": "2-20 mA",
+        "Output Impedance (Ω)": "≤100",
+        "Output Bias Voltage (V)": "8-12 Vdc",
+        "Max Acceleration (g)": "2500",
+        "Max Shock (g)": "8000",
+        "Temperature Range (°C)": "-50~120",
+        "Min Temperature (°C)": "-50",
+        "Max Temperature (°C)": "120",
+        "Sensitivity Temperature Coefficient (%/°C)": "-0.1",
+        "Sealing": "Laser Welding IP68",
+        "Housing Material": "Titanium Alloy",
+        "Output Connector": "10-32 (Side), M5 (Side)",
+        "Mounting": "10-32 Female, M5 Female",
+        "Weight (grams)": "7.5",
+        "Sensor Type": "Isolated",
+        "Output Type": "IEPE",
+        "Axis": "Uniaxial",
+        "TEDS Optional": "No"
+    },
+    highlights: [
+        { icon: "fa-bullseye", label: "Sensitivity", value: "10mV/g" },
+        { icon: "fa-arrows-alt-h", label: "Range", value: "±500g" },
+        { icon: "fa-wave-square", label: "Frequency (5%)", value: "1-8k Hz" },
+        { icon: "fa-thermometer-half", label: "Temp Range", value: "-40~120°C" }
+    ]
+};
+
+        
+
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const productCode = urlParams.get('product') || 'B02BG2';
+        const category = urlParams.get('category') || 'general-purpose';
+
+        // DOM elements
+        const productImageContainer = document.getElementById('product-image-container');
+        const productCategory = document.getElementById('product-category');
+        const productCodeElement = document.getElementById('product-code');
+        const productName = document.getElementById('product-name');
+        const productHighlights = document.getElementById('product-highlights');
+        const productSku = document.getElementById('product-sku');
+        const descriptionText = document.getElementById('description-text');
+        const specificationsTable = document.getElementById('specifications-table');
+        const datasheetName = document.getElementById('datasheet-name');
+        const manufacturerLink = document.getElementById('manufacturer-link');
+        const relatedProductsGrid = document.getElementById('related-products-grid');
+        // const downloadBrochureBtn = document.getElementById('download-brochure');
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        // Find product in productData
+        function findProduct(code, category) {
+            if (productData[category]) {
+                return productData[category].find(product => product.code === code);
+            }
+            
+            // If not found in specified category, search all categories
+            for (const cat in productData) {
+                const found = productData[cat].find(product => product.code === code);
+                if (found) return found;
+            }
+            
+            return null;
+        }
+
+        // Dynamic specifications generation from productData
+function generateProductSpecs(product) {
+    const baseSpecs = {
+        description: `${product.name} is a ${product.type} sensor designed for ${product.category} applications.`,
+        specifications: {
+            "Sensitivity": product.sensitivity || "10mV/g",
+            "Range": product.range || "±500g",
+            "Frequency Range (5%)": product.frequency || "1-8k Hz",
+            "Temperature Range": product.tempRange || "-50~120°C",
+            "Connector": product.connector || "Side",
+            "Mounting": product.mount || "10-32/M5 Female",
+            "Broadband Resolution (g rms)": "0.002",
+            "Linearity": "1%",
+            "Excitation Voltage": "20-30 Vdc",
+            "Constant Current Excitation": "2-20 mA",
+            "Output Impedance": "≤100 Ω",
+            "Max Acceleration": "2500 g",
+            "Max Shock": "8000 g",
+            "Sealing": "Laser Welding IP68",
+            "Housing Material": "Titanium Alloy",
+            "Weight": "7.5 grams",
+            "Sensor Type": "IEPE",
+            "Axis": product.type.includes("Triaxial") ? "3-Axis" : "Uniaxial",
+            "TEDS Optional": "No"
+        },
+        highlights: [
+            { icon: "fa-bullseye", label: "Sensitivity", value: product.sensitivity || "10mV/g" },
+            { icon: "fa-arrows-alt-h", label: "Range", value: product.range || "±500g" },
+            { icon: "fa-wave-square", label: "Frequency (5%)", value: product.frequency || "1-8k Hz" },
+            { icon: "fa-thermometer-half", label: "Temp Range", value: product.tempRange || "-50~120°C" },
+            { icon: "fa-plug", label: "Connector", value: product.connector || "Side" },
+            { icon: "fa-tools", label: "Mount", value: product.mount || "10-32/M5 Female" },
+            { icon: "fa-shipping-fast", label: "Fast Lead Time", value: "Available" }
+        ]
+    };
+    
+    return baseSpecs;
+}
+
+        // Load product data
+function loadProductData() {
+    const product = findProduct(productCode, category);
+    
+    if (!product) {
+        // Product not found, show error
+        productName.textContent = "Product Not Found";
+        productCodeElement.textContent = productCode;
+        productCategory.textContent = "ERROR";
+        productSku.textContent = productCode;
+        return;
+    }
+    
+    // Update basic product info
+    productCategory.textContent = product.category.toUpperCase();
+    productCodeElement.textContent = productCode;
+    productName.textContent = product.name;
+    productSku.textContent = productCode;
+    
+    // Load image
+    if (product.img) {
+        productImageContainer.innerHTML = `<img src="${product.img}" alt="${product.name}" class="max-h-full max-w-full object-contain" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&h=300&fit=crop';" />`;
+    } else {
+        productImageContainer.innerHTML = `<img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&h=300&fit=crop" alt="${product.name}" class="max-h-full max-w-full object-contain" />`;
+    }
+    
+    // Generate specifications from productData
+    const specs = generateProductSpecs(product);
+    
+    // Update highlights
+    productHighlights.innerHTML = '';
+    specs.highlights.forEach(highlight => {
+        const highlightItem = document.createElement('div');
+        highlightItem.className = 'flex items-center mb-3';
+        highlightItem.innerHTML = `
+            <div class="text-blue-500 mr-3 w-5">
+                <i class="fas ${highlight.icon}"></i>
+            </div>
+            <div class="text-gray-600">
+                <strong>${highlight.label}:</strong> ${highlight.value}
+            </div>
+        `;
+        productHighlights.appendChild(highlightItem);
+    });
+    
+    // Update description with productData fields
+descriptionText.innerHTML = `
+    <p class="mb-3"><strong>${product.name} (${product.code})</strong></p>
+    <p class="mb-3">${specs.description}</p>
+    <p>This ${product.type} sensor is designed for ${product.category.toLowerCase()} applications with ${product.sensitivity} sensitivity and ${product.range} range. It operates in ${product.tempRange} temperature range with ${product.frequency} frequency response.</p>
+    <p class="mt-3"><strong>Technical Specifications:</strong></p>
+    <ul class="list-disc pl-5 mt-2">
+        <li><strong>Model:</strong> ${product.code}</li>
+        <li><strong>Type:</strong> ${product.type}</li>
+        <li><strong>Sensitivity:</strong> ${product.sensitivity}</li>
+        <li><strong>Range:</strong> ${product.range}</li>
+        <li><strong>Frequency Response:</strong> ${product.frequency}</li>
+        <li><strong>Temperature Range:</strong> ${product.tempRange}</li>
+        <li><strong>Connector:</strong> ${product.connector}</li>
+        <li><strong>Mounting:</strong> ${product.mount}</li>
+    </ul>
+`;
+    
+    // Update specifications table
+    specificationsTable.innerHTML = '';
+    for (const [key, value] of Object.entries(specs.specifications)) {
+        const row = document.createElement('tr');
+        row.className = 'border-b border-gray-200';
+        row.innerHTML = `
+            <td class="py-3 pr-4 font-semibold text-gray-800 w-2/5">${key}</td>
+            <td class="py-3 text-gray-600">${value}</td>
+        `;
+        specificationsTable.appendChild(row);
+    }
+    
+    
+    
+    // Load related products
+    loadRelatedProducts(category, productCode);
+}
+
+        // Tab switching functionality
+        tabButtons.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Remove active class from all tabs
+                tabButtons.forEach(t => {
+                    t.classList.remove('active', 'text-blue-500', 'border-blue-500');
+                    t.classList.add('text-gray-500', 'border-transparent');
+                });
+                
+                // Add active class to clicked tab
+                tab.classList.remove('text-gray-500', 'border-transparent');
+                tab.classList.add('active', 'text-blue-500', 'border-blue-500');
+                
+                // Hide all tab contents
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    content.classList.add('hidden');
+                });
+                
+                // Show corresponding content
+                document.getElementById(`${tabId}-content`).classList.remove('hidden');
+                document.getElementById(`${tabId}-content`).classList.add('active');
+                
+                // Add animation
+                document.getElementById(`${tabId}-content`).style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById(`${tabId}-content`).style.opacity = '1';
+                }, 10);
+            });
+        });
+
+        // Load related products
+function loadRelatedProducts(category, currentProductCode) {
+    // Get products from the same category
+    const categoryProducts = productData[category] || [];
+    
+    // Filter out current product and limit to 3 related products
+    const relatedProducts = categoryProducts.filter(product => product.code !== currentProductCode).slice(0, 3);
+    
+    // Clear current related products
+    relatedProductsGrid.innerHTML = '';
+    
+    // If no related products in same category, show message or get from other categories
+    if (relatedProducts.length === 0) {
+        // Try to get products from other categories as fallback
+        let fallbackProducts = [];
+        
+        for (const cat in productData) {
+            if (cat !== category) {
+                const productsInCat = productData[cat].slice(0, 2); // Get up to 2 from each other category
+                fallbackProducts = [...fallbackProducts, ...productsInCat];
+                if (fallbackProducts.length >= 3) break;
+            }
+        }
+        
+        // Slice to max 3 fallback products
+        fallbackProducts = fallbackProducts.slice(0, 3);
+        
+        if (fallbackProducts.length === 0) {
+            relatedProductsGrid.innerHTML = `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 text-center p-8 col-span-1 sm:col-span-2 lg:col-span-3">
+                    <i class="fas fa-info-circle text-3xl text-gray-400 mb-4"></i>
+                    <p class="text-sm text-gray-500">No related products available.</p>
+                </div>
+            `;
+            return;
+        }
+        
+        // Display fallback products
+        displayRelatedProducts(fallbackProducts, category, "Other Products");
+        return;
+    }
+    
+    // Display related products from the same category
+    displayRelatedProducts(relatedProducts, category, `More ${getCategoryName(category)}`);
+}
+
+// Helper function to display related products
+function displayRelatedProducts(products, category, title = "Related Products") {
+    // Update the title if needed
+    const relatedTitle = document.querySelector('h2');
+    if (relatedTitle && title !== "Related Products") {
+        relatedTitle.textContent = title;
+    }
+    
+    // Clear grid
+    relatedProductsGrid.innerHTML = '';
+    
+    products.forEach(product => {
+        const relatedProductCard = document.createElement('a');
+        relatedProductCard.className = 'bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300';
+        relatedProductCard.href = `accelerometer-productdetails.html?product=${product.code}&category=${category}`;
+        
+        // Use product image or default
+        const imageHtml = product.img ? 
+            `<img src="${product.img}" alt="${product.name}" class="w-full h-32 object-contain p-4" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=250&h=150&fit=crop';" />` :
+            `<div class="w-full h-32 bg-gray-100 flex items-center justify-center">
+                <i class="fas fa-microchip text-2xl text-blue-500"></i>
+            </div>`;
+        
+        relatedProductCard.innerHTML = `
+            <div class="h-32 bg-gray-50 flex items-center justify-center border-b border-gray-200">
+                ${imageHtml}
+            </div>
+            <div class="p-4">
+                <div class="text-sm font-semibold text-blue-500 mb-1">${product.code}</div>
+                <div class="font-semibold text-gray-800 text-sm mb-1 line-clamp-2" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${product.name}</div>
+                <div class="text-xs text-gray-500">${product.type}</div>
+                <div class="text-xs text-gray-400 mt-1">${product.category}</div>
+            </div>
+        `;
+        
+        relatedProductsGrid.appendChild(relatedProductCard);
+    });
+}
+
+// Helper function to get category display name
+function getCategoryName(categoryKey) {
+    const categoryNames = {
+        "general-purpose": "General Purpose Sensors",
+        "miniature": "Miniature Sensors",
+        "triaxial": "Triaxial Sensors",
+        "teardrop": "Teardrop Sensors",
+        "low-frequency": "Low-Frequency Sensors",
+        "high-temperature": "High-Temperature Sensors"
+    };
+    
+    return categoryNames[categoryKey] || categoryKey;
+}
+
+       
+
+        // Initialize page
+        loadProductData();
+    </script>
+</body>
+</html>

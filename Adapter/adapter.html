@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png">
+<link rel="manifest" href="/favicon_io/site.webmanifest">
+    <title>Spring Dyno Adapters</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../include.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="../Header/header.css">
+    <link rel="stylesheet" href="/Footer/footer.css">
+
+     <style>
+        
+        
+        /* Animated orange square boxes */
+        .background-boxes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .box {
+            position: absolute;
+            border: 2px solid rgba(209, 98, 8, 0.511); /* Orange-500 with transparency */
+            border-radius: 4px;
+            pointer-events: none;
+        }
+        
+        /* Box animations */
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, -30px) rotate(180deg); }
+        }
+        
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-40px, 20px) rotate(-180deg); }
+        }
+        
+        @keyframes float3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, 40px) scale(1.2); }
+        }
+        
+        @keyframes float4 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, -40px) rotate(90deg); }
+        }
+        
+        @keyframes float5 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, -20px) scale(0.8); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.4; }
+        }
+        
+        /* Custom animations for content */
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        .slide-up {
+            animation: slideUp 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        .slide-left {
+            animation: slideLeft 1s ease-out forwards;
+            opacity: 0;
+        }
+
+      .slide-right {
+    animation: slideRight 1s ease-out forwards;
+    opacity: 0;
+}
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Feature dropdown animation */
+        .lawyer-feature-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.3s ease;
+        }
+
+        .lawyer-feature-content.open {
+            padding: 25px;
+            max-height: 500px;
+        }
+
+        .lawyer-feature-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .lawyer-feature-arrow.open {
+            transform: rotate(180deg);
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Adjust text colors for dark background */
+        .text-gray-800 {
+            color: #e6f1ff;
+        }
+        
+        .text-gray-600 {
+            color: #a8b2d1;
+        }
+        
+        .text-gray-900 {
+            color: #ffffff;
+        }
+        
+        /* Section backgrounds */
+        .bg-gray-50 {
+            background-color: #112240;
+        }
+        
+        .bg-white {
+            background-color: #112240;
+            border: 1px solid #233554;
+        }
+        
+        .bg-gray-900 {
+            background-color: #0a192f;
+            border-top: 1px solid #233554;
+            border-bottom: 1px solid #233554;
+        }
+        
+        /* Table adjustments */
+        table tbody tr:hover {
+            background-color: #1a2d4d !important;
+        }
+        
+        .divide-gray-200 > * + * {
+            border-color: #233554;
+        }
+        
+        /* Card hover effects */
+        .hover\\:shadow-lg:hover {
+            box-shadow: 0 10px 25px rgba(251, 146, 60, 0.15) !important;
+        }
+        
+        .shadow-md {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3) !important;
+        }
+    </style>
+    <style>
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(249, 115, 22, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(249, 115, 22, 0.5);
+            }
+        }
+        
+        @keyframes slideRightFade {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 60px; }
+        }
+        
+        @keyframes ribbonPulse {
+            0%, 100% { background: #ef4444; }
+            50% { background: #f87171; }
+        }
+        
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes contentFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+              
+            }
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .scroll-animate {
+            
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .scroll-animate.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .btn-animate::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-animate:hover::before {
+            width: 250px;
+            height: 250px;
+        }
+        
+       
+        
+        .category-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .category-content.active {
+            display: block;
+            animation: contentFadeIn 0.8s ease forwards;
+        }
+        
+    </style>
+</head>
+
+<body class="bg-[#F5EDED] text-gray-800 mt-28 font-['Inter'] overflow-x-hidden">
+
+    <!-- Animated Background Boxes -->
+    <div class="background-boxes">
+        <!-- Orange square boxes with different sizes and animations -->
+        <div class="box box-1" style="width: 80px; height: 80px; top: 10%; left: 5%; animation: float1 20s infinite ease-in-out, pulse 8s infinite;"></div>
+        <div class="box box-2" style="width: 120px; height: 120px; top: 30%; right: 10%; animation: float2 25s infinite ease-in-out, pulse 10s infinite 1s;"></div>
+        <div class="box box-3" style="width: 60px; height: 60px; bottom: 20%; left: 15%; animation: float3 18s infinite ease-in-out, pulse 7s infinite 2s;"></div>
+        <div class="box box-4" style="width: 100px; height: 100px; top: 15%; right: 20%; animation: float4 22s infinite ease-in-out, pulse 9s infinite 0.5s;"></div>
+        <div class="box box-5" style="width: 70px; height: 70px; bottom: 30%; right: 5%; animation: float5 30s infinite ease-in-out, pulse 12s infinite 1.5s;"></div>
+        <div class="box box-6" style="width: 90px; height: 90px; top: 60%; left: 5%; animation: float1 24s infinite ease-in-out reverse, pulse 11s infinite 0.8s;"></div>
+        <div class="box box-7" style="width: 110px; height: 110px; bottom: 10%; right: 20%; animation: float2 28s infinite ease-in-out, pulse 13s infinite 2.5s;"></div>
+        <div class="box box-8" style="width: 50px; height: 50px; top: 40%; left: 20%; animation: float3 16s infinite ease-in-out, pulse 6s infinite 3s;"></div>
+        <div class="box box-9" style="width: 130px; height: 130px; bottom: 40%; left: 30%; animation: float4 32s infinite ease-in-out, pulse 14s infinite 0.3s;"></div>
+        <div class="box box-10" style="width: 85px; height: 85px; top: 70%; right: 15%; animation: float5 26s infinite ease-in-out, pulse 15s infinite 1.8s;"></div>
+    </div>
+    <!-- Header / Navigation -->
+    <div data-include="/Header/header.html"></div>
+
+    <!-- Hero Section -->
+    <section class="py-12 text-gray-700 overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto text-center relative">
+                <!-- Floating elements -->
+                <div class="absolute top-0 left-10 w-16 h-16 bg-orange-200 rounded-full opacity-20 floating-element"></div>
+                <div class="absolute top-10 right-20 w-12 h-12 bg-blue-200 rounded-full opacity-20 floating-element" style="animation-delay: 1s;"></div>
+                <div class="absolute bottom-20 left-1/4 w-20 h-20 bg-purple-200 rounded-full opacity-20 floating-element" style="animation-delay: 2s;"></div>
+                
+                <h1 class="text-3xl font-extrabold mb-4 bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-gray-700 hero-text transform translate-y-8 animate-slideUpFade animate-fill-forwards" style="animation-delay: 0.3s; animation-duration: 1s;">
+                    LABA7 <span class="text-orange-500">Shock Dyno Adapters</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-6 max-w-3xl mx-auto hero-description transform translate-y-8 animate-slideUpFade animate-fill-forwards" style="animation-delay: 0.5s; animation-duration: 1s;">
+                    Professional adapters for testing any type of shock absorber. From automotive to motorsports, our adapters deliver precision and reliability.
+                </p>
+                <div class="flex flex-wrap gap-3 justify-center hero-buttons transform translate-y-8 animate-slideUpFade animate-fill-forwards" style="animation-delay: 0.7s; animation-duration: 1s;">
+                    <a href="/contact.html">
+                    <button class="bg-orange-500 hover:bg-orange-600 text-white font-medium py-2.5 px-6 rounded-lg transition-all duration-300 hover:scale-105 relative overflow-hidden btn-animate shadow-[0_0_15px_rgba(249,115,22,0.3)] animate-pulseGlow animate-infinite animate-duration-2s">
+                         <i class="fas fa-quote-right mr-2 transition-all duration-300 hover:rotate-180"></i> Get In Touch
+                       
+                    </button></a>
+                  
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Section -->
+    <section class="py-10">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-10">
+                    <!-- Left Side: Category Navigation -->
+                    <div class="lg:col-span-1 scroll-animate">
+                        <div class="bg-gray-200 border border-gray-300 rounded-2xl p-6 shadow-lg sticky top-36">
+                            <h3 class="text-xl font-semibold mb-6 text-orange-500 pb-3 border-b border-gray-200">Product Categories</h3>
+                            <div class="space-y-2">
+                                <button class="category-tab active flex items-center w-full text-left p-4 rounded-xl mb-3 animate-slideUpFade animate-fill-forwards transition-all duration-400 cubic-bezier(0.4,0,0.2,1) bg-white hover:bg-gray-50 border-l-4 border-transparent hover:border-gray-300 hover:translate-x-2 hover:shadow-lg" data-category="auto" style="animation-delay: 0.1s;">
+                                    <div class="category-icon w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mr-4 transition-all duration-300">
+                                        <i class="fas fa-car text-orange-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg">AUTO</h4>
+                                        <p class="text-sm text-gray-500">For shock absorbers</p>
+                                    </div>
+                                </button>
+
+                                <button class="category-tab flex items-center w-full text-left p-4 rounded-xl mb-3 animate-slideUpFade animate-fill-forwards transition-all duration-400 cubic-bezier(0.4,0,0.2,1) bg-white hover:bg-gray-50 border-l-4 border-transparent hover:border-gray-300 hover:translate-x-2 hover:shadow-lg" data-category="moto" style="animation-delay: 0.2s;">
+                                    <div class="category-icon w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mr-4 transition-all duration-300">
+                                        <i class="fas fa-motorcycle text-blue-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg">MOTO</h4>
+                                        <p class="text-sm text-gray-500">Motorcycle dampers</p>
+                                    </div>
+                                </button>
+
+                                <button class="category-tab flex items-center w-full text-left p-4 rounded-xl mb-3 animate-slideUpFade animate-fill-forwards transition-all duration-400 cubic-bezier(0.4,0,0.2,1) bg-white hover:bg-gray-50 border-l-4 border-transparent hover:border-gray-300 hover:translate-x-2 hover:shadow-lg" data-category="mtb" style="animation-delay: 0.3s;">
+                                    <div class="category-icon w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mr-4 transition-all duration-300">
+                                        <i class="fas fa-bicycle text-green-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg">MTB</h4>
+                                        <p class="text-sm text-gray-500">Mountain bike shocks</p>
+                                    </div>
+                                </button>
+                            </div>
+
+                            
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Category Content -->
+                    <div class="lg:col-span-3">
+                        <!-- Auto Category Content -->
+                        <div id="auto-content" class="category-content active bg-white p-6 rounded-2xl shadow-lg border border-gray-200">
+                            <div class="mb-10 scroll-animate ">
+                                <h2
+                                    class="text-center text-blue-500 text-3xl font-bold mb-8 relative inline-block section-title transform translate-y-5 animate-slideUpFade animate-fill-forwards">
+                                    Shock dyno adapters for AUTO dampers
+                                    <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-gradient-to-r from-orange-500 to-orange-300 rounded animate-expandWidth animate-fill-forwards"
+                                        style="animation-delay: 0.5s;"></div>
+                                </h2>
+                                <p class="text-gray-600 max-w-3xl text-md">These shock dyno adapters designed for automotive shock absorbers are
+                                    meticulously engineered in the distinctive AP Measurement style, employing robust and reliable materials to
+                                    ensure both longevity and precision in testing. Tailored for the specific needs of auto suspension systems,
+                                    these adapters are instrumental in optimizing the testing process for both front and rear shock absorbers.
+                                </p>
+                            </div>
+                        
+                        
+                            <!-- Three Products Grid -->
+                            <section class="space-y-16 py-10">
+                                <!-- Product 1: Self-preload Clevis -->
+                                <div
+                                    class="group grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-6 rounded-2xl bg-blue-100 rounded-lg shadow-xl transition-all duration-500">
+                                    <div class="order-2 lg:order-1">
+                                        <div class="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-orange-100 text-orange-700 rounded-full">
+                                            <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                                            <span class="text-sm font-semibold">AUTO ADAPTER</span>
+                                        </div>
+                                        <h1 class="text-3xl lg:text-3xl font-bold text-blue-500 mb-6">Self-preload Clevis</h1>
+                                        <div class="space-y-4 mb-8">
+                                            <p class="text-gray-600 text-sm">This adapter streamlines shock absorber testing. It enables quick
+                                                and
+                                                easy mounting/dismounting of dampers and ensures efficiency in testing.</p>
+                                            <p class="text-gray-600 text-sm">Especially convenient when testing shocks with expansion tanks.</p>
+                                            <p class="text-gray-600 text-sm">Can be mounted both at the top and bottom.</p>
+                                        </div>
+                        
+                                    </div>
+                                    <div class="relative order-1 lg:order-2">
+                                        <!-- Image container with click event -->
+                                        <div class="image-container relative overflow-hidden rounded-xl shadow-xl group-hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                                            data-image-index="0">
+                                            <img src="../assets/auto.png" alt="Self-preload Clevis"
+                                                class="w-full h-64 object-contain p-8 bg-gradient-to-br from-gray-100 to-gray-200 transition-all duration-500 group-hover:scale-105">
+                        
+                        
+                                        </div>
+                                    </div>
+                                </div>
+                        
+                                <!-- Product 2: Rod-end Adapter -->
+                                <div
+                                    class="group grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-6 rounded-2xl bg-blue-100 rounded-lg shadow-xl transition-all duration-500">
+                                    <div class="order-2">
+                                        <div class="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-orange-100 text-orange-700 rounded-full">
+                                            <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                                            <span class="text-sm font-semibold">AUTO ADAPTER</span>
+                                        </div>
+                                        <h1 class="text-3xl lg:text-3xl font-bold text-blue-500 mb-6">Rod-end Adapter</h1>
+                                        <div class="space-y-4 mb-8">
+                                            <p class="text-gray-600 text-sm">Rod-end adapter with 6 possible threads.</p>
+                                            <p class="text-gray-600 text-sm">Threads are individually made for each customer.</p>
+                                        </div>
+                        
+                                    </div>
+                                    <div class="relative order-1">
+                                        <!-- Image container with click event -->
+                                        <div class="image-container relative overflow-hidden rounded-xl shadow-xl group-hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                                            data-image-index="1">
+                                            <img src="../assets/auto2.png" alt="Rod-end Adapter"
+                                                class="w-full h-64 object-contain p-8 bg-gradient-to-br from-gray-100 to-gray-200 transition-all duration-500 group-hover:scale-105">
+                                        </div>
+                                    </div>
+                                </div>
+                        
+                                <!-- Product 3: Threaded Adapter -->
+                                <div
+                                    class="group grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-6 rounded-2xl bg-blue-100 rounded-lg shadow-xl transition-all duration-500">
+                                    <div class="order-2 lg:order-1">
+                                        <div class="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-orange-100 text-orange-700 rounded-full">
+                                            <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                                            <span class="text-sm font-semibold">AUTO ADAPTER</span>
+                                        </div>
+                                        <h1 class="text-3xl lg:text-3xl font-bold text-blue-500 mb-6">MacPherson Strut Holder</h1>
+                                        <div class="space-y-4 mb-8">
+                                            <p class="text-gray-600 text-sm">MacPherson strut holder. 54 mm in diameter to ensure damage-free
+                                                mounting and dismounting of shock absorbers during testing.</p>
+                                            <p class="text-gray-600 text-sm">Different sizes are available on request.</p>
+                                        </div>
+                                    </div>
+                                    <div class="relative order-1 lg:order-2">
+                                        <!-- Image container with click event -->
+                                        <div class="image-container relative overflow-hidden rounded-xl shadow-xl group-hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                                            data-image-index="2">
+                                            <img src="../assets/auto3.png" alt="MacPherson Strut Holder"
+                                                class="w-full h-64 object-contain p-8 bg-gradient-to-br from-gray-100 to-gray-200 transition-all duration-500 group-hover:scale-105">
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        
+                            <!-- Why Use Section for Auto -->
+                            <div
+                                class="why-use-section bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-12 my-12 relative overflow-hidden scroll-animate">
+                                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-orange-500 to-orange-300"></div>
+                                <h2 class="why-use-title text-3xl font-bold text-gray-800 mb-8 text-center">
+                                    Why Use Shock Dyno Adapters for AUTO Dampers?
+                                </h2>
+                        
+                                <div class="why-use-content text-gray-600 leading-loose text-lg mb-8">
+                                    <p class="mb-4">
+                                        Adapters play a critical role as connectors, establishing a standardized interface between the shock
+                                        dyno and the intricate geometry of auto components. This standardized connection is essential for
+                                        ensuring that testing conditions faithfully replicate real-world driving scenarios, fostering increased
+                                        accuracy and repeatability in results.
+                                    </p>
+                        
+                                    <p class="mb-6">
+                                        Precision in testing is particularly crucial for statistical analysis, as it allows for the generation
+                                        of reliable data sets that can be statistically validated and analyzed.
+                                    </p>
+                        
+                                    <div
+                                        class="why-use-highlight bg-gradient-to-r from-yellow-50 to-yellow-100 p-6 rounded-xl border-l-4 border-orange-500 my-8">
+                                        <p class="m-0 italic text-orange-900 font-medium">
+                                            The AP Measurements shock dyno adapters for auto shock absorbers exemplify a commitment to precision
+                                            testing, providing a solid foundation for achieving the highest level of accuracy in the evaluation
+                                            of automotive suspension systems. This commitment is vital for statisticians and researchers who
+                                            rely on robust and repeatable data for in-depth statistical analysis, ultimately contributing to
+                                            advancements in automotive suspension technology.
+                                        </p>
+                                    </div>
+                                </div>
+                        
+                        
+                            </div>
+                        </div>
+
+                        <!-- Moto Category Content -->
+                        <div id="moto-content" class="category-content active bg-white p-6 rounded-2xl shadow-lg border border-gray-200">
+                            <!-- Moto content structure same as Auto -->
+                            <div class="mb-10 scroll-animate">
+                                <h2 class="text-3xl font-bold mb-8 relative inline-block section-title transform translate-y-5 animate-slideUpFade animate-fill-forwards text-blue-500">
+                                    Moto Adapters for Motorcycle Dampers
+                                    <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-gradient-to-r from-orange-500 to-orange-300 rounded animate-expandWidth animate-fill-forwards" style="animation-delay: 0.5s;"></div>
+                                </h2>
+                                <p class="text-gray-600 max-w-3xl text-sm">These shock dyno adapters for MOTO dampers are meticulously crafted in the signature AP Measurement style, employing robust and dependable materials for lasting durability and precise testing capabilities. Tailored specifically for the unique requirements of motorcycle suspension systems, these adapters play a crucial role in optimizing the testing process for both front forks and rear shocks.</p>
+                            </div>
+
+                            <!-- Three Products Grid -->
+                    <section class="space-y-16 py-10">
+    <!-- Product 1: Self-preload Clevis -->
+    <div
+        class="group grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-6 rounded-2xl bg-blue-100 shadow-lg transition-all duration-500">
+        <div class="order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-orange-100 text-orange-700 rounded-full">
+                <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                <span class="text-sm font-semibold">MOTO ADAPTER</span>
+            </div>
+            <h1 class="text-3xl lg:text-3xl font-semibold text-blue-500 mb-6">Self-preload Clevis</h1>
+            <div class="space-y-4 mb-8">
+                <p class="text-gray-600 text-sm">This adapter streamlines shock absorber testing. It enables quick and easy mounting/dismounting of dampers and ensures efficiency in testing.</p>
+                <p class="text-gray-600 text-sm">Especially convenient when testing shocks with expansion tanks.</p>
+                <p class="text-gray-600 text-sm">Can be mounted both at the top and bottom.</p>
+            </div>
+
+        </div>
+        <div class="relative order-1 lg:order-2">
+            <!-- Image container with click event -->
+            <div class="image-container relative overflow-hidden rounded-xl shadow-xl group-hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                data-image-index="0">
+                <img src="../assets/moto.webp" alt="Self-preload Clevis"
+                    class="w-full h-64 object-contain p-8 bg-gradient-to-br from-gray-100 to-gray-200 transition-all duration-500 group-hover:scale-105">
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 2: Rod-end Adapter -->
+    <div
+        class="group grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-6 rounded-2xl bg-blue-100 shadow-lg transition-all duration-500">
+        <div class="order-2">
+            <div class="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-orange-100 text-orange-700 rounded-full">
+                <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                <span class="text-sm font-semibold">MOTO ADAPTER</span>
+            </div>
+            <h1 class="text-3xl lg:text-3xl font-semibold text-blue-500 mb-6">MOTO fork assembly adapter</h1>
+            <div class="space-y-4 mb-8">
+                <p class="text-gray-600 text-sm">MOTO fork assembly adapter for 54 mm and 56 mm forks.</p>
+                <p class="text-gray-600 text-sm">Custom inserts are available.</p>
+            </div>
+
+        </div>
+        <div class="relative order-1">
+            <!-- Image container with click event -->
+            <div class="image-container relative overflow-hidden rounded-xl shadow-xl group-hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                data-image-index="1">
+                <img src="../assets/moto2.webp" alt="Rod-end Adapter"
+                    class="w-full h-64 object-contain p-8 bg-gradient-to-br from-gray-100 to-gray-200 transition-all duration-500 group-hover:scale-105">
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 3: Threaded Adapter -->
+    <div
+        class="group grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-6 rounded-2xl bg-blue-100 shadow-lg transition-all duration-500">
+        <div class="order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-orange-100 text-orange-700 rounded-full">
+                <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                <span class="text-sm font-semibold">MOTO ADAPTER</span>
+            </div>
+            <h1 class="text-3xl lg:text-3xl font-semibold text-blue-500 mb-6">Single MOTO fork adapter</h1>
+            <div class="space-y-2 mb-8">
+                <p class="text-gray-600 text-sm">MOTO fork adapter for 54 mm and 56 mm forks.</p>
+                <p class="text-gray-600 text-sm">Custom inserts are available.</p>
+                <p class="text-gray-600 text-sm">Easy access to adjust fork settings.</p>
+                <p class="text-gray-600 text-sm">Adjustable offset.</p>
+                <p class="text-gray-600 text-sm">Lower clamps support 15-30 mm shaft.</p>
+            </div>
+        </div>
+        <div class="relative order-1 lg:order-2">
+            <!-- Image container with click event -->
+            <div class="image-container relative overflow-hidden rounded-xl shadow-xl group-hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                data-image-index="2">
+                <img src="../assets/moto3.webp" alt="MacPherson Strut Holder"
+                    class="w-full h-64 object-contain p-8 bg-gradient-to-br from-gray-100 to-gray-200 transition-all duration-500 group-hover:scale-105">
+            </div>
+        </div>
+    </div>
+
+    <!-- product 4 -->
+
+    <div
+        class="group grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-6 rounded-2xl bg-blue-100 shadow-lg transition-all duration-500">
+        <div class="order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-orange-100 text-orange-700 rounded-full">
+                <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                <span class="text-sm font-semibold">MOTO ADAPTER</span>
+            </div>
+            <h1 class="text-3xl lg:text-3xl font-semibold text-blue-500 mb-6">Set of adapters for MOTO cartridges:</h1>
+            <div class="space-y-2 mb-4">
+                <p class="text-gray-600 text-sm">TOP M51 x 1 mm</p>
+                <p class="text-gray-600 text-sm">TOP M50 x 1 mm</p>
+                <p class="text-gray-600 text-sm">TOP M51 x 1.5 mm</p>
+                <p class="text-gray-600 text-sm">BOTTOM M20 x 1 mm</p>
+                <p class="text-gray-600 text-sm">BOTTOM M22 x 1 mm</p>
+                <p class="text-gray-600 text-sm">BOTTOM M15 x 1 mm</p>
+                <p class="text-gray-600 text-sm">BOTTOM M24 x 1 mm</p>
+                <p class="text-gray-600 text-sm">BOTTOM M22 x 1.25 mm</p>
+                <p class="text-gray-600 text-sm">BOTTOM D21</p>
+            </div>
+        </div>
+        <div class="relative order-1 lg:order-2">
+            <!-- Image container with click event -->
+            <div class="image-container relative overflow-hidden rounded-xl shadow-xl group-hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                data-image-index="2">
+                <img src="../assets/moto4.webp" alt="MacPherson Strut Holder"
+                    class="w-full h-64 object-contain p-8 bg-gradient-to-br from-gray-100 to-gray-200 transition-all duration-500 group-hover:scale-105">
+            </div>
+        </div>
+    </div>
+                </section>
+
+                            <!-- Why Use Section for Moto -->
+                            <div class="why-use-section bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-12 my-12 relative overflow-hidden scroll-animate">
+                                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-orange-500 to-orange-300"></div>
+                                <h2 class="why-use-title text-3xl font-bold text-gray-800 mb-8 text-center">
+                                    Why Use Shock Dyno Adapters for MOTO Dampers?
+                                </h2>
+                                
+                                <div class="why-use-content text-gray-600 leading-loose text-lg mb-8">
+                                    <p class="mb-6">
+                                        Adapters serve as indispensable connectors, establishing a standardized link between the shock dyno and the intricate geometry of motorcycle components. This standardized connection ensures that testing conditions faithfully replicate real-world riding scenarios, fostering more accurate and repeatable results.   </p>
+                                    
+                                   
+                                    
+                                    <div class="why-use-highlight bg-gradient-to-r from-yellow-50 to-yellow-100 p-6 rounded-xl border-l-4 border-orange-500 my-8">
+                                        <p class="m-0 italic text-orange-900 font-medium">
+                                           The significance of precision in motorcycle suspension testing cannot be overstated, as it enables engineers and manufacturers to fine-tune suspension systems with confidence, leading to improved performance and responsiveness. AP Measurements shock dyno adapters for motorcycles exemplify a commitment to excellence, providing a foundation for achieving the highest level of accuracy in testing and contributing to advancements in motorcycle suspension technology    </p>
+                                    </div>
+                                </div>
+                                
+                                
+                            </div>
+                        </div>
+
+                        <!-- MTB Category Content -->
+                        <div id="mtb-content" class="category-content active bg-white p-6 rounded-2xl shadow-lg border border-gray-200">
+                            <!-- MTB content structure same as Auto -->
+                            <div class="mb-10 scroll-animate">
+                                <h2 class="text-3xl font-bold mb-8 relative inline-block section-title transform translate-y-5 animate-slideUpFade animate-fill-forwards text-blue-500">
+                                    MTB Adapters for Mountain Bike Shocks
+                                    <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-gradient-to-r from-orange-500 to-orange-300 rounded animate-expandWidth animate-fill-forwards" style="animation-delay: 0.5s;"></div>
+                                </h2>
+                                <p class="text-gray-600 max-w-3xl text-sm">These shock dyno adapters for MTB dampers are made in a usual AP Measurement fashion, utilizing durable and reliable materials to ensure precision in performance testing. Crafted with meticulous attention to detail, these adapters serve a crucial role in enhancing the testing process for both forks and rear shocks on MTB bicycles.</p>
+                            </div>
+
+                            <!-- Three Products Grid -->
+                    <section class="space-y-16 py-10">
+    <!-- Product 1: Self-preload Clevis -->
+    <div
+        class="group grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-6 rounded-2xl bg-blue-100 shadow-lg transition-all duration-500">
+        <div class="order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-orange-100 text-orange-700 rounded-full">
+                <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                <span class="text-sm font-semibold">MTB ADAPTER</span>
+            </div>
+            <h1 class="text-3xl lg:text-3xl font-bold text-blue-500 mb-6">Self-preload clevis</h1>
+            <div class="space-y-4 mb-8">
+                <p class="text-gray-600 text-sm">This adapter streamlines shock absorber testing. It enables quick and easy mounting/dismounting of dampers and ensures efficiency in testing.</p>
+                <p class="text-gray-600 text-sm">Especially convenient when testing shocks with expansion tanks.</p>
+                <p class="text-gray-600 text-sm">Can be mounted both at the top and bottom.</p>
+            </div>
+
+        </div>
+        <div class="relative order-1 lg:order-2">
+            <!-- Image container with click event -->
+            <div class="image-container relative overflow-hidden rounded-xl shadow-xl group-hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                data-image-index="0">
+                <img src="../assets/mtb1.webp" alt="Self-preload Clevis"
+                    class="w-full h-64 object-contain p-8 bg-gradient-to-br from-gray-100 to-gray-200 transition-all duration-500 group-hover:scale-105">
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 2: Rod-end Adapter -->
+    <div
+        class="group grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-6 rounded-2xl bg-blue-100 shadow-lg transition-all duration-500">
+        <div class="order-2">
+            <div class="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-orange-100 text-orange-700 rounded-full">
+                <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                <span class="text-sm font-semibold">MTB ADAPTER</span>
+            </div>
+            <h1 class="text-3xl lg:text-3xl font-semibold text-blue-500 mb-6">MTB fork adapters</h1>
+            <div class="space-y-4 mb-8">
+                <h2 class="text-gray-600 text-sm">MTB fork adapter for these inserts:</h2>
+                <p class="text-gray-600 text-sm">100 x 15 mm</p>
+                <p class="text-gray-600 text-sm">110 x 15 mm</p>
+                <p class="text-gray-600 text-sm">110 x 20 mm</p>
+            </div>
+
+        </div>
+        <div class="relative order-1">
+            <!-- Image container with click event -->
+            <div class="image-container relative overflow-hidden rounded-xl shadow-xl group-hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                data-image-index="1">
+                <img src="../assets/mtb2.webp" alt="Rod-end Adapter"
+                    class="w-full h-64 object-contain p-8 bg-gradient-to-br from-gray-100 to-gray-200 transition-all duration-500 group-hover:scale-105">
+            </div>
+        </div>
+    </div>
+
+    <!-- Product 3: Threaded Adapter -->
+    <div
+        class="group grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-6 rounded-2xl bg-blue-100 shadow-lg transition-all duration-500">
+        <div class="order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-orange-100 text-orange-700 rounded-full">
+                <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                <span class="text-sm font-semibold">MTB ADAPTER</span>
+            </div>
+            <h1 class="text-3xl lg:text-3xl font-bold text-blue-500 mb-6">Trunnion adapter</h1>
+            <div class="space-y-4 mb-8">
+                <p class="text-gray-600 text-sm">It offers efficient and secure attachment and detachment of shock absorbers during testing. Its protective design safeguards shocks, ensuring a damage-free testing process.</p>
+               
+            </div>
+        </div>
+        <div class="relative order-1 lg:order-2">
+            <!-- Image container with click event -->
+            <div class="image-container relative overflow-hidden rounded-xl shadow-xl group-hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                data-image-index="2">
+                <img src="../assets/mtb3.webp" alt="MacPherson Strut Holder"
+                    class="w-full h-64 object-contain p-8 bg-gradient-to-br from-gray-100 to-gray-200 transition-all duration-500 group-hover:scale-105">
+            </div>
+        </div>
+    </div>
+
+    <!-- product 4 -->
+     <div
+        class="group grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-6 rounded-2xl bg-blue-100 transition-all duration-500">
+        <div class="order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2 mb-4 px-4 py-2 bg-orange-100 text-orange-700 rounded-full">
+                <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
+                <span class="text-sm font-semibold">MTB ADAPTER</span>
+            </div>
+            <h1 class="text-3xl lg:text-3xl font-semibold text-blue-800 mb-6">Set of adapters for MTB cartridges:</h1>
+            <div class="space-y-4 mb-8">
+                <p class="text-gray-600 text-sm">RockShox – RS32 M29x1, RS35 (old) M33x1, RS35 (new) M32x0.5, (Bottom) D8, RS38 M35x0.75/Ohlins RXF38</p>
+                <p class="text-gray-600 text-sm">Öhlins – RXF36 M34x1, DH38 M35x1, (Bottom) D12</p>
+                <p class="text-gray-600 text-sm">FOX – 32” 1-11/64″ – 28G, 34” 1-15/64” – 32G, 36” 1-5/16” – 32G, 38” 1-3/8” – 32G, 40” 1-31/64” – 32G, (Bottom) D13,5</p>
+               
+            </div>
+        </div>
+        <div class="relative order-1 lg:order-2">
+            <!-- Image container with click event -->
+            <div class="image-container relative overflow-hidden rounded-xl shadow-xl group-hover:shadow-2xl transition-all duration-500 cursor-pointer"
+                data-image-index="2">
+                <img src="../assets/mtb4.webp" alt="MacPherson Strut Holder"
+                    class="w-full h-64 object-contain p-8 bg-gradient-to-br from-gray-100 to-gray-200 transition-all duration-500 group-hover:scale-105">
+            </div>
+        </div>
+    </div>
+                </section>
+
+                            <!-- Why Use Section for MTB -->
+                            <div class="why-use-section bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-12 my-12 relative overflow-hidden scroll-animate">
+                                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-orange-500 to-orange-300"></div>
+                                <h2 class="why-use-title text-3xl font-bold text-gray-800 mb-8 text-center">
+                                    Why to use shock dyno adapters for MTB dampers?
+                                </h2>
+                                
+                                <div class="why-use-content text-gray-600 leading-loose text-lg mb-8">
+                                    <p class="mb-6">
+                                      Shock dyno adapters for MTB dampers are essential components in the evaluation of suspension systems, acting as the interface between the shock dyno and the specific geometry of the bicycle damper. By providing a standardized connection, these adapters ensure that the test conditions accurately replicate real-world scenarios, leading to more reliable and repeatable results.
+                                    </p>
+                                    
+                                    
+                                    
+                                    <div class="why-use-highlight bg-gradient-to-r from-yellow-50 to-yellow-100 p-6 rounded-xl border-l-4 border-orange-500 my-8">
+                                        <p class="m-0 italic text-orange-900 font-medium">
+                                           This precision is paramount in the development and fine-tuning of mountain bike suspension systems, allowing engineers and manufacturers to optimize performance and responsiveness. With AP Measurement shock dyno adapters, the testing process becomes a cornerstone in achieving the highest level of accuracy, ultimately contributing to the advancement of MTB suspension technology.
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Footer -->
+    <div data-include="/Footer/footer.html"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Scroll Animations
+            function initScrollAnimations() {
+                const elements = document.querySelectorAll('.scroll-animate');
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('animate');
+                        }
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                });
+                
+                elements.forEach(element => {
+                    observer.observe(element);
+                });
+            }
+
+            // Category Tab Functionality
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const categoryContents = document.querySelectorAll('.category-content');
+            
+            // Set initial active state
+            categoryTabs.forEach(tab => {
+                if (tab.classList.contains('active')) {
+                    const category = tab.getAttribute('data-category');
+                    showCategory(category);
+                }
+            });
+            
+            // Add click event listeners to tabs
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Remove active class from all tabs
+                    categoryTabs.forEach(t => {
+                        t.classList.remove('active');
+                        t.classList.remove('bg-orange-50');
+                        t.classList.remove('text-orange-600');
+                        t.classList.remove('border-orange-500');
+                        t.classList.remove('translate-x-2');
+                        t.classList.remove('shadow-[0_10px_25px_rgba(249,115,22,0.15)]');
+                        t.querySelector('.category-icon').classList.remove('bg-white');
+                        t.querySelector('.category-icon').classList.remove('shadow-[0_5px_15px_rgba(249,115,22,0.2)]');
+                    });
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    this.classList.add('bg-orange-50');
+                    this.classList.add('text-orange-600');
+                    this.classList.add('border-orange-500');
+                    this.classList.add('translate-x-2');
+                    this.classList.add('shadow-[0_10px_25px_rgba(249,115,22,0.15)]');
+                    this.querySelector('.category-icon').classList.add('bg-white');
+                    this.querySelector('.category-icon').classList.add('shadow-[0_5px_15px_rgba(249,115,22,0.2)]');
+                    
+                    // Show corresponding content
+                    showCategory(category);
+                    
+                    // Trigger scroll animations for new content
+                    setTimeout(initScrollAnimations, 300);
+                });
+            });
+            
+            function showCategory(category) {
+                // Hide all category contents
+                categoryContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Show selected category content
+                const activeContent = document.getElementById(`${category}-content`);
+                if (activeContent) {
+                    activeContent.classList.add('active');
+                }
+            }
+            
+            // Button hover effects
+            const buttons = document.querySelectorAll('.btn-animate, .action-button, .why-use-cta-button');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+            
+            // Card hover effects
+            const cards = document.querySelectorAll('.adapter-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Add ripple effect to buttons
+            document.querySelectorAll('.action-button, .btn-animate, .why-use-cta-button').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const ripple = document.createElement('span');
+                    ripple.style.cssText = `
+                        position: absolute;
+                        border-radius: 50%;
+                        background: rgba(255, 255, 255, 0.7);
+                        transform: scale(0);
+                        animation: ripple-animation 0.6s linear;
+                        pointer-events: none;
+                        z-index: 1;
+                    `;
+                    
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    ripple.style.width = ripple.style.height = Math.max(rect.width, rect.height) + 'px';
+                    
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+            
+            // Initialize everything
+            initScrollAnimations();
+        });
+    </script>
+ 
+</body>
+</html>

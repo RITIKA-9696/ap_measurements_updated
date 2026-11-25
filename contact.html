@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png">
+<link rel="manifest" href="/favicon_io/site.webmanifest">
+  <title>Contact - AP Measurements</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./include.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/Header/header.css">
+  <link rel="stylesheet" href="/Footer/footer.css">
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'blue-primary': '#155379',
+            'laba-blue': '#155379',
+            'orange-500': '#f97316',
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+            'float': 'float 3s ease-in-out infinite',
+            'pulse-slow': 'pulse 2s ease-in-out infinite',
+            'shimmer': 'shimmer 2s linear infinite',
+            'slide-in': 'slideIn 0.5s ease-out forwards',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% center' },
+              '100%': { backgroundPosition: '200% center' },
+            },
+            slideIn: {
+              '0%': { opacity: '0', transform: 'translateX(-20px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    .animate-gradient-shift {
+      background-size: 200% 200%;
+      animation: gradient-shift 3s ease infinite;
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .input-focus {
+      transition: all 0.3s ease;
+    }
+    
+    .input-focus:focus {
+      transform: scale(1.02);
+    }
+    
+    .success-bounce {
+      animation: bounce 0.5s ease;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen font-inter">
+
+  <!-- ==================== HEADER ==================== -->
+  <div data-include="/Header/header.html"></div>
+
+  <!-- ==================== CONTACT PAGE ==================== -->
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="py-8 md:py-12">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-10 opacity-0 animate-fade-in-up">
+          <h1 class="text-2xl md:text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent animate-gradient-shift">
+            Contact AP MEASUREMENTS
+          </h1>
+          <p class="text-gray-600 mt-3 max-w-xl mx-auto text-sm">
+            Get in touch for precision suspension solutions
+          </p>
+          
+          <!-- Animated dots -->
+          <div class="flex justify-center gap-1 mt-4">
+            <div class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
+            <div class="w-2 h-2 bg-blue-400 rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
+            <div class="w-2 h-2 bg-blue-400 rounded-full animate-pulse" style="animation-delay: 0.4s"></div>
+          </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex flex-col lg:flex-row gap-6 max-w-5xl mx-auto">
+          
+          <!-- Left Column - Contact Info -->
+          <div class="lg:w-2/5 space-y-5">
+            <!-- Contact Card -->
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover opacity-0 animate-fade-in-up" style="animation-delay: 0.2s">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-8 h-1 bg-orange-500 rounded-full"></div>
+                <h3 class="text-lg font-semibold text-gray-800">Quick Contact</h3>
+              </div>
+              
+              <div class="space-y-4">
+                <!-- Email -->
+                <div class="flex items-start gap-3 group">
+                  <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center group-hover:bg-blue-200 transition-colors">
+                    <i class="fas fa-envelope text-blue-600 text-sm"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-gray-500">Email</p>
+                    <p class="text-sm font-medium text-gray-800">ashish@apmeasurements.com</p>
+                  </div>
+                </div>
+                
+                <!-- Phone -->
+                <div class="flex items-start gap-3 group">
+                  <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center group-hover:bg-green-200 transition-colors">
+                    <i class="fas fa-phone text-green-600 text-sm"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-gray-500">Phone</p>
+                    <p class="text-sm font-medium text-gray-800">+91 8793505677</p>
+                  </div>
+                </div>
+                
+                <!-- Address -->
+                <div class="flex items-start gap-3 group">
+                  <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center group-hover:bg-orange-200 transition-colors">
+                    <i class="fas fa-map-marker-alt text-orange-600 text-sm"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-gray-500">Location</p>
+                    <p class="text-sm font-medium text-gray-800">Pune, Maharashtra</p>
+                    <p class="text-xs text-gray-500 mt-1">India 411035</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Hours -->
+              <div class="mt-6 pt-5 border-t border-gray-100">
+                <p class="text-xs text-gray-500 mb-2">Response Time</p>
+                <p class="text-sm font-medium text-gray-800">Within 24 hours</p>
+              </div>
+            </div>
+            
+            <!-- Map -->
+            <!-- <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover opacity-0 animate-fade-in-up" style="animation-delay: 0.3s">
+              <div class="p-5">
+                <h4 class="font-semibold text-gray-800 mb-3">Our Location</h4>
+                <div class="h-48 rounded-lg overflow-hidden">
+                  <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.265588856342!2d73.91456!3d18.562695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c147b8b3a3bf%3A0x6f7fdcc8e4d6c77e!2sLotus%20Laxmi-2%2C%20Sr.%20No.%2040%2F1%2F4%2F4%2C%20FL%20No%20C-504%2C%20Ravet%2C%20Pimpri-Chinchwad%2C%20Maharashtra%20411035%2C%20India!5e0!3m2!1sen!2sus!4v1647857293159" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                  </iframe>
+                </div>
+              </div>
+            </div> -->
+          </div>
+          
+          <!-- Right Column - Form -->
+          <div class="lg:w-3/5">
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover opacity-0 animate-fade-in-up" style="animation-delay: 0.4s">
+              <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-1 bg-blue-600 rounded-full"></div>
+                <h3 class="text-lg font-semibold text-gray-800">Send Message</h3>
+              </div>
+              
+              <form id="contact-form" class="space-y-4">
+                <!-- Name & Email -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">Name *</label>
+                    <input type="text" name="name" required
+                      class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">Email *</label>
+                    <input type="email" name="email" required
+                      class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                  </div>
+                </div>
+                
+                <!-- Phone -->
+                <div>
+                  <label class="block text-xs font-medium text-gray-700 mb-1">Phone *</label>
+                  <input type="tel" name="phone" required
+                    class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                </div>
+                
+                <!-- Company -->
+                <div>
+                  <label class="block text-xs font-medium text-gray-700 mb-1">Company</label>
+                  <input type="text" name="company"
+                    class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                </div>
+                
+                <!-- Message -->
+                <div>
+                  <label class="block text-xs font-medium text-gray-700 mb-1">Message *</label>
+                  <textarea name="message" rows="3" required
+                    class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg input-focus focus:border-blue-500 focus:ring-1 focus:ring-blue-500"></textarea>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" id="submit-btn"
+                  class="w-full bg-gradient-to-r from-blue-600 to-blue-800 text-white py-3 rounded-lg font-semibold text-sm hover:from-blue-700 hover:to-blue-900 transition-all duration-300 transform hover:scale-[1.02] active:scale-95 mt-6 flex items-center justify-center">
+                  <span id="submit-text">Send Message</span>
+                  <svg id="loading-spinner" class="hidden w-4 h-4 ml-2 animate-spin" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                </button>
+                
+                <!-- Success/Error Message -->
+                <div id="form-message" class="mt-4 hidden animate-slide-in"></div>
+              </form>
+              
+              <!-- Quick Note -->
+              <div class="mt-6 pt-5 border-t border-gray-100">
+                <p class="text-xs text-gray-500">
+                  <i class="fas fa-info-circle text-blue-500 mr-1"></i>
+                  We respond within 24 hours. For urgent queries, call +91 8793505677
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Floating Icons -->
+        <!-- <div class="fixed right-6 bottom-6 flex flex-col gap-3 z-10">
+          <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-lg animate-float cursor-pointer" 
+               onclick="window.location.href='tel:+918793505677'">
+            <i class="fas fa-phone text-sm"></i>
+          </div>
+          <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg animate-float" 
+               style="animation-delay: 0.5s" 
+               onclick="window.location.href='mailto:ashish@apmeasurements.com'">
+            <i class="fas fa-envelope text-sm"></i>
+          </div>
+        </div> -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <div data-include="/Footer/footer.html"></div>
+
+  <!-- JavaScript -->
+  <script>
+  emailjs.init("nASjWWcC4ExTn0he6");
+
+  const form = document.getElementById("contact-form");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    emailjs.sendForm(
+      "service_0it78tp",
+      "template_qq3lgby",
+      this
+    ).then(
+      function () {
+        alert("✅ Message sent successfully!");
+        form.reset();
+      },
+      function (error) {
+        console.error("FAILED...", error);
+        alert("❌ Failed to send message: " + error.text);
+      }
+    );
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - LABA7</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Include Script (Header/Footer) -->
+    <script src="../include.js"></script>
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Header/Footer CSS -->
+    <link rel="stylesheet" href="../Header/header.css">
+    <link rel="stylesheet" href="../Footer/footer.css">
+
+    <style>
+        /* Base Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: #F9F8F6; color: #374151; line-height: 1.6; overflow-x: hidden; min-height: 100vh; scroll-behavior: smooth; }
+
+        /* Dark Theme Overrides */
+        .text-gray-800 { color: #e6f1ff; }
+        .text-gray-600 { color: #a8b2d1; }
+        .text-gray-900 { color: #ffffff; }
+        .bg-gray-50 { background-color: #112240; }
+        .bg-white { background-color: #112240; border: 1px solid #233554; }
+
+        /* Product Main Image & Thumbnails */
+        .main-image-container {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #e2e8f0;
+            height: 400px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        .main-image-container img { max-height: 100%; max-width: 100%; object-fit: contain; }
+        
+        .thumbnail-container {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+        .thumbnail-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            background: #ffffff;
+            padding: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .thumbnail-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .thumbnail-box:hover, .thumbnail-box.active { border-color: #f97316; }
+
+        /* Accordion Styles */
+        .accordion-item { border-bottom: 1px solid #e5e7eb; }
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 0;
+            cursor: pointer;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1f2937;
+            user-select: none;
+            transition: color 0.2s;
+        }
+        .accordion-header:hover { color: #f97316; }
+        .accordion-header i { transition: transform 0.3s ease; font-size: 0.875rem; color: #6b7280; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+        
+        /* Specs Table */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 3rem;
+            margin-bottom: 1.5rem;
+        }
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .spec-label { color: #6b7280; font-size: 0.95rem; }
+        .spec-value { color: #1f2937; font-weight: 500; font-size: 0.95rem; text-align: right; max-width: 60%; }
+        
+        /* Features Tags */
+        .feature-tag {
+            display: inline-block;
+            background-color: #f3f4f6;
+            color: #374151;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin: 0 0.5rem 0.5rem 0;
+            border: 1px solid #e5e7eb;
+        }
+
+        /* Zigzag Layout */
+        .zigzag-row { display: flex; align-items: center; gap: 2rem; margin-bottom: 3rem; }
+        .zigzag-row.reverse { flex-direction: row-reverse; }
+        .zigzag-image { flex: 1; background: #f8fafc; border-radius: 12px; padding: 2rem; display: flex; justify-content: center; border: 1px solid #e2e8f0; }
+        .zigzag-image img { max-height: 250px; object-fit: contain; }
+        .zigzag-text { flex: 1; }
+        
+        @media (max-width: 768px) {
+            .zigzag-row, .zigzag-row.reverse { flex-direction: column; }
+            .specs-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 pt-16 md:pt-20">
+
+    <div data-include="/Header/header.html"></div>
+
+    <section class="py-12 md:py-20">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-5xl mx-auto">
+                
+                <div class="mb-6">
+                    <a href="javascript:history.back()" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition">
+                        <i class="fas fa-arrow-left mr-2"></i> Back
+                    </a>
+                </div>
+
+                <div id="product-container" class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200 p-6 md:p-10">
+                    <!-- Dynamic Content Injected Here -->
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div data-include="/Footer/footer.html"></div>
+
+    <script>
+        // ==========================================
+        // DYNAMIC PRODUCT DATA
+        // ==========================================
+        const products = {
+            '1': {
+                name: 'CRY5085 Analog Output Class D 10W - ADD',
+                badge: 'NEW',
+                images: [
+                    'https://via.placeholder.com/600x400/f3f4f6/9ca3af?text=CRY5085+Main',
+                    'https://via.placeholder.com/600x400/e2e8f0/64748b?text=CRY5085+Angle+1',
+                    'https://via.placeholder.com/600x400/e2e8f0/64748b?text=CRY5085+Angle+2',
+                    'https://via.placeholder.com/600x400/e2e8f0/64748b?text=CRY5085+Back',
+                    'https://via.placeholder.com/600x400/e2e8f0/64748b?text=CRY5085+Ports'
+                ],
+                description: [
+                    "The CRY5085 ADD analog output module is a professional test device designed for high-quality acoustic excitation and precision signal generation...",
+                    "The module features an integrated 10 W high-performance Class D power amplifier..."
+                ],
+                downloads: [
+                    { title: 'CRY5085 Datasheet (PDF)', url: 'ap_measurements/CRY5085_pdf.pdf', icon: 'fa-file-pdf' }
+                ],
+                highlights: [
+                    { title: 'Precision Signal Generation', desc: '32-bit DAC resolution with up to 192 kS/s sampling rate.', img: 'https://via.placeholder.com/400x300/f3f4f6/9ca3af?text=H1' },
+                    { title: 'Built-in Class D Amplifier', desc: 'Integrated 10W Class D power amplifier delivering up to 30 Vpk.', img: 'https://via.placeholder.com/400x300/f3f4f6/9ca3af?text=H2' }
+                ],
+                specs: {
+                    'Channel': '2',
+                    'DAC Resolution': '32 bit',
+                    'Sampling Rate': '(48 / 96 / 192) kS/s, optional'
+                },
+                features: ['32-bit high resolution', 'Built-in 10 W Class-D Amplifier']
+            },
+            '2': {
+                name: 'CRY5620 SonoDAQ Go',
+                badge: 'NEW',
+                images: [
+                    'https://via.placeholder.com/600x400/f3f4f6/9ca3af?text=CRY5620+Main',
+                    'https://via.placeholder.com/600x400/e2e8f0/64748b?text=SonoDAQ+Front',
+                    'https://via.placeholder.com/600x400/e2e8f0/64748b?text=SonoDAQ+Back',
+                    'https://via.placeholder.com/600x400/e2e8f0/64748b?text=SonoDAQ+Side',
+                    'https://via.placeholder.com/600x400/e2e8f0/64748b?text=SonoDAQ+Ports'
+                ],
+                description: [
+                    "SonoDAQ Go is a dual-slot portable chassis within the SonoDAQ platform, designed for small-scale acoustic, vibration, and electroacoustic testing applications. It can simultaneously accommodate two different types of input or output modules, enabling users to quickly build an independent test front end for desktop debugging, production-line workstations, educational demonstrations, and rapid on-site troubleshooting.",
+                    "Compared with large multi-module chassis systems, SonoDAQ Go places greater emphasis on lightweight deployment and a plug-and-play user experience. Engineers can complete channel configuration, real-time monitoring, data recording, and basic analysis directly in OpenTest without deploying a full chassis system for limited channel counts or small input/output setups.",
+                    "For teams that frequently move between R&D laboratories, production lines, and field environments, SonoDAQ Go retains the flexibility of the SonoDAQ modular ecosystem while reducing overall system complexity.",
+                    "SonoDAQ Go supports openDAQ for direct device control and seamless integration with openDAQ-based test environments. An SDK is also available for custom integration into existing test and automation systems."
+                ],
+                downloads: [
+                    { title: 'CRY5620 Datasheet (PDF)', url: 'ap_measurements/CRY5620_pdf.pdf', icon: 'fa-file-pdf' }
+                ],
+                highlights: [
+                    { 
+                        title: 'Dual-Slot Configuration for Quick Setup', 
+                        desc: 'Supports deployment of two SonoDAQ functional modules, suitable for small multi-channel acquisition, input-output combinations, excitation output, or mixed signal access tasks.', 
+                        img: 'https://via.placeholder.com/400x300/f3f4f6/9ca3af?text=Dual-Slot+Setup' 
+                    },
+                    { 
+                        title: 'Inherits the SonoDAQ Module Ecosystem', 
+                        desc: 'Designed for the SonoDAQ modular architecture, it can serve as a lightweight carrier platform for modules such as IED, ADD, LMQ, AOS, IES, etc.', 
+                        img: 'https://via.placeholder.com/400x300/f3f4f6/9ca3af?text=Module+Ecosystem' 
+                    },
+                    { 
+                        title: 'Portable Design for Desktop and Field Use', 
+                        desc: 'The dual-slot portable design is more suitable for placement near the test subject, reducing the wiring complexity caused by long-distance sensor cables.', 
+                        img: 'https://via.placeholder.com/400x300/f3f4f6/9ca3af?text=Portable+Design' 
+                    },
+                    { 
+                        title: 'Dual Ethernet Network Interfaces', 
+                        desc: 'Equipped with dual Ethernet network interfaces, it can be used for device networking, host communication, and integration with automation systems, meeting the network access needs of production line testing stations.', 
+                        img: 'https://via.placeholder.com/400x300/f3f4f6/9ca3af?text=Dual+Ethernet' 
+                    },
+                    { 
+                        title: 'OpenTest Collaboration', 
+                        desc: 'With OpenTest, the SonoDAQ Go can complete channel configuration, real-time waveforms, FFT, frequency sweeps, sound power, or custom testing processes within a unified software interface.', 
+                        img: 'https://via.placeholder.com/400x300/f3f4f6/9ca3af?text=OpenTest+Collab' 
+                    }
+                ],
+                specs: {
+                    'Module Slots': '2 Slots',
+                    'Interfaces': 'USB-C / Ethernet / CAN FD',
+                    'User Interface': '5.0" Touchscreen',
+                    'Wireless Connectivity': 'Wi-Fi (Built-in Antenna)',
+                    'Positioning': 'GPS (Built-in Antenna)',
+                    'Isolation': '1000 V',
+                    'Channel': '8 channels per mainframe',
+                    'Synchronization': 'PTP (IEEE 1588v2)',
+                    'Power': 'DC / PoE (PD Only) / Built-in Battery',
+                    'Internal Storage': '256GB microSD card (2TB optional)',
+                    'Calibration': 'Self-calibration / On-site calibration service',
+                    'Firmware Upgrade': 'OTA / Browser',
+                    'Ambient Temperature': '-20°C ~ 50°C',
+                    'Heat Dissipation': 'Fanless',
+                    'Class of Protection': 'IP67'
+                },
+                features: [
+                    'Lightweight dual-slot design', 
+                    'Ideal for compact sound and vibration testing', 
+                    'Compatible with the SonoDAQ modular ecosystem'
+                ]
+            }
+        };
+
+        // ==========================================
+        // RENDER LOGIC
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            const product = products[productId];
+            
+            const container = document.getElementById('product-container');
+
+            if (product) {
+                // 1. Description
+                let descHtml = product.description.map(p => `<p class="text-gray-600 mb-4 text-sm md:text-base leading-relaxed">${p}</p>`).join('');
+                
+                // 2. Thumbnails
+                let thumbnailsHtml = product.images.map((img, index) => `
+                    <div class="thumbnail-box ${index === 0 ? 'active' : ''}" onclick="changeMainImage('${img}', this)">
+                        <img src="${img}" alt="Thumbnail ${index}">
+                    </div>
+                `).join('');
+
+                // 3. Downloads
+                let downloadsHtml = product.downloads.map(dl => `
+                    <a href="${dl.url}" target="_blank" class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition border border-gray-200 mb-2">
+                        <i class="fas ${dl.icon} text-red-500 text-xl mr-3"></i>
+                        <span class="font-medium text-gray-700">${dl.title}</span>
+                        <i class="fas fa-download ml-auto text-gray-400"></i>
+                    </a>
+                `).join('');
+
+                // 4. Zigzag Highlights
+                let highlightsHtml = product.highlights.map((h, index) => {
+                    const isReverse = index % 2 !== 0;
+                    return `
+                        <div class="zigzag-row ${isReverse ? 'reverse' : ''}">
+                            <div class="zigzag-image">
+                                <img src="${h.img}" alt="${h.title}">
+                            </div>
+                            <div class="zigzag-text">
+                                <h4 class="text-xl font-bold text-gray-800 mb-3">${h.title}</h4>
+                                <p class="text-gray-600">${h.desc}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                // 5. Specs Grid
+                let specsHtml = '';
+                for (const [key, value] of Object.entries(product.specs)) {
+                    specsHtml += `
+                        <div class="spec-row">
+                            <span class="spec-label">${key}</span>
+                            <span class="spec-value">${value}</span>
+                        </div>
+                    `;
+                }
+
+                // 6. Features
+                let featuresHtml = product.features.map(f => `<span class="feature-tag">${f}</span>`).join('');
+
+                // Inject HTML
+                container.innerHTML = `
+                    <div class="grid md:grid-cols-2 gap-8 md:gap-12 mb-12">
+                        <!-- Image Section -->
+                        <div>
+                            <div class="main-image-container">
+                                <img id="main-product-image" src="${product.images[0]}" alt="${product.name}">
+                            </div>
+                            <div class="thumbnail-container">
+                                ${thumbnailsHtml}
+                            </div>
+                        </div>
+                        
+                        <!-- Info Section -->
+                        <div class="flex flex-col justify-center">
+                            ${product.badge ? `<span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded mb-3 inline-block w-max">${product.badge}</span>` : ''}
+                            <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4 leading-tight">${product.name}</h1>
+                            
+                            <div class="mb-8">
+                                ${descHtml}
+                            </div>
+                            
+                            <button onclick="alert('Quote request added!')" class="w-max bg-[#1e1b4b] hover:bg-[#312e81] text-white font-bold py-3 px-8 rounded-lg transition duration-300 shadow-md">
+                                Add to Quote
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Accordions -->
+                    <div class="mt-8 border-t border-gray-200">
+                        
+                        <!-- Downloads -->
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Downloads</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="pb-4">${downloadsHtml}</div>
+                            </div>
+                        </div>
+
+                        <!-- Highlights -->
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Product Highlights</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="py-6">${highlightsHtml}</div>
+                            </div>
+                        </div>
+
+                        <!-- Specs -->
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Technical Specifications</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="py-6">
+                                    <div class="specs-grid">${specsHtml}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>Main Features</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="py-6 flex flex-wrap gap-2">${featuresHtml}</div>
+                            </div>
+                        </div>
+
+                    </div>
+                `;
+                
+                // Auto open first accordion (Downloads)
+                const firstAccordion = document.querySelector('.accordion-header');
+                if(firstAccordion) toggleAccordion(firstAccordion);
+
+            } else {
+                container.innerHTML = `<div class="text-center py-10"><h2 class="text-2xl font-bold text-gray-800">Product Not Found</h2></div>`;
+            }
+        });
+
+        // Change Main Image
+        function changeMainImage(src, element) {
+            document.getElementById('main-product-image').src = src;
+            document.querySelectorAll('.thumbnail-box').forEach(box => box.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Accordion Toggle
+        function toggleAccordion(headerElement) {
+            const content = headerElement.nextElementSibling;
+            const icon = headerElement.querySelector('i');
+            
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+</body>
+</html>
