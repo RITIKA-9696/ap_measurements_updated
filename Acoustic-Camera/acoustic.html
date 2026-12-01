@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acoustic Imaging Cameras - CRYSOUND</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Include Script (Header/Footer) -->
+    <script src="../include.js"></script>
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Header/Footer CSS -->
+    <link rel="stylesheet" href="/Header/header.css">
+    <link rel="stylesheet" href="/Footer/footer.css">
+
+    <style>
+        /* Base Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: #f6f7fb; color: #374151; line-height: 1.55; overflow-x: hidden; }
+
+        /* Brand Colors */
+        .text-brand { color: #120A4B; }
+        .bg-brand { background-color: #120A4B; }
+
+        /* Keyframes (CSS only) */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+        @keyframes badgePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); } 50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); } }
+        @keyframes rowIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+
+        /* Hero banner */
+        .page-hero {
+            background-color: #120A4B;
+            background-image: radial-gradient(circle at 80% 20%, #2a1f8f 0%, #120A4B 60%);
+            padding: 3rem 0 4.5rem;
+            color: #fff;
+        }
+        .page-hero .eyebrow { color: #60a5fa; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; animation: fadeInUp 0.6s ease 0.05s both; }
+        .page-hero h1 { animation: fadeInUp 0.6s ease 0.15s both; }
+        .page-hero p { animation: fadeInUp 0.6s ease 0.25s both; }
+
+        /* Cards wrapper overlaps hero */
+        .cards-wrap { margin-top: -3rem; position: relative; z-index: 2; }
+
+        /* Product card */
+        .p-card {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            animation: fadeInUp 0.6s ease both;
+        }
+        .p-card:nth-child(1) { animation-delay: 0.20s; }
+        .p-card:nth-child(2) { animation-delay: 0.30s; }
+        .p-card:nth-child(3) { animation-delay: 0.40s; }
+        .p-card:nth-child(4) { animation-delay: 0.50s; }
+        .p-card:nth-child(5) { animation-delay: 0.60s; }
+        .p-card:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(18, 10, 75, 0.12); border-color: #cfd0ee; }
+        .p-card.active { border-color: #120A4B; box-shadow: 0 0 0 2px #120A4B, 0 14px 28px rgba(18, 10, 75, 0.15); }
+
+        .p-img {
+            height: 130px;
+            background: linear-gradient(145deg, #f3f4f9, #e9ebf4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.6rem;
+            color: #9ca3af;
+            font-size: 2rem;
+            overflow: hidden;
+        }
+        .p-img img { max-height: 100%; max-width: 100%; object-fit: contain; transition: transform 0.4s ease; }
+        .p-card:hover .p-img img { transform: scale(1.06); }
+
+        .p-badge {
+            position: absolute; top: 8px; left: 8px;
+            background: #ef4444; color: #fff;
+            font-size: 0.65rem; font-weight: 700;
+            padding: 2px 8px; border-radius: 4px;
+            animation: popIn 0.5s ease 0.3s both, badgePulse 2s ease-in-out 1s infinite;
+        }
+
+        .p-body { padding: 0.8rem 0.9rem 0.9rem; display: flex; flex-direction: column; flex: 1; }
+        .p-code { font-size: 0.68rem; font-weight: 700; color: #3b82f6; letter-spacing: 0.05em; }
+        .p-name { font-size: 0.88rem; font-weight: 700; color: #120A4B; line-height: 1.3; margin: 0.15rem 0 0.5rem; }
+        .p-meta { font-size: 0.72rem; color: #6b7280; margin-bottom: 0.4rem; }
+        .p-meta strong { display: block; color: #1f2937; font-size: 0.78rem; font-weight: 600; }
+
+        .p-toggle {
+            margin-top: auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding-top: 0.6rem;
+            border-top: 1px solid #f0f1f5;
+            font-size: 0.75rem; font-weight: 600; color: #120A4B;
+        }
+        .p-toggle i { transition: transform 0.3s ease; font-size: 0.7rem; }
+        .p-card.active .p-toggle i { transform: rotate(180deg); }
+        .p-card.active .p-toggle span { color: #3b82f6; }
+
+        /* Expand panel (below the cards) */
+        .detail-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.45s ease, margin-top 0.45s ease;
+            scroll-margin-top: 90px;
+        }
+        .detail-panel.open { grid-template-rows: 1fr; margin-top: 1.25rem; }
+        .detail-inner { overflow: hidden; min-height: 0; }
+        .detail-box {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 1.1rem 1.25rem 1.25rem;
+            box-shadow: 0 10px 26px rgba(18, 10, 75, 0.07);
+        }
+        .detail-box.swap { animation: fadeIn 0.4s ease both; }
+        .detail-head {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 1rem; padding-bottom: 0.7rem; margin-bottom: 0.8rem;
+            border-bottom: 1px solid #eef0f5;
+        }
+        .detail-head h2 { font-size: 1.05rem; font-weight: 700; color: #120A4B; }
+        .detail-head .code { font-size: 0.72rem; color: #6b7280; }
+        .close-btn {
+            width: 30px; height: 30px; border-radius: 50%;
+            border: 1px solid #e5e7eb; background: #fff; color: #6b7280;
+            cursor: pointer; font-size: 0.8rem;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+        .close-btn:hover { background: #120A4B; color: #fff; transform: rotate(90deg); }
+
+        .spec-title { font-size: 0.8rem; font-weight: 700; color: #120A4B; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+
+        /* Spec tables */
+        .spec-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+        .spec-table { width: 100%; border-collapse: collapse; }
+        .spec-table td { padding: 0.5rem 0.4rem; border-bottom: 1px solid #f1f2f6; font-size: 0.78rem; vertical-align: top; }
+        .spec-table td:first-child { color: #6b7280; width: 42%; }
+        .spec-table td:last-child { color: #1f2937; font-weight: 500; }
+        .spec-table tr { transition: background-color 0.2s ease; animation: rowIn 0.4s ease both; }
+        .spec-table tr:hover { background-color: #f8f7ff; }
+
+        .note {
+            margin-top: 0.8rem; font-size: 0.75rem; color: #6b7280;
+            background: #f8f9fc; border: 1px dashed #d8dbe8; border-radius: 8px; padding: 0.5rem 0.75rem;
+        }
+
+        /* Feature tags */
+        .feature-tag {
+            display: inline-block; background: #f3f4f6; color: #374151;
+            padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.74rem; font-weight: 500;
+            margin: 0 0.4rem 0.4rem 0; border: 1px solid #e5e7eb;
+            transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+            animation: popIn 0.4s ease both;
+        }
+        .feature-tag:hover { transform: translateY(-2px); background: #eef2ff; border-color: #120A4B; }
+
+        .quote-btn { transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease; }
+        .quote-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(18, 10, 75, 0.3); background-color: #1e1565; }
+
+        @media (max-width: 768px) {
+            .spec-tables { grid-template-columns: 1fr; }
+            .page-hero { padding: 2.25rem 0 4rem; }
+            .detail-box { padding: 0.9rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER INCLUDE -->
+    <div data-include="/Header/header.html"></div>
+
+    <!-- HERO -->
+    <section class="page-hero pt-24 md:pt-28">
+        <div class="container mx-auto px-4 md:px-8 max-w-6xl">
+            <div class="eyebrow mb-2">Acoustic Imaging</div>
+            <h1 class="text-2xl md:text-4xl font-bold mb-2 leading-tight">Acoustic Cameras</h1>
+            <p class="text-gray-300 text-sm max-w-xl">Pinpoint leaks, partial discharge and noise sources in real time. Click any model to view its technical specifications.</p>
+        </div>
+    </section>
+
+    <!-- PRODUCT LIST -->
+    <section class="cards-wrap pb-14">
+        <div class="container mx-auto px-4 md:px-8 max-w-6xl">
+
+            <div id="cards" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
+                <!-- Cards injected here -->
+            </div>
+
+            <!-- Expanding details (below the cards) -->
+            <div id="detail-panel" class="detail-panel">
+                <div class="detail-inner">
+                    <div id="detail-box" class="detail-box"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER INCLUDE -->
+    <div data-include="/Footer/footer.html"></div>
+
+    <script>
+        // ==========================================
+        // PRODUCT DATA
+        // ==========================================
+        const products = [
+            {
+    id: 'cry8025',
+    code: 'CRY8025',
+    name: 'SonoCam Pocket Pro Acoustic Camera',
+    badge: 'NEW',
+    img: '/Acoustic-Camera/CRY8025.webp',
+    meta: [
+        { label: 'Mic Array', value: '64 channels' },
+        { label: 'Frequency', value: '2 kHz ~ 65 kHz' },
+        { label: 'SPL', value: '28 dB ~ 132 dB' }
+    ],
+    specs: [
+        ['Mic Array', '64 channels'],
+        ['Frequency', '2 kHz ~ 65 kHz'],
+        ['SPL', '28 dB ~ 132 dB'],
+        ['Dynamic Range', 'Up to 12 dB'],
+        ['Distance', '0.3 m ~ 120 m'],
+        ['Minimum Detectable Leak', '10 m : 0.012 L/min, 2.7 bar'],
+        ['FOV', '66° (H) × 52° (V)'],
+        ['Resolution', '5M pixels'],
+        ['Focal length', '2.26 mm'],
+        ['Autofocus', 'Yes'],
+        ['LED Light', 'Yes'],
+        ['Resolution', '800 × 480'],
+        ['Size', '4.3 inches'],
+        ['Screen', 'Capacitive touchscreen'],
+        ['Brightness', 'Max 400 nits, support adjustment'],
+        ['Storage Capacity', '32 GB (internal)'],
+        ['Storage Format', 'jpg (picture), .mp4 (video), .wav (audio), .cdat (data)'],
+        ['Video Length', 'Maximum 5 minutes'],
+        ['Data Export', 'USB-C and Wi-Fi'],
+        ['Size', '150 × 83 × 27.5 mm / 5.91 × 3.27 × 1.08 inches'],
+        ['Weight', '270 g / 0.595 lbs'],
+        ['Wi-Fi', '802.11a/b/g/n/ac'],
+        ['Bluetooth', 'BT 5.2'],
+        ['Battery', '3.85 V, 3900 mAh'],
+        ['Power Supply', '9 V DC/1 A (Charging via USB-C)'],
+        ['Battery Operating Time', '3 hours'],
+        ['IP Rate', 'IP54'],
+        ['Operating Temperature', '-20 °C to +50 °C'],
+        ['Storage Temperature', '-20 °C to +55 °C'],
+        ['Operating Humidity', '10 ~ 95 % non-condensing'],
+        ['Features', 'Sound visualization and localization, Gas Leak detection, Partial discharge detection, Photos and videos recording, Automatic or manual frequency filter'],
+        ['USB-C', '1 x USB3.0 - for charging, HDMI, data export, and headphone output'],
+        ['Language', 'Chinese, English, Korean, French, Japanese, Russian, German, Italian, etc.']
+    ],
+    features: []
+},
+            {
+    id: 'cry8124',
+    code: 'CRY8124',
+    name: 'Advanced Acoustic Imaging Camera',
+    badge: 'NEW',
+    img: '/Acoustic-Camera/CRY8124.webp',
+    meta: [
+        { label: 'Microphone Array', value: '200 MEMS microphones' },
+        { label: 'Frequency Range', value: '2k - 100k Hz' },
+        { label: 'SPL Range', value: '28 - 132 dB' }
+    ],
+    specs: [
+        ['Microphone Array', '200 MEMS microphones'],
+        ['Frequency Range', '2k - 100k Hz'],
+        ['SPL Range', '28 - 132 dB'],
+        ['Minimum Detectable Leak', '10 m: 0.0022 L/min, 5.6 bar; 0.5 m: 0.0015 L/min, 5.6 bar'],
+        ['Test Distance', '0.2 - 240 m (1 - 787 ft)'],
+        ['Camera FOV', '120°(D) 94°(H) × 76°(V)'],
+        ['Focal Length', '2.3 mm (0.09 inches)'],
+        ['Camera Pixel', '13M pixel'],
+        ['Digital Zoom', '1x - 6x'],
+        ['Fill Light', '4 x LED'],
+        ['Resolution', '1920 x 1200'],
+        ['Size', '8 inches'],
+        ['Touchscreen', 'Capacitive touchscreen'],
+        ['Brightness', '600 nits, supports auto and manual adjustment'],
+        ['Storage', '64GB internal, 64GB external microSD card'],
+        ['Data Format', 'jpg (picture), .mp4 (video), .wav (audio), .cdat (data)'],
+        ['Video Length', '5 minutes'],
+        ['Data Export', 'USB-C, Wi-Fi, microSD card'],
+        ['Battery Capacity', '6600mAh @ 7.2V'],
+        ['Battery Type', 'Smart battery with indicator, replaceable'],
+        ['Battery Life', 'Up to 5 hours'],
+        ['Operating Temperature', '-20 to +50°C, 10% - 95% RH, non-condensing'],
+        ['Storage Temperature', '-20 to +70°C, 10% - 95% RH, non-condensing'],
+        ['IP Rating', 'IP54'],
+        ['Size', '270x190x51 mm (10.6x7.5x2.0 inches)'],
+        ['Weight', '1.5 kg (3.31 lbs)'],
+        ['Wi-Fi', '802.11a/b/g/n/ac'],
+        ['Bluetooth', 'BT 5.2'],
+        ['GNSS', 'GPS+BDS+GLONASS+GALILEO+QZSS'],
+        ['Warranty', '2 years'],
+        ['Safety', 'IEC 61010-1'],
+        ['EMC', 'IEC 61326-1'],
+        ['Vibration', '2g, IEC 60068-2-6'],
+        ['Shock', '25g, IEC 60068-2-27'],
+        ['Drop Test', '1.2 m (4 ft)'],
+        ['Functions', 'Multi-point imaging, directional focus, automatic frequency selection, leak rate estimation, PRPD spectrum, partial discharge type recognition, remote control, picture labelling, report export, etc.'],
+        ['USB-C 1', 'USB 3.0 for charging, HDMI, data export'],
+        ['USB-C 2', 'USB 2.0 for data export and USB sensor'],
+        ['3.5 mm Audio Jack', 'Headphone output'],
+        ['MicroSD Card Slot', 'External storage'],
+        ['SIM Card Slot', '4G/5G network communication card'],
+        ['Analog Input', '4 channels, 20 - 100k Hz, IEPE, phantom power supply']
+    ],
+    features: []
+},
+            {
+    id: 'cry8125',
+    code: 'CRY8125',
+    name: 'Advanced Ex Acoustic Imaging Camera',
+    badge: 'NEW',
+    img: '/Acoustic-Camera/CRY8125.webp',
+    meta: [
+        { label: 'Microphone Array', value: '200 MEMS microphones' },
+        { label: 'Frequency Range', value: '2k - 100k Hz' },
+        { label: 'SPL Range', value: '28 - 132 dB' }
+    ],
+    specs: [
+        ['Microphone Array', '200 MEMS microphones'],
+        ['Frequency Range', '2k - 100k Hz'],
+        ['SPL Range', '28 - 132 dB'],
+        ['Minimum Detectable Leak', '10 m: 0.0022 L/min, 5.6 bar; 0.5 m: 0.0015 L/min, 5.6 bar'],
+        ['Test Distance', '0.2 - 240 m (1 - 787 ft)'],
+        ['Camera FOV', '120°(D) 94°(H) × 76°(V)'],
+        ['Focal Length', '2.3 mm (0.09 inches)'],
+        ['Camera Pixel', '13M pixel'],
+        ['Digital Zoom', '1x - 6x'],
+        ['Fill Light', '4 x LED'],
+        ['Resolution', '1920 x 1200'],
+        ['Size', '8 inches'],
+        ['Touchscreen', 'Capacitive touchscreen'],
+        ['Brightness', '600 nits, supports auto and manual adjustment'],
+        ['Storage', '64GB internal, 64GB external microSD card'],
+        ['Data Format', 'jpg (picture), .mp4 (video), .wav (audio), .cdat (data)'],
+        ['Video Length', '5 minutes'],
+        ['Data Export', 'USB-C, Wi-Fi, microSD card'],
+        ['Battery Capacity', '6600mAh @ 7.2V'],
+        ['Battery Type', 'Smart battery with indicator, replaceable'],
+        ['Battery Life', 'Up to 5 hours'],
+        ['Size', '270x190x51 mm (10.6x7.5x2.0 inches)'],
+        ['Weight', '1.5 kg (3.31 lbs)'],
+        ['Wi-Fi', '802.11a/b/g/n/ac'],
+        ['Bluetooth', 'BT 5.2'],
+        ['GNSS', 'GPS+BDS+GLONASS+GALILEO+ QZSS'],
+        ['Safety', 'IEC 61010-1'],
+        ['EMC', 'IEC 61326-1'],
+        ['Vibration', '2g, IEC 60068-2-6'],
+        ['Shock', '25g, IEC 60068-2-27'],
+        ['Drop Test', '1.2 m (4 ft)'],
+        ['Ex Marking', 'II 3 G Ex ic IIC T5 Gc / II 3 D Ex ic IIIC T100°C Dc'],
+        ['Functions', 'Multi-point imaging, directional focus, automatic frequency selection, leak rate estimation, PRPD spectrum, partial discharge type recognition, remote control, picture labelling, report export, etc.'],
+        ['USB-C 1', 'USB 3.0 for charging, HDMI, data export'],
+        ['USB-C 2', 'USB 2.0 for USB sensor'],
+        ['3.5 mm Audio Jack', 'Headphone output'],
+        ['MicroSD Card Slot', 'External storage'],
+        ['Analog Input', '4 channels, 20 - 100k Hz IEPE, phantom power supply'],
+        ['Language', 'Chinese, English, Korean, French, Japanese, Russian, German, Italian, EU Spanish, Portuguese, Hungarian, Dutch, Cambodian, Vietnamese, Turkish, Polish']
+    ],
+    features: []
+},
+            {
+    id: 'cry2624',
+    code: 'CRY2624',
+    name: '128-Mic Industrial Acoustic Imaging Camera (ATEX)',
+    badge: '',
+    img: '/Acoustic-Camera/CRY2624.webp',
+    meta: [
+        { label: 'Microphone Array', value: '128 MEMS microphones' },
+        { label: 'Frequency Range', value: '2k - 48k Hz' },
+        { label: 'Dynamic Range', value: '0.5 dB - 12 dB, user adjustable' }
+    ],
+    specs: [
+        ['Microphone Array', '128 MEMS microphones'],
+        ['Frequency Range', '2k - 48k Hz'],
+        ['Dynamic Range', '0.5 dB - 12 dB, user adjustable'],
+        ['SPL Range', '25.7 - 132.5 dBA'],
+        ['Auto Max/Min dB Gain', 'User-settable, minimum test bandwidth 1kHz'],
+        ['Bit Depth', '16-bit'],
+        ['Sound Image FOV', '62°'],
+        ['Sound Image Frame Rate', 'At least 25 FPS'],
+        ['Minimum Detectable Leak', '10 m: 0.92 mL/s, 5 bar; 0.5 m: 0.55 mL/s, 5 bar'],
+        ['Test Distance', '0.3 - 120 m'],
+        ['Camera FOV', '62°'],
+        ['Focal Length', '3.04 mm fixed focal length'],
+        ['Camera Pixel', '8M pixel'],
+        ['Resolution', '1024 x 600 (614,400 pixels)'],
+        ['Size', '7 inches'],
+        ['Touchscreen', 'Capacitive touchscreen'],
+        ['Brightness', 'Adjustable'],
+        ['Photo Notes', 'Up to 5 photo notes for reference'],
+        ['Source Display', 'Single or multiple sources'],
+        ['Standard Palettes', '3: Grayscale, Ironbow, Blue-Red'],
+        ['Playback', 'View photos and videos at any time, and add notes or tags'],
+        ['Internal Storage', 'Approx. 8GB'],
+        ['External Storage', 'microSD card, at least 64GB, expandable to 256GB'],
+        ['Data Format', 'jpg (picture), .mp4 (video), .wav (recording)'],
+        ['Video Length', '5 minutes'],
+        ['Data Export', 'microSD card'],
+        ['Battery Capacity', '1 x 6400mAh @ 7.2V rechargeable battery and 1 x external battery pack, continuous'],
+        ['Battery Life', '4 - 6 hours operating time'],
+        ['Charger', 'USB Type-C port, USB PD protocol supported, 15W'],
+        ['Power Consumption', '15W for battery charging, 29W maximum power consumption'],
+        ['Energy Management', 'Sleep / auto power-off modes'],
+        ['3.5 mm Audio Jack', 'Headphone output'],
+        ['USB-C', 'USB 3.0 Type-C host port'],
+        ['Operating Environment', '-20 to +50°C, 10% - 95% RH, non-condensing'],
+        ['Storage Temperature', '-20 to +60°C'],
+        ['Charging Temperature', '10 to +45°C'],
+        ['IP Rating', 'IP54'],
+        ['Size', '272 x 174 x 42 mm'],
+        ['Weight', '1.7 kg'],
+        ['Warranty', '2 years'],
+        ['Self-Diagnostic Notification', 'Array-health test function to identify when the microphone array needs attention'],
+        ['System', 'Linux system'],
+        ['Certification', 'CE, FCC, RoHS-compliant, MSDS, ATEX'],
+        ['Language', 'Chinese, English, Korean, French, Japanese, Russian, German, Italian, EU Spanish, Portuguese, Hungarian, Dutch, Cambodian, Vietnamese, Turkish, Polish'],
+        ['Report Types', 'Gas / Electricity, ISO 50001-compliant'],
+        ['Analysis', 'Waveform, spectrum, spectrogram, leakage assessment, discharge type discrimination']
+    ],
+    features: [
+        'ATEX-certified Gas and vacuum leak detection and leak rate evaluation',
+        'PD detection & PD type identification',
+        'Generate reports to share key data with stakeholders'
+    ]
+},
+            {
+                id: 'cry8500',
+                code: 'CRY8500',
+                name: 'SonoCam Pi',
+                badge: '',
+                img: '/Acoustic-Camera/CRY8500.webp',
+                meta: [
+                    { label: 'Mic Array', value: '128, up to 208' },
+                    { label: 'Frequency', value: '700 Hz ~ 48 kHz (beamforming)' },
+                    { label: 'SPL Range', value: '28 - 132 dB' }
+                ],
+                specs: [
+                    ['Mic Array', '128, up to 208 channels'],
+                    ['Beamforming Frequency (110cm array)', '700 Hz ~ 48 kHz'],
+                    ['Beamforming Frequency (70cm array)', '800 Hz ~ 48 kHz'],
+                    ['Beamforming Frequency (30cm array)', '1000 Hz ~ 48 kHz'],
+                    ['NAH Frequency (110cm array)', '600 Hz ~ 16 kHz'],
+                    ['NAH Frequency (70cm array)', '600 Hz ~ 16 kHz'],
+                    ['NAH Frequency (30cm array)', '700 Hz ~ 16 kHz'],
+                    ['Raw Data', '20 Hz ~ 48 kHz'],
+                    ['SPL Range', '28 – 132 dB'],
+                    ['Dynamic Range', 'Up to 40 dB'],
+                    ['Distance', '0.01 – 500 m'],
+                    ['FOV', '94° (H) × 76° (V)'],
+                    ['Focal Length', '2.3 mm'],
+                    ['Resolution', '13M pixels'],
+                    ['Digital Zoom', '1× – 6×'],
+                    ['LED Light', '4 × LED'],
+                    ['Resolution (Display)', '1920 × 1200'],
+                    ['Size', '8 inches'],
+                    ['Screen', 'Capacitive touchscreen'],
+                    ['Brightness', '600 nits, supports auto adjustment'],
+                    ['Storage Capacity', '64G (internal), 64G (external microSD card)'],
+                    ['Storage Format', 'jpg (picture), .mp4 (video), .wav (audio), .cdat (data)'],
+                    ['Video Length', 'Maximum 5 minutes'],
+                    ['Data Export', 'USB-C, Wi-Fi, microSD card'],
+                    ['USB-C 1', 'USB3.0 for charging, HDMI and data export'],
+                    ['USB-C 2', 'USB2.0 for USB sensor'],
+                    ['3.5 mm Audio Jack', 'Headphone output'],
+                    ['MicroSD Card Slot', 'External storage'],
+                    ['Array Size', '30 cm, 70 cm and 110 cm'],
+                    ['Weight', '2.5 kg (30 cm), up to 4.9 kg (110 cm)'],
+                    ['Wi-Fi', '802.11a/b/g/n/ac'],
+                    ['Bluetooth', 'BT 5.2'],
+                    ['Operating Temperature', '−20 ~ +50 ℃'],
+                    ['Storage Temperature', '−20 ~ +70 ℃'],
+                    ['Operating Humidity', '10 – 80 % non-condensing']
+                ],
+                features: [
+                    'Customizable and Replaceable Microphone Array',
+                    'Optional Far-field Beam-forming or Near-field Holography',
+                    'Open API for Real-time Waveform Output',
+                    'Class 1 Frequency Response'
+                ]
+            }
+        ];
+
+        // ==========================================
+        // RENDER CARDS
+        // ==========================================
+        const cardsEl = document.getElementById('cards');
+        const panelEl = document.getElementById('detail-panel');
+        const boxEl = document.getElementById('detail-box');
+        let activeId = null;
+
+        function renderCards() {
+            cardsEl.innerHTML = products.map(p => `
+                <div class="p-card" data-id="${p.id}" role="button" tabindex="0" aria-expanded="false">
+                    ${p.badge ? `<span class="p-badge">${p.badge}</span>` : ''}
+                    <div class="p-img">
+                        <img src="${p.img}" alt="${p.code}" onerror="this.style.display='none'; this.parentNode.innerHTML='<i class=&quot;fas fa-camera&quot;></i>';">
+                    </div>
+                    <div class="p-body">
+                        <div class="p-code">${p.code}</div>
+                        <div class="p-name">${p.name}</div>
+                        ${p.meta.map(m => `
+                            <div class="p-meta">${m.label}<strong>${m.value}</strong></div>
+                        `).join('')}
+                        <div class="p-toggle"><span>View Specifications</span><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.p-card').forEach(card => {
+                card.addEventListener('click', () => toggleProduct(card.dataset.id));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleProduct(card.dataset.id);
+                    }
+                });
+            });
+        }
+
+        // ==========================================
+        // RENDER SPEC DETAILS
+        // ==========================================
+        function buildTable(rows, startIndex) {
+            return `<table class="spec-table"><tbody>${rows.map((r, i) => `
+                <tr style="animation-delay:${((startIndex + i) * 0.02).toFixed(2)}s">
+                    <td>${r[0]}</td>
+                    <td>${r[1]}</td>
+                </tr>`).join('')}</tbody></table>`;
+        }
+
+        function renderDetails(p) {
+            const half = Math.ceil(p.specs.length / 2);
+            const left = p.specs.slice(0, half);
+            const right = p.specs.slice(half);
+            const isFull = p.specs.length > 6;
+
+            const tablesHtml = isFull
+                ? `<div class="spec-tables">${buildTable(left, 0)}${buildTable(right, half)}</div>`
+                : `<div>${buildTable(p.specs, 0)}</div>`;
+
+            const featuresHtml = p.features.length
+                ? `<div class="mt-4">
+                       <div class="spec-title">Main Features</div>
+                       <div class="flex flex-wrap">${p.features.map((f, i) => `<span class="feature-tag" style="animation-delay:${(i * 0.08).toFixed(2)}s">${f}</span>`).join('')}</div>
+                   </div>`
+                : '';
+
+            const noteHtml = isFull
+                ? ''
+                : `<div class="note"><i class="fas fa-circle-info mr-1"></i> Detailed specifications for this model will be added soon. Contact us for the full datasheet.</div>`;
+
+            boxEl.innerHTML = `
+                <div class="detail-head">
+                    <div>
+                        <h2>${p.name}</h2>
+                        <div class="code">${p.code}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" class="quote-btn bg-brand text-white text-xs font-semibold px-4 py-2 rounded-lg" onclick="window.location.href='/contact.html'">Get a Quote</button>
+                        <button type="button" class="close-btn" aria-label="Close" onclick="closePanel()"><i class="fas fa-xmark"></i></button>
+                    </div>
+                </div>
+                <div class="spec-title">Technical Specifications</div>
+                ${tablesHtml}
+                ${noteHtml}
+                ${featuresHtml}
+            `;
+
+            // retrigger the fade animation when switching products
+            boxEl.classList.remove('swap');
+            void boxEl.offsetWidth;
+            boxEl.classList.add('swap');
+        }
+
+        // ==========================================
+        // TOGGLE LOGIC
+        // ==========================================
+        function setActiveCard(id) {
+            document.querySelectorAll('.p-card').forEach(c => {
+                const isActive = c.dataset.id === id;
+                c.classList.toggle('active', isActive);
+                c.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+            });
+        }
+
+        function toggleProduct(id) {
+            if (activeId === id) {
+                closePanel();
+                return;
+            }
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            activeId = id;
+            setActiveCard(id);
+            renderDetails(product);
+            panelEl.classList.add('open');
+
+            setTimeout(() => {
+                panelEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+        }
+
+        function closePanel() {
+            activeId = null;
+            setActiveCard(null);
+            panelEl.classList.remove('open');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderCards);
+    </script>
+</body>
+
+</html>

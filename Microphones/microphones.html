@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Measurement Microphone Sets - CRYSOUND</title>
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Include Script (Header/Footer) -->
     <script src="../include.js"></script>
-    
+
     <!-- Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -23,46 +23,108 @@
     <style>
         /* Base Styles */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background-color: #ffffff; color: #374151; line-height: 1.6; overflow-x: hidden; }
-        
+        body { background-color: #ffffff; color: #374151; line-height: 1.55; overflow-x: hidden; scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; }
+        section[id] { scroll-margin-top: 100px; } /* Increased to clear fixed header when scrolling */
+
         /* Brand Colors */
         .text-brand { color: #120A4B; }
         .bg-brand { background-color: #120A4B; }
         .hover-bg-brand:hover { background-color: #1e1565; }
         .border-brand { border-color: #120A4B; }
-        
+
+        /* ==========================================
+           KEYFRAMES (CSS only)
+           ========================================== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes growLine {
+            from { width: 0; }
+            to   { width: 30px; }
+        }
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+            50%      { transform: translateY(-8px) rotate(var(--r, 0deg)); }
+        }
+        @keyframes dotPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.5); }
+            50%      { box-shadow: 0 0 0 5px rgba(14, 165, 233, 0); }
+        }
+        @keyframes gradientShift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes revealUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
         /* Top Hero Section */
-        .hero-section { padding: 5rem 0 3rem; }
-        .eyebrow { color: #3b82f6; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.1em; text-transform: uppercase; display: flex; align-items: center; gap: 0.5rem; }
-        .eyebrow-line { width: 30px; height: 2px; background-color: #3b82f6; }
+        .hero-section {
+            padding: 8rem 0 2rem; /* Default safe padding for desktop/fixed headers */
+        }
+        .eyebrow { color: #3b82f6; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; display: flex; align-items: center; gap: 0.5rem; }
+        .eyebrow-line { width: 30px; height: 2px; background-color: #3b82f6; animation: growLine 0.8s ease 0.2s both; }
+
+        /* Hero staggered entrance */
+        .hero-copy > * { animation: fadeInUp 0.7s ease both; }
+        .hero-copy > *:nth-child(1) { animation-delay: 0.05s; }
+        .hero-copy > *:nth-child(2) { animation-delay: 0.15s; }
+        .hero-copy > *:nth-child(3) { animation-delay: 0.25s; }
+        .hero-copy > *:nth-child(4) { animation-delay: 0.35s; }
+        .hero-copy > *:nth-child(5) { animation-delay: 0.45s; }
+
+        .hero-title {
+            background: linear-gradient(90deg, #120A4B, #2d1f8f, #120A4B);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            animation: fadeInUp 0.7s ease 0.15s both, gradientShift 8s ease-in-out 1s infinite;
+        }
 
         /* Floating Images Container */
         .floating-images-container {
             position: relative;
-            height: 400px;
-            background: #f8f9fa;
-            border-radius: 24px;
+            height: 330px;
+            background: linear-gradient(145deg, #f8f9fc 0%, #eef0f7 100%);
+            border: 1px solid #e8eaf3;
+            border-radius: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            box-shadow: 0 10px 30px rgba(18, 10, 75, 0.06);
+            animation: slideInRight 0.8s ease 0.2s both;
         }
-        
-        .floating-img-wrapper { position: absolute; display: flex; align-items: center; transition: transform 0.3s ease; }
-        .floating-img-wrapper img { height: auto; object-fit: contain; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15)); }
 
-        .img-1 { top: 10%; left: 10%; width: 80%; z-index: 3; transform: rotate(-5deg); }
-        .img-2 { top: 35%; left: 15%; width: 70%; z-index: 2; transform: rotate(2deg); }
-        .img-3 { bottom: 10%; right: 10%; width: 60%; z-index: 1; transform: rotate(-10deg); }
+        .floating-img-wrapper { position: absolute; display: flex; align-items: center; }
+        .floating-img-wrapper img { height: auto; object-fit: contain; filter: drop-shadow(0 12px 20px rgba(0,0,0,0.15)); }
+
+        .img-1 { --r: -5deg;  top: 8%;  left: 10%; width: 72%; z-index: 3; transform: rotate(-5deg);  animation: floatY 5s ease-in-out 0s infinite; }
+        .img-2 { --r: 2deg;   top: 34%; left: 15%; width: 64%; z-index: 2; transform: rotate(2deg);   animation: floatY 6s ease-in-out 0.8s infinite; }
+        .img-3 { --r: -10deg; bottom: 8%; right: 10%; width: 54%; z-index: 1; transform: rotate(-10deg); animation: floatY 7s ease-in-out 1.6s infinite; }
 
         /* Labels */
         .img-label {
             position: absolute;
-            right: -20px;
+            right: 0;
             background: white;
-            padding: 6px 14px;
+            padding: 4px 11px;
             border-radius: 20px;
-            font-size: 0.8rem;
+            font-size: 0.7rem;
             font-weight: 600;
             color: #120A4B;
             box-shadow: 0 4px 10px rgba(0,0,0,0.08);
@@ -71,7 +133,13 @@
             gap: 6px;
             white-space: nowrap;
         }
-        .label-dot { width: 6px; height: 6px; background: #0ea5e9; border-radius: 50%; }
+        .label-dot { width: 6px; height: 6px; background: #0ea5e9; border-radius: 50%; animation: dotPulse 2s ease-in-out infinite; }
+
+        /* Hero buttons */
+        .btn-primary, .btn-outline { transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(18, 10, 75, 0.3); }
+        .btn-outline:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(18, 10, 75, 0.12); }
+        .btn-primary:active, .btn-outline:active { transform: translateY(0); }
 
         /* Stats Row */
         .stats-container {
@@ -80,81 +148,362 @@
             background: #ffffff;
             border: 1px solid #e5e7eb;
             border-radius: 12px;
-            margin-top: 3rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            margin-top: 2rem;
+            box-shadow: 0 4px 12px rgba(18, 10, 75, 0.04);
+            overflow: hidden;
         }
-        .stat-item { padding: 1.25rem; border-right: 1px solid #e5e7eb; }
+        .stat-item { padding: 0.9rem 1.1rem; border-right: 1px solid #e5e7eb; transition: background-color 0.25s ease; animation: fadeInUp 0.6s ease both; }
+        .stat-item:nth-child(1) { animation-delay: 0.5s; }
+        .stat-item:nth-child(2) { animation-delay: 0.6s; }
+        .stat-item:nth-child(3) { animation-delay: 0.7s; }
+        .stat-item:nth-child(4) { animation-delay: 0.8s; }
+        .stat-item:hover { background-color: #faf9ff; }
         .stat-item:last-child { border-right: none; }
-        .stat-title { font-size: 1.25rem; font-weight: 700; color: #120A4B; margin-bottom: 0.25rem; }
-        .stat-sub { font-size: 0.8rem; color: #6b7280; }
+        .stat-title { font-size: 1rem; font-weight: 700; color: #120A4B; margin-bottom: 0.1rem; }
+        .stat-sub { font-size: 0.72rem; color: #6b7280; }
 
         /* Sub Nav */
-        .sub-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; padding-bottom: 1rem; border-bottom: 1px solid #e5e7eb; }
-        .sub-nav-links { display: flex; gap: 2rem; font-size: 0.95rem; font-weight: 500; color: #4b5563; }
-        .sub-nav-links a { text-decoration: none; color: inherit; transition: color 0.2s; }
+        .sub-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid #e5e7eb; animation: fadeIn 0.8s ease 0.9s both; }
+        .sub-nav-links { display: flex; gap: 1.5rem; font-size: 0.85rem; font-weight: 500; color: #4b5563; }
+        .sub-nav-links a { text-decoration: none; color: inherit; position: relative; padding: 0.2rem 0; transition: color 0.2s; }
+        .sub-nav-links a::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: #120A4B; transition: width 0.3s ease; }
         .sub-nav-links a:hover { color: #120A4B; }
+        .sub-nav-links a:hover::after { width: 100%; }
+
+        /* Section headings */
+        .section-title { position: relative; display: inline-block; }
+        .section-title::after { content: ''; display: block; width: 36px; height: 3px; background: #3b82f6; border-radius: 2px; margin-top: 6px; transition: width 0.4s ease; }
+        .section-head:hover .section-title::after { width: 64px; }
 
         /* Compact Cards */
         .info-card {
             border: 1px solid #e5e7eb;
             border-radius: 12px;
-            padding: 1.25rem; /* Compact padding */
+            padding: 1rem 1.1rem;
             background: #ffffff;
-            transition: box-shadow 0.3s, transform 0.3s;
+            transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
         }
-        .info-card:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.05); transform: translateY(-2px); }
+        .info-card:hover { box-shadow: 0 12px 26px rgba(18, 10, 75, 0.09); transform: translateY(-4px); border-color: #cfd0ee; }
         .info-icon {
-            width: 36px; /* Smaller icon */
-            height: 36px;
+            width: 32px;
+            height: 32px;
             background: #F3F0FF;
             border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: #120A4B;
-            font-size: 1rem;
-            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            margin-bottom: 0.7rem;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
         }
+        .info-card:hover .info-icon { background: #120A4B; color: #ffffff; transform: scale(1.08) rotate(-6deg); }
+        .info-card a { transition: letter-spacing 0.25s ease; }
+        .info-card a:hover { letter-spacing: 0.02em; }
 
         /* Table */
+        .table-wrap { box-shadow: 0 4px 14px rgba(18, 10, 75, 0.05); }
         .app-table { width: 100%; border-collapse: collapse; text-align: left; }
-        .app-table th { background: #120A4B; color: white; padding: 1rem 1.25rem; font-weight: 500; font-size: 0.85rem; }
+        .app-table th { background: #120A4B; color: white; padding: 0.7rem 1rem; font-weight: 500; font-size: 0.78rem; letter-spacing: 0.02em; }
         .app-table th:first-child { border-top-left-radius: 8px; }
         .app-table th:last-child { border-top-right-radius: 8px; text-align: right; }
-        .app-table td { padding: 1rem 1.25rem; border-bottom: 1px solid #f3f4f6; vertical-align: middle; font-size: 0.9rem; }
+        .app-table td { padding: 0.65rem 1rem; border-bottom: 1px solid #f3f4f6; vertical-align: middle; font-size: 0.82rem; }
         .app-table td:last-child { text-align: right; }
-        .app-table tr:hover { background-color: #fafafa; }
-        .table-img { width: 80px; height: 50px; object-fit: contain; background: #f8f9fa; border-radius: 6px; padding: 4px; }
+        .app-table tbody tr { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
+        .app-table tbody tr:hover { background-color: #f8f7ff; box-shadow: inset 3px 0 0 #120A4B; }
+        .cell-flex { display: flex; align-items: center; gap: 0.85rem; }
+        .table-img { width: 64px; height: 42px; object-fit: contain; background: #f8f9fa; border-radius: 6px; padding: 3px; transition: transform 0.3s ease; }
+        .app-table tbody tr:hover .table-img { transform: scale(1.08); }
+        .quote-mini { transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease; }
+        .quote-mini:hover { background-color: #120A4B; color: #ffffff; transform: translateY(-1px); }
 
         /* Inquiry Section */
         .inquiry-section {
             background-color: #120A4B;
             background-image: radial-gradient(circle at 50% 50%, #1e1565 0%, #120A4B 100%);
-            padding: 4rem 0;
+            padding: 3rem 0;
             position: relative;
             overflow: hidden;
         }
-        .form-input {
-            width: 100%; padding: 0.65rem 1rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.85rem; background: white; outline: none; transition: border 0.2s;
+        .inquiry-section::before,
+        .inquiry-section::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(96, 165, 250, 0.08);
+            animation: floatY 9s ease-in-out infinite;
+            pointer-events: none;
         }
-        .form-input:focus { border-color: #120A4B; }
-        
+        .inquiry-section::before { width: 240px; height: 240px; top: -80px; left: -60px; }
+        .inquiry-section::after { width: 180px; height: 180px; bottom: -60px; right: 8%; animation-delay: 2s; }
+        .inquiry-section .container { position: relative; z-index: 1; }
+
+        .step-circle { transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease; }
+        .step-row:hover .step-circle { background-color: #60a5fa; color: #120A4B; transform: scale(1.12); }
+
+        .form-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .form-card:hover { transform: translateY(-3px); }
+        .form-input {
+            width: 100%; padding: 0.5rem 0.8rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.8rem; background: white; outline: none; transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .form-input:focus { border-color: #120A4B; box-shadow: 0 0 0 3px rgba(18, 10, 75, 0.12); }
+
         /* FAQ */
         .faq-item { border-bottom: 1px solid #e5e7eb; }
-        .faq-question { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; cursor: pointer; font-weight: 500; color: #120A4B; font-size: 1rem; }
-        .faq-answer { display: none; padding-bottom: 1rem; color: #6b7280; font-size: 0.9rem; line-height: 1.6; }
-        .faq-question i { transition: transform 0.3s ease; color: #120A4B; font-size: 0.85rem; }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0; cursor: pointer; font-weight: 500; color: #120A4B; font-size: 0.92rem; transition: padding-left 0.25s ease, color 0.25s ease; }
+        .faq-question:hover { padding-left: 6px; color: #3b82f6; }
+        .faq-answer { display: none; padding-bottom: 0.8rem; color: #6b7280; font-size: 0.85rem; line-height: 1.55; }
+        .faq-question i { transition: transform 0.3s ease; color: #120A4B; font-size: 0.8rem; }
         .faq-item.active .faq-question i { transform: rotate(180deg); }
-        .faq-item.active .faq-answer { display: block; }
+        .faq-item.active .faq-answer { display: block; animation: fadeInUp 0.35s ease both; }
 
-        @media (max-width: 768px) {
-            .floating-images-container { height: 300px; }
+        /* ==========================================
+           SCROLL REVEAL (CSS only, progressive)
+           ========================================== */
+        @supports (animation-timeline: view()) {
+            .reveal {
+                animation: revealUp linear both;
+                animation-timeline: view();
+                animation-range: entry 0% entry 35%;
+            }
+        }
+
+        /* ==========================================
+           RESPONSIVE BREAKPOINTS (Mobile-first)
+           ========================================== */
+
+        /* ---------- Small screens (max-width: 480px) ---------- */
+        @media (max-width: 480px) {
+            .hero-section {
+                /* INCREASED PADDING: Clears the absolute/fixed mobile header */
+                padding: 7rem 0 1rem; 
+                display: flex;
+                flex-direction: column;
+            }
+            .hero-section .grid {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            /* ensure the left column (copy) comes first and doesn't collapse */
+            .hero-copy {
+                order: 1;
+                width: 100%;
+                position: relative;
+                z-index: 2;
+                animation: none; /* avoid transform stacking issues */
+            }
+            .hero-copy > * {
+                animation: fadeInUp 0.6s ease both;
+            }
+            .hero-copy > *:nth-child(1) { animation-delay: 0.05s; }
+            .hero-copy > *:nth-child(2) { animation-delay: 0.1s; }
+            .hero-copy > *:nth-child(3) { animation-delay: 0.15s; }
+            .hero-copy > *:nth-child(4) { animation-delay: 0.2s; }
+            .hero-copy > *:nth-child(5) { animation-delay: 0.25s; }
+
+            .hero-title {
+                font-size: 1.75rem;
+                line-height: 1.25;
+                animation: fadeInUp 0.6s ease 0.1s both, gradientShift 8s ease-in-out 1s infinite;
+                position: relative;
+            }
+            .eyebrow { font-size: 0.65rem; margin-bottom: 0.4rem; }
+            .eyebrow-line { width: 22px; }
+
+            .hero-section p.text-gray-600 {
+                font-size: 0.8rem;
+                margin-bottom: 0.75rem;
+            }
+            .hero-section ul {
+                margin-bottom: 1rem;
+            }
+            .hero-section ul li {
+                font-size: 0.8rem;
+            }
+            .hero-section .flex.flex-wrap.gap-3 {
+                gap: 0.6rem;
+            }
+            .hero-section .btn-primary,
+            .hero-section .btn-outline {
+                font-size: 0.8rem;
+                padding: 0.45rem 1rem;
+            }
+
+            .floating-images-container {
+                order: 2;
+                width: 100%;
+                height: 220px;
+                border-radius: 16px;
+                margin-top: 0.25rem;
+                animation: slideInRight 0.7s ease 0.2s both;
+            }
+            .img-1 { width: 65%; top: 10%; left: 8%; }
+            .img-2 { width: 58%; top: 30%; left: 12%; }
+            .img-3 { width: 50%; bottom: 8%; right: 8%; }
+            .img-label { font-size: 0.6rem; padding: 3px 8px; right: 2px; }
+
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+                margin-top: 1.5rem;
+            }
+            .stat-item {
+                padding: 0.7rem 0.8rem;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            .stat-item:nth-child(even) { border-right: none; }
+            .stat-title { font-size: 0.9rem; }
+            .stat-sub { font-size: 0.65rem; }
+
+            .sub-nav {
+                flex-direction: column;
+                gap: 0.75rem;
+                align-items: flex-start;
+                padding-bottom: 0.6rem;
+            }
+            .sub-nav-links {
+                flex-wrap: wrap;
+                gap: 0.75rem 1.2rem;
+                font-size: 0.78rem;
+            }
+            .sub-nav .btn-primary {
+                width: 100%;
+                text-align: center;
+                padding: 0.5rem 0;
+                font-size: 0.8rem;
+            }
+
+            .info-card { padding: 0.8rem 0.9rem; }
+            .info-icon { width: 28px; height: 28px; font-size: 0.75rem; margin-bottom: 0.5rem; }
+            .info-card h3 { font-size: 0.82rem; }
+            .info-card p { font-size: 0.68rem; }
+            .info-card a { font-size: 0.68rem; }
+
+            .section-title { font-size: 1.1rem; }
+            .section-title::after { width: 28px; height: 2px; }
+
+            /* Table: hide less important columns on very small screens */
+            .app-table th:nth-child(2), .app-table td:nth-child(2),
+            .app-table th:nth-child(3), .app-table td:nth-child(3) { display: none; }
+            .app-table th, .app-table td { padding: 0.5rem 0.6rem; font-size: 0.72rem; }
+            .cell-flex { gap: 0.5rem; }
+            .table-img { width: 42px; height: 32px; }
+            .app-table td .font-bold { font-size: 0.75rem; }
+            .app-table td .text-xs { font-size: 0.6rem; }
+            .quote-mini { font-size: 0.65rem; padding: 0.25rem 0.5rem; }
+
+            .inquiry-section { padding: 2rem 0; }
+            .inquiry-section h2 { font-size: 1.1rem; }
+            .inquiry-section p { font-size: 0.78rem; }
+            .step-row span { font-size: 0.75rem; }
+            .step-circle { width: 1.5rem; height: 1.5rem; font-size: 0.65rem; }
+
+            .form-card { padding: 1rem; }
+            .form-card .grid-cols-2 { grid-template-columns: 1fr; gap: 0.5rem; }
+            .form-input { font-size: 0.75rem; padding: 0.4rem 0.6rem; }
+            .form-card label { font-size: 0.68rem; }
+            .form-card button { font-size: 0.8rem; padding: 0.55rem 0; }
+
+            .faq-question { font-size: 0.82rem; padding: 0.6rem 0; }
+            .faq-answer { font-size: 0.75rem; }
+            .faq-question i { font-size: 0.7rem; }
+        }
+
+        /* ---------- Medium screens (481px – 767px) ---------- */
+        @media (min-width: 481px) and (max-width: 767px) {
+            .hero-section {
+                /* INCREASED PADDING: Clears the absolute/fixed mobile/tablet header */
+                padding: 8rem 0 1.5rem;
+                display: flex;
+                flex-direction: column;
+            }
+            .hero-section .grid {
+                display: flex;
+                flex-direction: column;
+                gap: 1.75rem;
+            }
+            .hero-copy {
+                order: 1;
+                width: 100%;
+                position: relative;
+                z-index: 2;
+            }
+            .hero-copy > * {
+                animation: fadeInUp 0.65s ease both;
+            }
+            .hero-copy > *:nth-child(1) { animation-delay: 0.05s; }
+            .hero-copy > *:nth-child(2) { animation-delay: 0.12s; }
+            .hero-copy > *:nth-child(3) { animation-delay: 0.19s; }
+            .hero-copy > *:nth-child(4) { animation-delay: 0.26s; }
+            .hero-copy > *:nth-child(5) { animation-delay: 0.33s; }
+
+            .hero-title {
+                font-size: 2.2rem;
+                animation: fadeInUp 0.65s ease 0.1s both, gradientShift 8s ease-in-out 1s infinite;
+            }
+            .floating-images-container {
+                order: 2;
+                width: 100%;
+                height: 260px;
+            }
+            .img-1 { width: 68%; }
+            .img-2 { width: 60%; }
+            .img-3 { width: 52%; }
+
             .stats-container { grid-template-columns: 1fr 1fr; }
             .stat-item { border-bottom: 1px solid #e5e7eb; }
             .stat-item:nth-child(even) { border-right: none; }
-            .sub-nav { flex-direction: column; gap: 1rem; align-items: flex-start; }
+
+            .sub-nav {
+                flex-direction: column;
+                gap: 0.8rem;
+                align-items: flex-start;
+            }
             .sub-nav-links { flex-wrap: wrap; gap: 1rem; }
-            .app-table th:nth-child(3), .app-table td:nth-child(3), .app-table th:nth-child(2), .app-table td:nth-child(2) { display: none; }
+            .sub-nav .btn-primary {
+                width: 100%;
+                text-align: center;
+                padding: 0.45rem 0;
+                font-size: 0.8rem;
+            }
+
+            /* Table: hide only the 'Type' column to save space */
+            .app-table th:nth-child(2), .app-table td:nth-child(2) { display: none; }
+            .app-table th, .app-table td { padding: 0.5rem 0.7rem; font-size: 0.75rem; }
+            .cell-flex { gap: 0.6rem; }
+            .table-img { width: 48px; height: 36px; }
+
+            .form-card .grid-cols-2 { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+        }
+
+        /* ---------- Large tablets / small desktops (768px – 1024px) ---------- */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .hero-section { padding-top: 7rem; }
+            .hero-title { font-size: 2.4rem; }
+            .floating-images-container { height: 300px; }
+            .stats-container { grid-template-columns: repeat(4, 1fr); }
+            .sub-nav { flex-direction: row; align-items: center; }
+            .sub-nav-links { flex-wrap: wrap; gap: 1rem; }
+            .app-table th, .app-table td { padding: 0.6rem 0.8rem; font-size: 0.8rem; }
+            .table-img { width: 56px; height: 38px; }
+        }
+
+        /* ---------- Large desktops (1025px and above) ---------- */
+        @media (min-width: 1025px) {
+            .hero-section { padding: 8rem 0 2.5rem; }
+            .floating-images-container { height: 350px; }
+            .app-table th, .app-table td { padding: 0.75rem 1rem; }
+            .table-img { width: 70px; height: 46px; }
+        }
+
+        /* Respect reduced-motion settings */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+            .hero-title { -webkit-text-fill-color: #120A4B; color: #120A4B; background: none; }
         }
     </style>
 </head>
@@ -165,33 +514,33 @@
     <div data-include="/Header/header.html"></div>
 
     <!-- 1. HERO SECTION -->
-    <section class="hero-section container mx-auto px-4 md:px-8 max-w-7xl">
-        <div class="grid md:grid-cols-2 gap-12 items-center">
-            
+    <section class="hero-section container mx-auto px-4 md:px-8 max-w-6xl">
+        <div class="grid md:grid-cols-2 gap-8 md:gap-10 items-center">
+
             <!-- Left Content -->
-            <div>
-                <div class="eyebrow mb-3">
+            <div class="hero-copy">
+                <div class="eyebrow mb-2">
                     <span class="eyebrow-line"></span> SENSORS
                 </div>
-                <h1 class="text-4xl md:text-5xl font-bold text-brand mb-4 leading-tight">
+                <h1 class="hero-title text-3xl md:text-4xl font-bold mb-3 leading-tight">
                     Measurement <br>Microphone Sets
                 </h1>
-                <p class="text-gray-600 mb-6 text-base leading-relaxed">
+                <p class="text-gray-600 mb-4 text-sm leading-relaxed">
                     IEC 61094 compliant microphones paired with matched preamplifiers. Available in 1/4", 1/2", and 1" sizes for acoustic testing, NVH, and noise measurement.
                 </p>
-                
-                <ul class="space-y-2 mb-6">
-                    <li class="flex items-center gap-3 text-brand font-medium text-sm">
+
+                <ul class="space-y-1.5 mb-5">
+                    <li class="flex items-center gap-2.5 text-brand font-medium text-sm">
                         <i class="fas fa-check-circle"></i> Complete set (mic + preamp)
                     </li>
-                    <li class="flex items-center gap-3 text-brand font-medium text-sm">
+                    <li class="flex items-center gap-2.5 text-brand font-medium text-sm">
                         <i class="fas fa-check-circle"></i> 10-year limited warranty
                     </li>
                 </ul>
 
                 <div class="flex flex-wrap gap-3">
-                    <button class="bg-brand text-white px-6 py-2.5 rounded-lg font-semibold hover-bg-brand transition text-sm">Get a Quote</button>
-                    <button class="border-2 border-brand text-brand px-6 py-2.5 rounded-lg font-semibold hover:bg-gray-50 transition text-sm">Compare Models</button>
+                    <button onclick="openQuoteModal('General Quote - Measurement Microphone Sets')" class="btn-primary bg-brand text-white px-5 py-2 rounded-lg font-semibold hover-bg-brand text-sm">Get a Quote</button>
+                    <button class="btn-outline border-2 border-brand text-brand px-5 py-2 rounded-lg font-semibold hover:bg-gray-50 text-sm">Compare Models</button>
                 </div>
             </div>
 
@@ -240,50 +589,52 @@
                 <a href="#pressure-field">Pressure-field</a>
                 <a href="#faq">FAQ</a>
             </div>
-            <button class="bg-brand text-white px-5 py-2 rounded-lg font-semibold text-sm hover-bg-brand transition">Get a Quote</button>
+            <button onclick="openQuoteModal('General Quote - Measurement Microphone Sets')" class="btn-primary bg-brand text-white px-4 py-1.5 rounded-lg font-semibold text-sm hover-bg-brand">Get a Quote</button>
         </div>
     </section>
 
     <!-- 2. HOW TO CHOOSE SECTION -->
-    <section id="how-to-choose" class="py-12 bg-white">
-        <div class="container mx-auto px-4 md:px-8 max-w-7xl">
-            <div class="mb-8">
-                <h2 class="text-2xl font-bold text-brand mb-2">How to Choose a Measurement Microphone</h2>
+    <section id="how-to-choose" class="py-8 bg-white">
+        <div class="container mx-auto px-4 md:px-8 max-w-6xl reveal">
+            <div class="mb-5 section-head">
+                <h2 class="section-title text-xl font-bold text-brand mb-1">How to Choose a Measurement Microphone</h2>
                 <p class="text-gray-600 text-sm">Start with the sound field, then pick the size.</p>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-5">
+            <div class="grid md:grid-cols-3 gap-4">
                 <!-- Card 1 -->
-                <div class="info-card">
+                <div id="free-field" class="info-card">
                     <div class="info-icon"><i class="fas fa-volume-up"></i></div>
-                    <h3 class="text-md font-bold text-brand mb-2">Free-field microphones</h3>
-                    <p class="text-gray-600 text-sm mb-3">Pointed at the source in an open sound field.</p>
-                    <a href="#" class="text-brand text-sm font-semibold hover:underline">10 free-field sets</a>
+                    <h3 class="text-sm font-bold text-brand mb-1.5">Free-field microphones</h3>
+                    <p class="text-gray-600 text-xs mb-2.5">Pointed at the source in an open sound field.</p>
+                    <a href="#" class="text-brand text-xs font-semibold hover:underline">10 free-field sets</a>
                 </div>
                 <!-- Card 2 -->
-                <div class="info-card">
+                <div id="pressure-field" class="info-card">
                     <div class="info-icon"><i class="fas fa-box"></i></div>
-                    <h3 class="text-md font-bold text-brand mb-2">Pressure-field microphones</h3>
-                    <p class="text-gray-600 text-sm mb-3">For couplers, small cavities, or flush-mounted surfaces.</p>
-                    <a href="#" class="text-brand text-sm font-semibold hover:underline">9 pressure-field sets</a>
+                    <h3 class="text-sm font-bold text-brand mb-1.5">Pressure-field microphones</h3>
+                    <p class="text-gray-600 text-xs mb-2.5">For couplers, small cavities, or flush-mounted surfaces.</p>
+                    <a href="#" class="text-brand text-xs font-semibold hover:underline">9 pressure-field sets</a>
                 </div>
                 <!-- Card 3 -->
                 <div class="info-card">
                     <div class="info-icon"><i class="fas fa-ruler-combined"></i></div>
-                    <h3 class="text-md font-bold text-brand mb-2">1/4", 1/2" or 1"</h3>
-                    <p class="text-gray-600 text-sm mb-3">Smaller for high freq/SPL; larger for lower noise.</p>
-                    <a href="#" class="text-brand text-sm font-semibold hover:underline">See all sizes</a>
+                    <h3 class="text-sm font-bold text-brand mb-1.5">1/4", 1/2" or 1"</h3>
+                    <p class="text-gray-600 text-xs mb-2.5">Smaller for high freq/SPL; larger for lower noise.</p>
+                    <a href="#" class="text-brand text-xs font-semibold hover:underline">See all sizes</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 3. PICK BY APPLICATION (TABLE) -->
-    <section class="py-8 bg-white pb-16">
-        <div class="container mx-auto px-4 md:px-8 max-w-7xl">
-            <h2 class="text-lg font-bold text-brand mb-4">Pick by application</h2>
-            
-            <div class="overflow-x-auto rounded-xl border border-gray-200">
+    <section class="py-6 bg-white pb-12">
+        <div class="container mx-auto px-4 md:px-8 max-w-6xl reveal">
+            <div class="section-head mb-3">
+                <h2 class="section-title text-lg font-bold text-brand">Pick by application</h2>
+            </div>
+
+            <div class="table-wrap overflow-x-auto rounded-xl border border-gray-200">
                 <table class="app-table">
                     <thead>
                         <tr>
@@ -296,69 +647,78 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td class="flex items-center gap-4">
-                                <img src="/Microphones/app1.webp" class="table-img" alt="Mic">
-                                <div>
-                                    <div class="font-bold text-brand">General acoustic measurement</div>
-                                    <div class="text-xs text-gray-500">CRY3203-S01</div>
+                            <td>
+                                <div class="cell-flex">
+                                    <img src="/Microphones/app1.webp" class="table-img" alt="Mic">
+                                    <div>
+                                        <div class="font-bold text-brand">General acoustic measurement</div>
+                                        <div class="text-xs text-gray-500">CRY3203-S01</div>
+                                    </div>
                                 </div>
                             </td>
                             <td class="text-gray-600">1/2" free-field</td>
                             <td class="text-gray-600">50 mV/Pa</td>
                             <td class="text-gray-600">3.15 Hz–20 kHz</td>
-                            <td><button class="border border-brand text-brand px-3 py-1.5 rounded font-medium text-xs hover:bg-gray-50">Get Quote</button></td>
+                            <td><button onclick="openQuoteModal('CRY3203-S01 (General acoustic measurement)')" class="quote-mini border border-brand text-brand px-3 py-1 rounded font-medium text-xs hover:bg-gray-50">Get Quote</button></td>
                         </tr>
                         <tr>
-                            <td class="flex items-center gap-4">
-                                <img src="/Microphones/app2.webp" class="table-img" alt="Mic">
-                                <div>
-                                    <div class="font-bold text-brand">Low noise</div>
-                                    <div class="text-xs text-gray-500">CRY3261-S02</div>
+                            <td>
+                                <div class="cell-flex">
+                                    <img src="/Microphones/app2.webp" class="table-img" alt="Mic">
+                                    <div>
+                                        <div class="font-bold text-brand">Low noise</div>
+                                        <div class="text-xs text-gray-500">CRY3261-S02</div>
+                                    </div>
                                 </div>
                             </td>
                             <td class="text-gray-600">1/2" free-field</td>
                             <td class="text-gray-600">450 mV/Pa</td>
                             <td class="text-gray-600">10 Hz–16 kHz</td>
-                            <td><button class="border border-brand text-brand px-3 py-1.5 rounded font-medium text-xs hover:bg-gray-50">Get Quote</button></td>
+                            <td><button onclick="openQuoteModal('CRY3261-S02 (Low noise)')" class="quote-mini border border-brand text-brand px-3 py-1 rounded font-medium text-xs hover:bg-gray-50">Get Quote</button></td>
                         </tr>
                         <tr>
-                            <td class="flex items-center gap-4">
-                                <img src="/Microphones/app3.webp" class="table-img" alt="Mic">
-                                <div>
-                                    <div class="font-bold text-brand">High sound pressure</div>
-                                    <div class="text-xs text-gray-500">CRY3408-S01</div>
+                            <td>
+                                <div class="cell-flex">
+                                    <img src="/Microphones/app3.webp" class="table-img" alt="Mic">
+                                    <div>
+                                        <div class="font-bold text-brand">High sound pressure</div>
+                                        <div class="text-xs text-gray-500">CRY3408-S01</div>
+                                    </div>
                                 </div>
                             </td>
                             <td class="text-gray-600">1/4" pressure-field</td>
                             <td class="text-gray-600">0.14 mV/Pa</td>
                             <td class="text-gray-600">10 Hz–20 kHz</td>
-                            <td><button class="border border-brand text-brand px-3 py-1.5 rounded font-medium text-xs hover:bg-gray-50">Get Quote</button></td>
+                            <td><button onclick="openQuoteModal('CRY3408-S01 (High sound pressure)')" class="quote-mini border border-brand text-brand px-3 py-1 rounded font-medium text-xs hover:bg-gray-50">Get Quote</button></td>
                         </tr>
                         <tr>
-                            <td class="flex items-center gap-4">
-                                <img src="/Microphones/app4.webp" class="table-img" alt="Mic">
-                                <div>
-                                    <div class="font-bold text-brand">High frequency</div>
-                                    <div class="text-xs text-gray-500">CRY3403-S01</div>
+                            <td>
+                                <div class="cell-flex">
+                                    <img src="/Microphones/app4.webp" class="table-img" alt="Mic">
+                                    <div>
+                                        <div class="font-bold text-brand">High frequency</div>
+                                        <div class="text-xs text-gray-500">CRY3403-S01</div>
+                                    </div>
                                 </div>
                             </td>
                             <td class="text-gray-600">1/4" free-field</td>
                             <td class="text-gray-600">4 mV/Pa</td>
                             <td class="text-gray-600">4 Hz–90 kHz</td>
-                            <td><button class="border border-brand text-brand px-3 py-1.5 rounded font-medium text-xs hover:bg-gray-50">Get Quote</button></td>
-                        </tr>
+                           <td><button onclick="openQuoteModal('CRY3403-S01 (High frequency)')" class="quote-mini border border-brand text-brand px-3 py-1 rounded font-medium text-xs hover:bg-gray-50">Get Quote</button></td>
                         <tr>
-                            <td class="flex items-center gap-4">
-                                <img src="/Microphones/app5.webp" class="table-img" alt="Mic">
-                                <div>
-                                    <div class="font-bold text-brand">NVH & outdoor</div>
-                                    <div class="text-xs text-gray-500">CRY3213</div>
+                            <td>
+                                <div class="cell-flex">
+                                    <img src="/Microphones/app5.webp" class="table-img" alt="Mic">
+                                    <div>
+                                        <div class="font-bold text-brand">NVH & outdoor</div>
+                                        <div class="text-xs text-gray-500">CRY3213</div>
+                                    </div>
                                 </div>
                             </td>
                             <td class="text-gray-600">1/2" free-field, IP67</td>
                             <td class="text-gray-600">50 mV/Pa</td>
                             <td class="text-gray-600">3.15 Hz–20 kHz</td>
-                            <td><button class="border border-brand text-brand px-3 py-1.5 rounded font-medium text-xs hover:bg-gray-50">Get Quote</button></td>
+                            <td><button onclick="openQuoteModal('CRY3213 (NVH & outdoor)')" class="quote-mini border border-brand text-brand px-3 py-1 rounded font-medium text-xs hover:bg-gray-50">Get Quote</button></td>
                         </tr>
                     </tbody>
                 </table>
@@ -368,32 +728,32 @@
 
     <!-- 4. INQUIRY FORM SECTION -->
     <section class="inquiry-section">
-        <div class="container mx-auto px-4 md:px-8 max-w-7xl">
-            <div class="grid md:grid-cols-2 gap-10 items-center">
-                
+        <div class="container mx-auto px-4 md:px-8 max-w-6xl">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+
                 <div class="text-white">
-                    <h2 class="text-2xl font-bold mb-3">Not sure which model fits?</h2>
-                    <p class="text-gray-300 mb-6 text-sm">Tell us your application and our engineers will recommend a configuration.</p>
-                    
-                    <div class="space-y-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-7 h-7 rounded-full border border-blue-400 text-blue-400 flex items-center justify-center font-bold text-xs">1</div>
+                    <h2 class="text-xl font-bold mb-2">Not sure which model fits?</h2>
+                    <p class="text-gray-300 mb-5 text-sm">Tell us your application and our engineers will recommend a configuration.</p>
+
+                    <div class="space-y-2.5">
+                        <div class="step-row flex items-center gap-3">
+                            <div class="step-circle w-7 h-7 rounded-full border border-blue-400 text-blue-400 flex items-center justify-center font-bold text-xs">1</div>
                             <span class="text-gray-200 text-sm">Tell us what you want to measure</span>
                         </div>
-                        <div class="flex items-center gap-3">
-                            <div class="w-7 h-7 rounded-full border border-blue-400 text-blue-400 flex items-center justify-center font-bold text-xs">2</div>
+                        <div class="step-row flex items-center gap-3">
+                            <div class="step-circle w-7 h-7 rounded-full border border-blue-400 text-blue-400 flex items-center justify-center font-bold text-xs">2</div>
                             <span class="text-gray-200 text-sm">Engineer recommends a microphone set</span>
                         </div>
-                        <div class="flex items-center gap-3">
-                            <div class="w-7 h-7 rounded-full border border-blue-400 text-blue-400 flex items-center justify-center font-bold text-xs">3</div>
+                        <div class="step-row flex items-center gap-3">
+                            <div class="step-circle w-7 h-7 rounded-full border border-blue-400 text-blue-400 flex items-center justify-center font-bold text-xs">3</div>
                             <span class="text-gray-200 text-sm">Receive quotation by email</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-white p-6 rounded-xl shadow-2xl">
+                <div class="form-card bg-white p-5 rounded-xl shadow-2xl">
                     <form>
-                        <div class="grid grid-cols-2 gap-3 mb-3">
+                        <div class="grid grid-cols-2 gap-3 mb-2.5">
                             <div>
                                 <label class="block text-xs font-medium text-gray-700 mb-1">Name</label>
                                 <input type="text" class="form-input" placeholder="">
@@ -403,8 +763,8 @@
                                 <input type="email" class="form-input" placeholder="">
                             </div>
                         </div>
-                        
-                        <div class="grid grid-cols-2 gap-3 mb-3">
+
+                        <div class="grid grid-cols-2 gap-3 mb-2.5">
                             <div>
                                 <label class="block text-xs font-medium text-gray-700 mb-1">Company</label>
                                 <input type="text" class="form-input" placeholder="">
@@ -418,7 +778,7 @@
                             </div>
                         </div>
 
-                        <div class="mb-3">
+                        <div class="mb-2.5">
                             <label class="block text-xs font-medium text-gray-700 mb-1">What to measure?</label>
                             <select class="form-input bg-white">
                                 <option>Select an application</option>
@@ -427,12 +787,12 @@
                             </select>
                         </div>
 
-                        <div class="mb-4">
+                        <div class="mb-3">
                             <label class="block text-xs font-medium text-gray-700 mb-1">Message <span class="text-gray-400 font-normal">(optional)</span></label>
                             <textarea class="form-input" rows="2" placeholder="Sound field, level, quantity..."></textarea>
                         </div>
 
-                        <button type="button" class="w-full bg-brand text-white font-bold py-2.5 rounded-lg hover-bg-brand transition text-sm">Send Inquiry</button>
+                        <button type="button" class="btn-primary w-full bg-brand text-white font-bold py-2 rounded-lg hover-bg-brand text-sm">Send Inquiry</button>
                     </form>
                 </div>
 
@@ -441,12 +801,14 @@
     </section>
 
     <!-- 5. FAQ SECTION -->
-    <section id="faq" class="py-12 bg-white">
-        <div class="container mx-auto px-4 md:px-8 max-w-7xl">
-            <h2 class="text-xl font-bold text-brand mb-6">Measurement Microphone FAQ</h2>
-            
-            <div class="max-w-4xl border-t border-gray-200">
-                
+    <section id="faq" class="py-8 bg-white">
+        <div class="container mx-auto px-4 md:px-8 max-w-6xl reveal">
+            <div class="section-head mb-4">
+                <h2 class="section-title text-lg font-bold text-brand">Measurement Microphone FAQ</h2>
+            </div>
+
+            <div class="max-w-3xl border-t border-gray-200">
+
                 <div class="faq-item">
                     <div class="faq-question" onclick="toggleFaq(this)">
                         <span>What is a measurement microphone set?</span>
@@ -491,6 +853,46 @@
         </div>
     </section>
 
+        <!-- ========================================== -->
+    <!-- QUOTE MODAL -->
+    <!-- ========================================== -->
+    <div id="quoteModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-[100] flex items-center justify-center px-4 transition-opacity duration-300">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden transform scale-95 transition-transform duration-300" id="quoteModalContent">
+            
+            <div class="flex justify-between items-center p-4 border-b border-gray-200 bg-gray-50">
+                <h3 class="text-lg font-bold text-gray-800">Request a Quote</h3>
+                <button onclick="closeQuoteModal()" class="text-gray-500 hover:text-red-500 transition text-xl font-bold">&times;</button>
+            </div>
+
+            <form id="whatsappForm" class="p-5 space-y-4">
+                <!-- Product Name (Read-only) -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Selected Product/Service</label>
+                    <input type="text" id="quoteProduct" readonly class="w-full px-3 py-2 border border-gray-300 rounded bg-gray-100 text-gray-700 font-medium cursor-not-allowed">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Your Name</label>
+                    <input type="text" id="quoteName" required class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-[#120A4B]">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Your Phone Number</label>
+                    <input type="tel" id="quotePhone" required class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-[#120A4B]">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Message (Optional)</label>
+                    <textarea id="quoteMessage" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-[#120A4B]"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-[#120A4B] hover:bg-[#1e1565] text-white font-semibold py-2.5 rounded-lg shadow-md transition">
+                    Send on WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- FOOTER INCLUDE -->
     <div data-include="/Footer/footer.html"></div>
 
@@ -511,6 +913,65 @@
                 answer.style.display = 'block';
             }
         }
+
+                // ==========================================
+        // QUOTE MODAL & WHATSAPP LOGIC
+        // ==========================================
+        function openQuoteModal(productName) {
+            document.getElementById('quoteProduct').value = productName;
+            const modal = document.getElementById('quoteModal');
+            const content = document.getElementById('quoteModalContent');
+            
+            modal.classList.remove('hidden');
+            // Small delay for animation
+            setTimeout(() => {
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeQuoteModal() {
+            const modal = document.getElementById('quoteModal');
+            const content = document.getElementById('quoteModalContent');
+            
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Handle Form Submit to WhatsApp
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // WhatsApp Number (Bina + sign ke)
+            const whatsappNumber = "918793505677"; 
+
+            const product = document.getElementById('quoteProduct').value;
+            const name = document.getElementById('quoteName').value;
+            const phone = document.getElementById('quotePhone').value;
+            const message = document.getElementById('quoteMessage').value;
+
+            // Message Format
+            let text = `*New Quote Request*\n\n`;
+            text += `*Product/Service:* ${product}\n`;
+            text += `*Name:* ${name}\n`;
+            text += `*Phone:* ${phone}\n`;
+            
+            if (message.trim() !== "") {
+                text += `*Message:* ${message}\n`;
+            }
+
+            // Open WhatsApp URL
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Close modal and reset form
+            closeQuoteModal();
+            this.reset();
+        });
 
         document.addEventListener('DOMContentLoaded', () => {
             const firstFaq = document.querySelector('.faq-item');

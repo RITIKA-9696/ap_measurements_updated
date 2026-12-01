@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Product Details - LABA7</title>
 
     <!-- Tailwind CSS -->
@@ -21,111 +21,763 @@
     <link rel="stylesheet" href="../Footer/footer.css">
 
     <style>
-        /* Base Styles */
+        /* ===== Base ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background-color: #F9F8F6; color: #374151; line-height: 1.6; overflow-x: hidden; min-height: 100vh; scroll-behavior: smooth; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            color: #374151;
+            line-height: 1.5;
+            overflow-x: hidden;
+            min-height: 100vh;
+            min-height: 100dvh;
+            scroll-behavior: smooth;
+        }
+        img, video, svg { max-width: 100%; height: auto; }
 
-        /* Dark Theme Overrides */
+        /* Dark theme overrides */
         .text-gray-800 { color: #e6f1ff; }
         .text-gray-600 { color: #a8b2d1; }
         .text-gray-900 { color: #ffffff; }
         .bg-gray-50 { background-color: #112240; }
         .bg-white { background-color: #112240; border: 1px solid #233554; }
 
-        /* Product Main Image & Thumbnails */
+        /* ===== Animations ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+        @keyframes badgePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+            50%      { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+        }
+        @keyframes shimmer {
+            0%   { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes gradientShift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Page-level entrance */
+        .back-wrap { animation: fadeIn 0.5s ease both; }
+        #product-container { animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+        /* ===== Back Button ===== */
+        .back-btn {
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid #e2e8f0;
+            font-size: 0.85rem;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .back-btn:hover {
+            transform: translateX(-3px);
+            box-shadow: 0 6px 16px rgba(30,27,75,0.12);
+            border-color: #c7d2fe;
+        }
+        .back-btn i { transition: transform 0.3s ease; }
+        .back-btn:hover i { transform: translateX(-4px); }
+
+        /* ===== FULL WIDTH Product Container ===== */
+        #product-container {
+            background: linear-gradient(145deg, #ffffff 0%, #fefefe 100%);
+            border-radius: 1.5rem;
+            box-shadow:
+                0 1px 2px rgba(0,0,0,0.03),
+                0 8px 24px rgba(15, 23, 42, 0.06),
+                0 24px 48px -12px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+        }
+        #product-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899, #6366f1);
+            background-size: 300% 100%;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        /* ===== Main Image ===== */
         .main-image-container {
-            background: #ffffff;
-            border-radius: 16px;
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            border-radius: 1.25rem;
             padding: 2rem;
             display: flex;
             justify-content: center;
             align-items: center;
             border: 1px solid #e2e8f0;
-            height: 400px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            height: 420px;
+            box-shadow:
+                0 1px 2px rgba(0,0,0,0.04),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.7s ease 0.15s both;
         }
-        .main-image-container img { max-height: 100%; max-width: 100%; object-fit: contain; }
-        
+        .main-image-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.6) 50%, transparent 60%);
+            background-size: 200% 100%;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .main-image-container:hover {
+            box-shadow:
+                0 4px 6px rgba(0,0,0,0.04),
+                0 20px 40px -8px rgba(99, 102, 241, 0.18);
+            transform: translateY(-4px);
+            border-color: #c7d2fe;
+        }
+        .main-image-container:hover::after {
+            opacity: 1;
+            animation: shimmer 1.2s ease;
+        }
+        .main-image-container img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            z-index: 1;
+        }
+        .main-image-container:hover img { transform: scale(1.06); }
+
+        /* Floating 3D Button */
+        .floating-3d-btn {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: linear-gradient(135deg, #1e1b4b, #312e81);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 8px 24px rgba(30, 27, 75, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid rgba(255,255,255,0.1);
+            z-index: 10;
+        }
+        .floating-3d-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(30, 27, 75, 0.4);
+            background: linear-gradient(135deg, #312e81, #4338ca);
+        }
+        .floating-3d-btn .dot {
+            width: 8px; height: 8px;
+            background: #34d399;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #34d399;
+        }
+
+        /* ===== Thumbnails ===== */
         .thumbnail-container {
             display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
+            gap: 0.6rem;
+            margin-top: 0.85rem;
             justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.7s ease 0.25s both;
         }
         .thumbnail-box {
-            width: 80px;
-            height: 80px;
-            border-radius: 8px;
+            width: 70px;
+            height: 70px;
+            border-radius: 0.75rem;
             border: 2px solid transparent;
             background: #ffffff;
-            padding: 5px;
+            padding: 4px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
             display: flex;
             justify-content: center;
             align-items: center;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
         }
         .thumbnail-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
-        .thumbnail-box:hover, .thumbnail-box.active { border-color: #f97316; }
+        .thumbnail-box:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 16px rgba(99, 102, 241, 0.2);
+            border-color: #a5b4fc;
+        }
+        .thumbnail-box.active {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15), 0 4px 12px rgba(99, 102, 241, 0.2);
+        }
 
-        /* Accordion Styles */
-        .accordion-item { border-bottom: 1px solid #e5e7eb; }
+        /* ===== Product Info ===== */
+        #product-container h1 {
+            animation: fadeInUp 0.7s ease 0.2s both;
+            background: linear-gradient(135deg, #1e1b4b, #312e81);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .desc-wrap { animation: fadeInUp 0.7s ease 0.3s both; }
+        .quote-btn { animation: fadeInUp 0.7s ease 0.4s both; }
+
+        /* ===== Badge ===== */
+        .badge-new {
+            animation: popIn 0.5s ease 0.15s both, badgePulse 2.2s ease-in-out 0.9s infinite;
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+            letter-spacing: 0.05em;
+        }
+        .badge-subtitle {
+            background-color: #f1f5f9;
+            color: #475569;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.3rem 0.75rem;
+            border-radius: 0.5rem;
+            animation: fadeIn 0.5s ease 0.2s both;
+        }
+
+        /* Specs Row */
+        .specs-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1.25rem 0;
+            margin: 1.5rem 0;
+            animation: fadeInUp 0.7s ease 0.35s both;
+        }
+        .spec-item { border-right: 1px solid #e2e8f0; padding-right: 1rem; }
+        .spec-item:last-child { border-right: none; padding-right: 0; }
+        .spec-val { font-size: 1.25rem; font-weight: 700; color: #1e1b4b; line-height: 1.2; margin-bottom: 0.25rem; }
+        .spec-lbl { font-size: 0.8rem; color: #64748b; font-weight: 500; }
+
+        /* Configurator */
+        .config-box {
+            border: 1px solid #cbd5e1;
+            border-radius: 0.75rem;
+            padding: 1rem 1.25rem;
+            background: #ffffff;
+            display: flex;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 0.75rem;
+            animation: fadeInUp 0.5s ease both;
+        }
+        .config-box:nth-child(2) { animation-delay: 0.45s; }
+        .config-box:nth-child(3) { animation-delay: 0.55s; }
+        .config-box:hover { border-color: #a5b4fc; }
+        .config-box.selected {
+            border-color: #1e1b4b;
+            background-color: #f8fafc;
+            box-shadow: 0 2px 8px rgba(30, 27, 75, 0.05);
+        }
+        .config-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0.15rem;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+        .config-box.selected .config-checkbox {
+            background-color: #1e1b4b;
+            border-color: #1e1b4b;
+        }
+        .config-checkbox i { color: white; font-size: 0.7rem; display: none; }
+        .config-box.selected .config-checkbox i { display: block; }
+
+        /* ===== Quote Button ===== */
+        .quote-btn {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(30, 27, 75, 0.3);
+        }
+        .quote-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #4338ca, #6d28d9);
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+        .quote-btn span { position: relative; z-index: 1; }
+        .quote-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(67, 56, 202, 0.4);
+        }
+        .quote-btn:hover::before { opacity: 1; }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #1e1b4b;
+            font-weight: 600;
+            padding: 0.875rem 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #1e1b4b;
+            transition: all 0.3s;
+            animation: fadeInUp 0.7s ease 0.45s both;
+        }
+        .btn-outline:hover {
+            background-color: #f8fafc;
+            box-shadow: 0 4px 12px rgba(30, 27, 75, 0.05);
+        }
+
+        /* Resource links */
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #475569;
+            background-color: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        .resource-link:hover {
+            background-color: #e2e8f0;
+            color: #1e1b4b;
+            border-color: #cbd5e1;
+        }
+
+        /* ===== Accordions ===== */
+        .accordion-item {
+            border-bottom: 1px solid #e5e7eb;
+            animation: fadeInUp 0.5s ease both;
+            transition: background-color 0.3s;
+            border-radius: 0.5rem;
+        }
+        .accordion-item:hover { background-color: rgba(99, 102, 241, 0.02); }
+        .accordion-item:nth-child(1) { animation-delay: 0.55s; }
+        .accordion-item:nth-child(2) { animation-delay: 0.65s; }
+        .accordion-item:nth-child(3) { animation-delay: 0.75s; }
+        .accordion-item:nth-child(4) { animation-delay: 0.85s; }
+
         .accordion-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.25rem 0;
+            padding: 1rem 0.75rem;
             cursor: pointer;
-            font-size: 1.125rem;
+            font-size: 0.95rem;
             font-weight: 600;
             color: #1f2937;
             user-select: none;
-            transition: color 0.2s;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            border-radius: 0.5rem;
         }
-        .accordion-header:hover { color: #f97316; }
-        .accordion-header i { transition: transform 0.3s ease; font-size: 0.875rem; color: #6b7280; }
-        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
-        
-        /* Specs Table */
+        .accordion-header:hover {
+            color: #4f46e5;
+            padding-left: 1rem;
+            background: rgba(99, 102, 241, 0.04);
+        }
+        .accordion-header i {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s;
+            font-size: 0.8rem;
+            color: #6b7280;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f3f4f6;
+        }
+        .accordion-item.open .accordion-header i {
+            transform: rotate(180deg);
+            color: #4f46e5;
+            background: #eef2ff;
+        }
+        .accordion-item.open .accordion-header { color: #4f46e5; }
+
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .accordion-content.open { grid-template-rows: 1fr; }
+        .accordion-inner { overflow: hidden; min-height: 0; }
+
+        /* ===== Download Links ===== */
+        .download-link {
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+        .download-link::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #6366f1, #8b5cf6);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+        .download-link:hover {
+            transform: translateX(6px);
+            box-shadow: 0 6px 16px rgba(99, 102, 241, 0.15);
+            border-color: #c7d2fe;
+            background: linear-gradient(135deg, #ffffff, #eef2ff);
+        }
+        .download-link:hover::before { transform: scaleY(1); }
+        .download-link .fa-download { transition: transform 0.3s; }
+        .download-link:hover .fa-download { transform: translateY(3px); color: #4f46e5; }
+
+        /* ===== Specs (3 columns on full width) ===== */
         .specs-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0 3rem;
-            margin-bottom: 1.5rem;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0 2rem;
+            margin-bottom: 1rem;
         }
         .spec-row {
             display: flex;
             justify-content: space-between;
-            padding: 12px 0;
+            padding: 10px 8px;
             border-bottom: 1px solid #f3f4f6;
+            transition: all 0.25s ease;
+            border-radius: 0.25rem;
         }
-        .spec-label { color: #6b7280; font-size: 0.95rem; }
-        .spec-value { color: #1f2937; font-weight: 500; font-size: 0.95rem; text-align: right; max-width: 60%; }
-        
-        /* Features Tags */
+        .spec-row:hover {
+            background-color: rgba(99, 102, 241, 0.05);
+            padding-left: 12px;
+        }
+        .spec-label { color: #6b7280; font-size: 0.82rem; }
+        .spec-value { color: #1f2937; font-weight: 500; font-size: 0.82rem; text-align: right; max-width: 60%; }
+
+        /* ===== Feature Tags ===== */
         .feature-tag {
             display: inline-block;
-            background-color: #f3f4f6;
+            background: linear-gradient(135deg, #f8fafc, #eef2ff);
             color: #374151;
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            font-size: 0.875rem;
+            padding: 0.4rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.78rem;
             font-weight: 500;
-            margin: 0 0.5rem 0.5rem 0;
-            border: 1px solid #e5e7eb;
+            margin: 0 0.4rem 0.5rem 0;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .feature-tag:hover {
+            transform: translateY(-3px) scale(1.03);
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            border-color: #a5b4fc;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+            color: #4f46e5;
+        }
+        .accordion-content.open .feature-tag { animation: popIn 0.4s ease both; }
+        .accordion-content.open .feature-tag:nth-child(2) { animation-delay: 0.08s; }
+        .accordion-content.open .feature-tag:nth-child(3) { animation-delay: 0.16s; }
+        .accordion-content.open .feature-tag:nth-child(4) { animation-delay: 0.24s; }
+        .accordion-content.open .feature-tag:nth-child(5) { animation-delay: 0.32s; }
+
+        /* ===== Zigzag Highlights (full width) ===== */
+        .zigzag-row {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 1.75rem;
+            padding: 1.25rem;
+            border-radius: 1rem;
+            transition: background-color 0.3s;
+        }
+        .zigzag-row:hover { background-color: rgba(99, 102, 241, 0.03); }
+        .zigzag-row.reverse { flex-direction: row-reverse; }
+        .zigzag-image {
+            flex: 1;
+            max-width: 50%;
+            background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+            border-radius: 1rem;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            border: 1px solid #e2e8f0;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .zigzag-image:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(99, 102, 241, 0.15);
+            border-color: #c7d2fe;
+        }
+        .zigzag-image img { max-height: 200px; object-fit: contain; }
+        .zigzag-text { flex: 1; }
+        .zigzag-text h4 { font-size: 1.05rem !important; margin-bottom: 0.5rem !important; color: #1e1b4b; }
+        .zigzag-text p { font-size: 0.88rem; line-height: 1.6; }
+
+        /* Slide-in animations */
+        .accordion-content.open .zigzag-row .zigzag-image { animation: slideInLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .accordion-content.open .zigzag-row .zigzag-text { animation: slideInRight 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+        .accordion-content.open .zigzag-row.reverse .zigzag-image { animation: slideInRight 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .accordion-content.open .zigzag-row.reverse .zigzag-text { animation: slideInLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+
+        /* ===== Modal ===== */
+        #quoteModal { backdrop-filter: blur(6px); }
+        #quoteModalContent {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s;
+            box-shadow: 0 24px 64px rgba(15, 23, 42, 0.25);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        #whatsappForm input, #whatsappForm textarea {
+            transition: all 0.25s ease;
+        }
+        #whatsappForm input:focus, #whatsappForm textarea:focus {
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+            border-color: #6366f1;
         }
 
-        /* Zigzag Layout */
-        .zigzag-row { display: flex; align-items: center; gap: 2rem; margin-bottom: 3rem; }
-        .zigzag-row.reverse { flex-direction: row-reverse; }
-        .zigzag-image { flex: 1; background: #f8fafc; border-radius: 12px; padding: 2rem; display: flex; justify-content: center; border: 1px solid #e2e8f0; }
-        .zigzag-image img { max-height: 250px; object-fit: contain; }
-        .zigzag-text { flex: 1; }
-        
+        /* ===== Responsive (original rules) ===== */
+        @media (max-width: 1024px) {
+            .specs-grid { grid-template-columns: repeat(2, 1fr); }
+        }
         @media (max-width: 768px) {
             .zigzag-row, .zigzag-row.reverse { flex-direction: column; }
+            .zigzag-image { max-width: 100%; width: 100%; }
             .specs-grid { grid-template-columns: 1fr; }
+            .main-image-container { height: 300px; }
+            .zigzag-image img { max-height: 160px; }
+            .specs-row { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+            .spec-item { border-right: none; padding-right: 0; }
+        }
+
+        /* ===== Reduced Motion ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* ===== NEW STYLES FOR PRODUCT 2 CUSTOM SECTIONS ===== */
+        .custom-section-img {
+            width: 100%;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+        .step-number {
+            width: 32px; height: 32px;
+            background-color: #f1f5f9;
+            color: #1e1b4b;
+            font-weight: 700;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .blue-tag { background-color: #e0f2fe; color: #0369a1; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.05em; }
+        .purple-tag { background-color: #f3e8ff; color: #6b21a8; padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.05em; }
+
+
+        /* =====================================================================
+           FULL RESPONSIVE LAYER (CSS only - no JS touched)
+           Breakpoints: 1536+ / 1280 / 1024 / 768 / 640 / 480 / 380 / landscape
+           ===================================================================== */
+
+        /* ---- Global safety: nothing may overflow horizontally ---- */
+        .page-wrap {
+            width: 100%;
+            max-width: 1600px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: max(0.75rem, env(safe-area-inset-left));
+            padding-right: max(0.75rem, env(safe-area-inset-right));
+        }
+        #product-container,
+        #product-container * { min-width: 0; }
+        #product-container h1,
+        #product-container h2,
+        #product-container h3,
+        #product-container h4,
+        #product-container p,
+        #product-container li,
+        #product-container span,
+        #product-container strong,
+        .spec-value, .spec-label, .spec-val, .spec-lbl {
+            overflow-wrap: anywhere;
+            word-break: normal;
+        }
+
+        /* Buttons wrap their text instead of overflowing */
+        .quote-btn, .btn-outline { white-space: normal; text-align: center; line-height: 1.3; }
+        .btn-outline { display: flex; justify-content: center; align-items: center; }
+
+        /* Module card header (title + small image) wraps on narrow cards */
+        #product-container .items-start.justify-between { flex-wrap: wrap; gap: 0.75rem; }
+
+        /* ---- Ultra-wide screens (>= 1536px) ---- */
+        @media (min-width: 1536px) {
+            .page-wrap { padding-left: 2rem; padding-right: 2rem; }
+            .main-image-container { height: 480px; }
+            .zigzag-image img { max-height: 240px; }
+        }
+
+        /* ---- Large laptops (<= 1280px) ---- */
+        @media (max-width: 1280px) {
+            .main-image-container { height: 400px; }
+        }
+
+        /* ---- Tablets landscape / small laptops (<= 1024px) ---- */
+        @media (max-width: 1024px) {
+            #product-container { padding: 1.5rem; border-radius: 1.25rem; }
+            .main-image-container { height: 380px; }
+            .specs-row { grid-template-columns: repeat(2, 1fr); gap: 1.25rem 1rem; }
+            .spec-item:nth-child(2n) { border-right: none; padding-right: 0; }
+            #product-container .grid.lg\:grid-cols-2 { gap: 1.75rem; }
+            .zigzag-row { gap: 1.25rem; padding: 1rem; }
+        }
+
+        /* ---- Tablets portrait (<= 768px) ---- */
+        @media (max-width: 768px) {
+            body { padding-top: 4rem; }
+            #product-container { padding: 1.1rem; border-radius: 1.1rem; }
+            .main-image-container { height: auto; aspect-ratio: 4 / 3; max-height: 340px; padding: 1rem; border-radius: 1rem; }
+            .floating-3d-btn { bottom: 0.75rem; right: 0.75rem; padding: 0.45rem 0.85rem; font-size: 0.7rem; }
+            .thumbnail-box { width: 58px; height: 58px; }
+            .thumbnail-container { gap: 0.5rem; }
+
+            /* Headings scale down */
+            #product-container h1 { font-size: 1.6rem; line-height: 1.2; }
+            #product-container h2.text-3xl { font-size: 1.6rem; line-height: 1.25; }
+            #product-container h3.text-xl { font-size: 1.05rem; }
+
+            /* Custom product sections: tighter spacing */
+            #product-container .mt-16 { margin-top: 2.5rem; }
+            #product-container .pt-12 { padding-top: 2rem; }
+            #product-container .gap-12 { gap: 1.75rem; }
+
+            /* Specs rows */
+            .spec-row { gap: 0.75rem; }
+            .spec-value { max-width: 62%; }
+
+            /* Modal */
+            #quoteModal { align-items: center; padding: 0.75rem; }
+            #quoteModalContent { max-height: 92vh; max-height: 92dvh; overflow-y: auto; }
+            #whatsappForm input, #whatsappForm textarea { font-size: 16px; } /* stops iOS zoom */
+
+            /* Accordions */
+            .accordion-header { padding: 0.9rem 0.5rem; font-size: 0.9rem; }
+            .accordion-header:hover { padding-left: 0.5rem; }
+        }
+
+        /* ---- Large phones (<= 640px) ---- */
+        @media (max-width: 640px) {
+            .page-wrap { padding-left: max(0.5rem, env(safe-area-inset-left)); padding-right: max(0.5rem, env(safe-area-inset-right)); }
+            section.py-8 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+            #product-container { padding: 0.9rem; border-radius: 1rem; }
+            .back-btn { font-size: 0.8rem; padding: 0.45rem 0.9rem; }
+
+            .specs-row { gap: 1rem 0.75rem; padding: 1rem 0; margin: 1.1rem 0; }
+            .spec-val { font-size: 1.05rem; }
+            .spec-lbl { font-size: 0.75rem; }
+
+            .config-box { padding: 0.85rem 0.9rem; gap: 0.75rem; }
+
+            .badge-subtitle { font-size: 0.72rem; }
+
+            #product-container h1 { font-size: 1.45rem; }
+            #product-container h2.text-3xl { font-size: 1.4rem; }
+
+            .zigzag-row { padding: 0.5rem; margin-bottom: 1.25rem; }
+            .zigzag-text h4 { font-size: 1rem !important; }
+            .zigzag-text p { font-size: 0.85rem; }
+
+            .feature-tag { font-size: 0.74rem; padding: 0.35rem 0.7rem; }
+
+            .custom-section-img { border-radius: 0.75rem; }
+            .step-number { width: 28px; height: 28px; font-size: 0.8rem; }
+        }
+
+        /* ---- Small phones (<= 480px) ---- */
+        @media (max-width: 480px) {
+            .main-image-container { aspect-ratio: 1 / 1; max-height: 300px; padding: 0.75rem; }
+            .thumbnail-box { width: 50px; height: 50px; border-radius: 0.6rem; padding: 3px; }
+            .floating-3d-btn { font-size: 0.65rem; padding: 0.4rem 0.7rem; gap: 0.35rem; }
+
+            .specs-row { grid-template-columns: repeat(2, 1fr); }
+
+            .spec-row { flex-direction: column; align-items: flex-start; gap: 0.15rem; padding: 9px 6px; }
+            .spec-row:hover { padding-left: 6px; }
+            .spec-value { max-width: 100%; text-align: left; }
+
+            .download-link { padding: 0.65rem; font-size: 0.8rem; }
+            .download-link:hover { transform: none; }
+
+            #product-container .p-6 { padding: 1rem; }
+            #product-container .h-48 { height: 11rem; }
+            #product-container .h-64 { height: 12rem; }
+        }
+
+        /* ---- Very small phones (<= 380px) ---- */
+        @media (max-width: 380px) {
+            #product-container { padding: 0.7rem; }
+            #product-container h1 { font-size: 1.3rem; }
+            #product-container h2.text-3xl { font-size: 1.25rem; }
+            .specs-row { grid-template-columns: 1fr 1fr; gap: 0.85rem 0.5rem; }
+            .spec-val { font-size: 0.95rem; }
+            .thumbnail-box { width: 44px; height: 44px; }
+            .badge-new { font-size: 9px; }
+        }
+
+        /* ---- Landscape phones (short height) ---- */
+        @media (max-height: 480px) and (orientation: landscape) {
+            .main-image-container { aspect-ratio: auto; height: 240px; }
+            #quoteModalContent { max-height: 94vh; max-height: 94dvh; overflow-y: auto; }
+        }
+
+        /* ---- Touch devices: no sticky hover lifts ---- */
+        @media (hover: none) {
+            .main-image-container:hover,
+            .main-image-container:hover img,
+            .thumbnail-box:hover,
+            .zigzag-image:hover,
+            .feature-tag:hover,
+            .download-link:hover,
+            .quote-btn:hover,
+            .back-btn:hover { transform: none; }
+            .spec-row:hover { padding-left: 8px; }
+            .accordion-header:hover { padding-left: 0.75rem; }
         }
     </style>
 </head>
@@ -134,27 +786,79 @@
 
     <div data-include="/Header/header.html"></div>
 
-    <section class="py-12 md:py-20">
-        <div class="container mx-auto px-4 md:px-6">
-            <div class="max-w-5xl mx-auto">
-                
-                <div class="mb-6">
-                    <a href="javascript:history.back()" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition">
-                        <i class="fas fa-arrow-left mr-2"></i> Back
-                    </a>
-                </div>
+    <!-- FULL WIDTH SECTION -->
+    <section class="py-8 md:py-12 w-full">
+        <div class="page-wrap w-full px-3 md:px-6">
 
-                <div id="product-container" class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200 p-6 md:p-10">
-                    <!-- Dynamic Content Injected Here -->
-                </div>
-
+            <div class="mb-5 back-wrap">
+                <button type="button" id="back-btn" onclick="goBack(event)" class="back-btn inline-flex items-center text-indigo-600 hover:text-indigo-800 font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i> Back to Products
+                </button>
             </div>
+
+            <div id="product-container" class="rounded-2xl p-5 md:p-8 w-full">
+                <!-- Dynamic Content Injected Here -->
+            </div>
+
         </div>
     </section>
+
+    <!-- Quote Form Modal -->
+    <div id="quoteModal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center px-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden transform scale-95 opacity-0" id="quoteModalContent">
+
+            <div class="flex justify-between items-center p-5 border-b border-gray-100 bg-gradient-to-r from-indigo-50 to-purple-50">
+                <h3 class="text-lg font-bold text-gray-800">Request a Quote</h3>
+                <button onclick="closeQuoteModal()" class="w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:text-red-500 hover:bg-red-50 transition text-xl font-bold">&times;</button>
+            </div>
+
+            <form id="whatsappForm" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">Product</label>
+                    <input type="text" id="quoteProduct" readonly class="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg bg-gray-50 text-gray-700 font-medium cursor-not-allowed text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">Your Name</label>
+                    <input type="text" id="quoteName" required placeholder="Enter your name" class="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">Your Phone Number</label>
+                    <input type="tel" id="quotePhone" required placeholder="Enter your phone number" class="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg focus:outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">Message (Optional)</label>
+                    <textarea id="quoteMessage" rows="2" placeholder="Any additional requirements..." class="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg focus:outline-none text-sm resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-3 rounded-lg shadow-lg shadow-indigo-500/30 transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5">
+                    Send on WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
 
     <div data-include="/Footer/footer.html"></div>
 
     <script>
+        // ==========================================
+        // BACK BUTTON
+        // ==========================================
+        const BACK_FALLBACK = '/Data-Aquisition/dataAquisition.html';
+
+        function goBack(e) {
+            if (e) e.preventDefault();
+            let cameFromSameSite = false;
+            try {
+                cameFromSameSite = document.referrer && new URL(document.referrer).origin === window.location.origin;
+            } catch (err) {
+                cameFromSameSite = false;
+            }
+            if (cameFromSameSite && window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = BACK_FALLBACK;
+            }
+        }
+
         // ==========================================
         // DYNAMIC PRODUCT DATA
         // ==========================================
@@ -190,49 +894,38 @@
             '2': {
                 name: 'CRY5620 SonoDAQ Go',
                 badge: 'NEW',
+                subtitle: 'Dual-Slot Portable Acoustic & Vibration DAQ',
+                topSpecs: [
+                    { val: '204.8 kS/s', lbl: 'Sample Rate' },
+                    { val: '32-bit', lbl: 'Resolution' },
+                    { val: '160 dB', lbl: 'Dynamic Range' },
+                    { val: 'IP67', lbl: '1.25 kg Fanless' }
+                ],
+                configurations: [
+                    {
+                        title: 'Analog Input – IED Module (CRY5011)',
+                        desc: '4-ch Voltage/IEPE + TEDS · 204.8 kS/s, 32-bit · 160 dB · 0.7 / 10 / 31.6 Vp',
+                        selected: true
+                    },
+                    {
+                        title: 'Analog Output – ADD Module',
+                        desc: '2-ch output + 2×10W Class D amp · 192 kHz · 4Ω–600Ω impedance',
+                        selected: false
+                    }
+                ],
                 images: [
-                    'https://via.placeholder.com/600x400/f3f4f6/9ca3af?text=CRY5620+Main',
-                    'https://via.placeholder.com/600x400/e2e8f0/64748b?text=SonoDAQ+Front',
-                    'https://via.placeholder.com/600x400/e2e8f0/64748b?text=SonoDAQ+Back',
-                    'https://via.placeholder.com/600x400/e2e8f0/64748b?text=SonoDAQ+Side',
-                    'https://via.placeholder.com/600x400/e2e8f0/64748b?text=SonoDAQ+Ports'
+                    '/Data-Aquisition/CRY56201_mainimg.webp',
+                    '/Data-Aquisition/56201_2.webp',
+                    '/Data-Aquisition/CRY56201-3.webp',
+                    '/Data-Aquisition/56201_4.webp',
                 ],
                 description: [
-                    "SonoDAQ Go is a dual-slot portable chassis within the SonoDAQ platform, designed for small-scale acoustic, vibration, and electroacoustic testing applications. It can simultaneously accommodate two different types of input or output modules, enabling users to quickly build an independent test front end for desktop debugging, production-line workstations, educational demonstrations, and rapid on-site troubleshooting.",
-                    "Compared with large multi-module chassis systems, SonoDAQ Go places greater emphasis on lightweight deployment and a plug-and-play user experience. Engineers can complete channel configuration, real-time monitoring, data recording, and basic analysis directly in OpenTest without deploying a full chassis system for limited channel counts or small input/output setups.",
-                    "For teams that frequently move between R&D laboratories, production lines, and field environments, SonoDAQ Go retains the flexibility of the SonoDAQ modular ecosystem while reducing overall system complexity.",
-                    "SonoDAQ Go supports openDAQ for direct device control and seamless integration with openDAQ-based test environments. An SDK is also available for custom integration into existing test and automation systems."
+                    "Lab-grade 2-slot modular DAQ built into a 1.25 kg IP67 fanless chassis. Swap input and output modules in seconds—measure standalone on the 5.0\" touchscreen or connect directly to OpenTest & openDAQ."
                 ],
                 downloads: [
                     { title: 'CRY5620 Datasheet (PDF)', url: 'ap_measurements/CRY5620_pdf.pdf', icon: 'fa-file-pdf' }
                 ],
-                highlights: [
-                    { 
-                        title: 'Dual-Slot Configuration for Quick Setup', 
-                        desc: 'Supports deployment of two SonoDAQ functional modules, suitable for small multi-channel acquisition, input-output combinations, excitation output, or mixed signal access tasks.', 
-                        img: 'https://via.placeholder.com/400x300/f3f4f6/9ca3af?text=Dual-Slot+Setup' 
-                    },
-                    { 
-                        title: 'Inherits the SonoDAQ Module Ecosystem', 
-                        desc: 'Designed for the SonoDAQ modular architecture, it can serve as a lightweight carrier platform for modules such as IED, ADD, LMQ, AOS, IES, etc.', 
-                        img: 'https://via.placeholder.com/400x300/f3f4f6/9ca3af?text=Module+Ecosystem' 
-                    },
-                    { 
-                        title: 'Portable Design for Desktop and Field Use', 
-                        desc: 'The dual-slot portable design is more suitable for placement near the test subject, reducing the wiring complexity caused by long-distance sensor cables.', 
-                        img: 'https://via.placeholder.com/400x300/f3f4f6/9ca3af?text=Portable+Design' 
-                    },
-                    { 
-                        title: 'Dual Ethernet Network Interfaces', 
-                        desc: 'Equipped with dual Ethernet network interfaces, it can be used for device networking, host communication, and integration with automation systems, meeting the network access needs of production line testing stations.', 
-                        img: 'https://via.placeholder.com/400x300/f3f4f6/9ca3af?text=Dual+Ethernet' 
-                    },
-                    { 
-                        title: 'OpenTest Collaboration', 
-                        desc: 'With OpenTest, the SonoDAQ Go can complete channel configuration, real-time waveforms, FFT, frequency sweeps, sound power, or custom testing processes within a unified software interface.', 
-                        img: 'https://via.placeholder.com/400x300/f3f4f6/9ca3af?text=OpenTest+Collab' 
-                    }
-                ],
+                highlights: [],
                 specs: {
                     'Module Slots': '2 Slots',
                     'Interfaces': 'USB-C / Ethernet / CAN FD',
@@ -248,12 +941,68 @@
                     'Firmware Upgrade': 'OTA / Browser',
                     'Ambient Temperature': '-20°C ~ 50°C',
                     'Heat Dissipation': 'Fanless',
-                    'Class of Protection': 'IP67'
+                    'Class of Protection': 'IP67',
+                    'Processing Capability' : 'RK3576 Octa-Core 64-bit Processor, up to 2.2 GHz, Built-in Edge AI',
+                    'Battery Capacity' : '3300 mAh / 48.18 Wh / 14.6 V',
+                    'Power Consumption' : '6 W',
+                    'Operating Relative Humidity' : '20% ~ 95% RH, non-condensing',
+                    'EMC Immunity' : 'IEC 61000-4-2 / 4-4 / 4-5',
+                    'Vibration / Shock' : 'EN 60068-2-6 / EN 60068-2-27',
+                    'Dimensions' : '213 × 183 × 50 mm',
+                    'Weight (main unit only)' : '1.25 kg'
                 },
                 features: [
-                    'Lightweight dual-slot design', 
-                    'Ideal for compact sound and vibration testing', 
+                    'Lightweight dual-slot design',
+                    'Ideal for compact sound and vibration testing',
                     'Compatible with the SonoDAQ modular ecosystem'
+                ]
+            },
+            '3': {
+                name: 'CRY5820 SonoDAQ Pro',
+                badge: 'NEW',
+                images: [
+                    '/Data-Aquisition/CRY5820_mainimg.webp',
+                    '/Data-Aquisition/5820_2.webp',
+                    '/Data-Aquisition/5820_3.webp',
+                    '/Data-Aquisition/5820_4.webp'
+                ],
+                description: [
+                    "SonoDAQ Pro is a modular DAQ system designed for sound and vibration testing. It integrates power management, clock synchronization, local storage, and network communication into a single platform. With flexible modules and network topologies, it can be configured for small desktop setups or expanded to large-scale distributed systems with thousands of channels.",
+                    "SonoDAQ Pro simplifies test infrastructure by consolidating multiple devices into one system. In the lab, it supports sound and vibration testing, while in the field, it offers long-duration recording with battery and local storage. Multiple units can be synchronized for simultaneous data acquisition, reducing setup complexity and maintenance costs, and enabling users to focus on testing and analysis.",
+                    "SonoDAQ Pro integrates seamlessly with OpenTest, providing a unified workflow for device management, channel configuration, real-time monitoring, data recording, analysis, automated testing, and report generation. It also supports the openDAQ ecosystem for flexible device connectivity and control. With its SDK, SonoDAQ Pro can be easily integrated into existing software platforms, automated test systems, and custom applications."
+                ],
+                downloads: [
+                    { title: 'CRY5820 Datasheet (PDF)', url: 'ap_measurements/CRY5820_pdf.pdf', icon: 'fa-file-pdf' }
+                ],
+                highlights: [
+                    { title: 'Flexible Scalability - Expandable to 1000+ Channels', desc: 'SonoDAQ features modular scalability, supporting 4-24 channels per unit and expandable to 1000+ channels via daisy-chain, star, or hybrid topologies. Each slot supports  independent sampling rates, offering maximum flexibility.', img: '/Data-Aquisition/p1.webp' },
+                    { title: 'Nanosecond-Level Synchronization', desc: 'The SonoDAQ achieves nanosecond-level synchronization across distributed systems, with main frame to main frame skew less than ±100 ns. By integrating IEEE 1588v2 PTP and GPS timing, it eliminates the need for bulky sync cables. This is critical for applications such as order tracking, acoustic holography, and precise sound and vibration analysis, where even microsecond drift can distort results. In addition, SonoDAQ maintains amplitude and phase consistency over 1000 hours of operation, ensuring long-term stability. Engineers can conduct advanced testing with confidence, improving both data reliability and efficiency.', img: '/Data-Aquisition/p2.webp' },
+                    { title: 'Capture Any Signal - Sound, Vibration, and Beyond', desc: 'SonoDAQ supports a wide range of signals, including noise, vibration, strain gauges, thermocouples, charge inputs, and voltage/current. A single system can handle sound, vibration, thermal, and electrical inputs. This compatibility reduces the need for multiple DAQs, lowering cost and complexity. It improves efficiency and extends usability across industries from automotive to aerospace.', img: '/Data-Aquisition/p3.webp' },
+                    { title: 'Low Noise Floor and Wide Dynamic Range', desc: 'With 32-bit ADC resolution,1000V isolation, 160 dB dynamic range, and noise floor down to 1.3 µV, SonoDAQ captures both powerful impacts and faint anomalies with precision, ensuring data integrity. It guarantees high fidelity and wide-bandwidth, distortion-free recording, enabling engineers to analyze complex frequency behaviors with confidence.', img: '/Data-Aquisition/p4.webp' },
+                    { title: 'Robust Design with Industrial-Grade Protection', desc: 'SonoDAQ is built with an aluminum alloy frame reinforced with carbon fiber, combining lightweight design with strength. With IP43 protection and -10 °C to +50 °C operating range, it performs reliably in labs and harsh field conditions. With triple power options-adapter, PoE, and hot-swappable batteries-it ensures uninterrupted operation even under unstable power conditions, increasing reliability.', img: '/Data-Aquisition/p5.webp' },
+                    { title: 'Open Interfaces - Enabling a Collaborative Ecosystem Across Hardware and Software', desc: 'SonoDAQ provides open-standard interfaces such as ASIO and openDAQ, ensuring seamless compatibility with a wide range of test and analysis software platforms.', img: '/Data-Aquisition/p6.webp' }
+                ],
+                specs: {
+                    'Module Slots': '6 Slots',
+                    'Interfaces': 'USB-C / Ethernet / CAN FD / WIFI / GPS',
+                    'User Interface': '2.1" Touchscreen',
+                    'Isolation': '1000 V',
+                    'Channel': '24 channels per mainframe',
+                    'Synchronization': 'PTP (IEEE 1588v2)/ GPS',
+                    'Power': 'DC / PoE++ / Battery',
+                    'Internal Storage': '256GB microSD card (2TB optional)',
+                    'Calibration': 'Self-calibration / On-site calibration service',
+                    'Firmware Upgrade': 'OTA / Browser',
+                    'Ambient Temperature': '-10°C~50°C',
+                    'Heat Dissipation': 'Fanless',
+                    'Class of Protection': 'IP43',
+                    'Edge AI': '6 TOPS NPU'
+                },
+                features: [
+                    'Scale from a Few Channels to Over 1000+',
+                    'Achieve Nanosecond-Level Synchronization',
+                    'Compatible with Multi-Physical Quantity Testing',
+                    'Open Interfaces, Open Ecosystem'
                 ]
             }
         };
@@ -265,30 +1014,35 @@
             const urlParams = new URLSearchParams(window.location.search);
             const productId = urlParams.get('id');
             const product = products[productId];
-            
+
             const container = document.getElementById('product-container');
 
             if (product) {
-                // 1. Description
-                let descHtml = product.description.map(p => `<p class="text-gray-600 mb-4 text-sm md:text-base leading-relaxed">${p}</p>`).join('');
-                
-                // 2. Thumbnails
+                let descHtml = product.description.map(p => `<p class="text-gray-600 mb-3 text-xs md:text-sm leading-relaxed">${p}</p>`).join('');
+
                 let thumbnailsHtml = product.images.map((img, index) => `
                     <div class="thumbnail-box ${index === 0 ? 'active' : ''}" onclick="changeMainImage('${img}', this)">
                         <img src="${img}" alt="Thumbnail ${index}">
                     </div>
                 `).join('');
 
-                // 3. Downloads
+                if (productId === '2') {
+                    thumbnailsHtml += `
+                        <div class="thumbnail-box bg-[#1e1b4b] text-white flex-col border-[#1e1b4b] hover:border-indigo-400 relative overflow-hidden group">
+                            <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                            <span class="text-[10px] font-bold tracking-wider z-10 group-hover:scale-110 transition-transform">LIVE 3D</span>
+                        </div>
+                    `;
+                }
+
                 let downloadsHtml = product.downloads.map(dl => `
-                    <a href="${dl.url}" target="_blank" class="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition border border-gray-200 mb-2">
-                        <i class="fas ${dl.icon} text-red-500 text-xl mr-3"></i>
+                    <a href="${dl.url}" target="_blank" class="download-link flex items-center p-3 rounded-xl mb-2 text-sm">
+                        <i class="fas ${dl.icon} text-red-500 text-lg mr-3"></i>
                         <span class="font-medium text-gray-700">${dl.title}</span>
                         <i class="fas fa-download ml-auto text-gray-400"></i>
                     </a>
                 `).join('');
 
-                // 4. Zigzag Highlights
                 let highlightsHtml = product.highlights.map((h, index) => {
                     const isReverse = index % 2 !== 0;
                     return `
@@ -297,14 +1051,13 @@
                                 <img src="${h.img}" alt="${h.title}">
                             </div>
                             <div class="zigzag-text">
-                                <h4 class="text-xl font-bold text-gray-800 mb-3">${h.title}</h4>
+                                <h4 class="font-bold text-gray-800">${h.title}</h4>
                                 <p class="text-gray-600">${h.desc}</p>
                             </div>
                         </div>
                     `;
                 }).join('');
 
-                // 5. Specs Grid
                 let specsHtml = '';
                 for (const [key, value] of Object.entries(product.specs)) {
                     specsHtml += `
@@ -315,71 +1068,346 @@
                     `;
                 }
 
-                // 6. Features
                 let featuresHtml = product.features.map(f => `<span class="feature-tag">${f}</span>`).join('');
 
-                // Inject HTML
+                let headerHtml = '';
+                let customProduct2Sections = '';
+
+                if (productId === '2') {
+                    let topSpecsHtml = product.topSpecs.map(s => `
+                        <div class="spec-item">
+                            <div class="spec-val">${s.val}</div>
+                            <div class="spec-lbl">${s.lbl}</div>
+                        </div>
+                    `).join('');
+
+                    let configHtml = product.configurations.map(c => `
+                        <div class="config-box ${c.selected ? 'selected' : ''}" onclick="toggleConfig(this)">
+                            <div class="config-checkbox">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-gray-900 text-sm md:text-base mb-1">
+                                    ${c.title}
+                                </div>
+                                <div class="text-xs md:text-sm text-gray-500 font-medium">
+                                    ${c.desc}
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+
+                    headerHtml = `
+                        <div class="flex flex-col justify-center h-full">
+                            <div class="flex flex-wrap items-center gap-3 mb-4">
+                                <span class="badge-new bg-red-500 text-white text-[10px] font-bold px-3 py-1 rounded-md tracking-wider">${product.badge}</span>
+                                <span class="badge-subtitle">${product.subtitle}</span>
+                            </div>
+                            
+                            <h1 class="text-3xl md:text-4xl font-extrabold mb-4 leading-tight">${product.name}</h1>
+                            
+                            <div class="desc-wrap mb-2">
+                                ${descHtml}
+                            </div>
+
+                            <div class="specs-row">
+                                ${topSpecsHtml}
+                            </div>
+
+                            <div class="mb-6">
+                                <h3 class="text-xs font-bold text-gray-500 tracking-wider uppercase mb-3">Configure Your 2 Slots</h3>
+                                ${configHtml}
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-2">
+                                <button onclick="openQuoteModal('${product.name} - Custom Config')" class="quote-btn w-full text-white font-semibold text-sm py-3 rounded-lg flex justify-center items-center">
+                                    <span>Request a Quote</span>
+                                </button>
+                                <button onclick="openQuoteModal('${product.name} - Basic Kit')" class="btn-outline w-full text-center flex justify-center items-center">
+                                    Buy Basic Kit - $2,999
+                                </button>
+                            </div>
+
+                            
+                        </div>
+                    `;
+
+                    // ==========================================
+                    // CUSTOM SECTIONS FOR PRODUCT 2 (Below Hero)
+                    // ==========================================
+                    customProduct2Sections = `
+                        <!-- SECTION 1: One Portable Chassis -->
+                        <div class="mt-16 pt-12 border-t border-gray-100 flex flex-col lg:flex-row gap-12 items-center">
+                            <div class="flex-1 w-full">
+                                <!-- Placeholder for modular dual-slot image -->
+                                <img src="/Data-Aquisition/poster.png" class="custom-section-img" alt="Modular Architecture">
+                            </div>
+                            <div class="flex-1 w-full">
+                                <h4 class="text-[#0f766e] font-bold text-xs tracking-widest uppercase mb-2">SWAP MODULES IN SECONDS</h4>
+                                <h2 class="text-3xl md:text-4xl font-extrabold text-[#1e1b4b] mb-4 leading-tight">One Portable Chassis. Flexible Test Combinations.</h2>
+                                <p class="text-gray-600 mb-6 leading-relaxed">Why carry a heavy rack when two hot-swappable slots handle everything from 8-channel NVH capture to closed-loop loudspeaker & impedance testing?</p>
+                                
+                                <div class="space-y-5 mb-8">
+                                    <div class="flex gap-4">
+                                        <div class="step-number">01</div>
+                                        <div>
+                                            <strong class="text-gray-900 block mb-1">Up to 8 Synchronized Channels:</strong>
+                                            <span class="text-sm text-gray-600 leading-relaxed">Pair two CRY5011 IED input modules with ±30 ns inter-channel sync for mic arrays and accelerometers.</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4">
+                                        <div class="step-number">02</div>
+                                        <div>
+                                            <strong class="text-gray-900 block mb-1">Built-in 2×10W Excitation:</strong>
+                                            <span class="text-sm text-gray-600 leading-relaxed">Slot in ADD to drive speakers and measure 4Ω–600Ω impedance without an external amplifier.</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4">
+                                        <div class="step-number">03</div>
+                                        <div>
+                                            <strong class="text-gray-900 block mb-1">1000 V Isolation + PTP Sync:</strong>
+                                            <span class="text-sm text-gray-600 leading-relaxed">IEEE 1588v2 deterministic timing across distributed test nodes.</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button class="bg-[#1e1b4b] hover:bg-[#312e81] text-white px-6 py-3 rounded-lg font-bold text-sm transition-all shadow-lg hover:-translate-y-1 inline-flex items-center gap-2">
+                                    Compare IED & ADD Modules <i class="fas fa-arrow-down"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                       
+
+                        <!-- SECTION 3: Precision Cartridge Modules -->
+                        <div class="mt-16 pt-12 border-t border-gray-100">
+                            <h4 class="text-[#0f766e] font-bold text-xs tracking-widest uppercase mb-2">PRECISION CARTRIDGE MODULES</h4>
+                            <h2 class="text-3xl md:text-4xl font-extrabold text-[#1e1b4b] mb-4 leading-tight">Engineered Around the SonoDAQ Ecosystem</h2>
+                            <p class="text-gray-600 mb-8 max-w-3xl leading-relaxed">Every module shares the same dual-ADC precision analog front-end as our multi-slot SonoDAQ Pro chassis-interchangeable across both platforms.</p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <!-- Module 1 -->
+                                <div class="border border-gray-200 rounded-xl p-6 bg-white shadow-sm hover:shadow-md transition-shadow">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div>
+                                            <span class="blue-tag mb-3 inline-block">INPUT MODULE</span>
+                                            <h3 class="text-xl font-bold text-[#1e1b4b]">Analog Input – IED</h3>
+                                            <p class="text-sm text-gray-500 font-medium mt-1">Model CRY5011 · Dual-ADC Architecture</p>
+                                        </div>
+                                        <img src="/Data-Aquisition/IED.png" alt="IED Module" class="h-12 object-contain">
+                                    </div>
+                                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-sm text-gray-600 list-disc pl-4">
+                                        <li>4-ch Voltage / IEPE (4 mA, 24 V)</li>
+                                        <li>204.8 kS/s, 32-bit resolution</li>
+                                        <li>160 dB dynamic range</li>
+                                        <li>Input range: 0.7 / 10 / 31.6 Vp</li>
+                                        <li>AC (0.2 Hz) / DC · Diff / SE · TEDS</li>
+                                        <li>THD+N ≤ −105 dB @ 1 kHz</li>
+                                        <li>Noise floor ≤ 1.3 µVrms (−117.7 dBV)</li>
+                                        <li>Crosstalk ≤ −130 dB · ±30 ns sync</li>
+                                    </ul>
+                                </div>
+                                <!-- Module 2 -->
+                                <div class="border border-gray-200 rounded-xl p-6 bg-white shadow-sm hover:shadow-md transition-shadow">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <div>
+                                            <span class="purple-tag mb-3 inline-block">OUTPUT + AMP MODULE</span>
+                                            <h3 class="text-xl font-bold text-[#1e1b4b]">Analog Output – ADD</h3>
+                                            <p class="text-sm text-gray-500 font-medium mt-1">2-Ch Signal Generator + Power Amp</p>
+                                        </div>
+                                        <img src="/Data-Aquisition/ADD.png" alt="ADD Module" class="h-12 object-contain">
+                                    </div>
+                                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-sm text-gray-600 list-disc pl-4">
+                                        <li>2-ch analog output</li>
+                                        <li>2-ch Class D 10W amplifier</li>
+                                        <li>192 kHz, 32-bit DAC</li>
+                                        <li>Impedance 4Ω–600Ω</li>
+                                        <li>THD+N &lt; −105 dB</li>
+                                        <li>Crosstalk &lt; −147 dB</li>
+                                        <li>Noise floor &lt; −117 dBV</li>
+                                        <li>Max output voltage 30 Vpk</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <!-- 3 Small Cards -->
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <div class="border border-gray-200 rounded-xl p-5 bg-white">
+                                    <strong class="text-[#1e1b4b] block mb-2">IED + IED (8-Ch Capture)</strong>
+                                    <p class="text-sm text-gray-600">Simultaneous 8-channel acoustic & vibration measurement for NVH, sound power, and modal testing.</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-xl p-5 bg-white">
+                                    <strong class="text-[#1e1b4b] block mb-2">IED + ADD (Closed-Loop Audio)</strong>
+                                    <p class="text-sm text-gray-600">Generate sweeps & drive speakers while capturing 4-ch mic response and impedance in one box.</p>
+                                </div>
+                                <div class="border border-gray-200 rounded-xl p-5 bg-white">
+                                    <strong class="text-[#1e1b4b] block mb-2">Single Slot + Ready to Expand</strong>
+                                    <p class="text-sm text-gray-600">Start with a 4-channel Basic Kit today and add a second module anytime as test needs grow.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SECTION 4: Industries -->
+                        <div class="mt-16 pt-12 border-t border-gray-100">
+                            <h4 class="text-[#0f766e] font-bold text-xs tracking-widest uppercase mb-2">PROVEN ACROSS INDUSTRIES</h4>
+                            <h2 class="text-3xl md:text-4xl font-extrabold text-[#1e1b4b] mb-4 leading-tight">From Anechoic Chambers to In-Cabin Road Tests</h2>
+                            <p class="text-gray-600 mb-8 max-w-3xl leading-relaxed">Built for acoustic, vibration, and electroacoustic teams moving constantly between R&D laboratories, production lines, and field test sites.</p>
+                            
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <!-- Card 1 -->
+                                <div class="rounded-xl overflow-hidden border border-gray-200 bg-white flex flex-col group">
+                                    <div class="h-48 bg-gray-100 relative overflow-hidden">
+                                        <img src="/Data-Aquisition/l1.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Electroacoustics">
+                                        <span class="absolute top-4 left-4 bg-[#1e1b4b] text-white text-xs font-bold px-3 py-1 rounded">ELECTROACOUSTICS</span>
+                                    </div>
+                                    <div class="p-6 flex-1 flex flex-col">
+                                        <h3 class="text-xl font-bold text-[#1e1b4b] mb-3 leading-tight">Anechoic Chamber & Loudspeaker Testing</h3>
+                                        <p class="text-sm text-gray-600 mb-4 flex-1">Drive speakers with the built-in 2x10W Class D amplifier while measuring frequency response, THD, and impedance simultaneously.</p>
+                                        <a href="#" class="text-[#0369a1] font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all">Explore Loudspeaker Solution <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </div>
+                                <!-- Card 2 -->
+                                <div class="rounded-xl overflow-hidden border border-gray-200 bg-white flex flex-col group">
+                                    <div class="h-48 bg-gray-100 relative overflow-hidden">
+                                        <img src="/Data-Aquisition/l2.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Automotive NVH">
+                                        <span class="absolute top-4 left-4 bg-[#1e1b4b] text-white text-xs font-bold px-3 py-1 rounded">AUTOMOTIVE NVH</span>
+                                    </div>
+                                    <div class="p-6 flex-1 flex flex-col">
+                                        <h3 class="text-xl font-bold text-[#1e1b4b] mb-3 leading-tight">In-Cabin Noise & Vibration Road Testing</h3>
+                                        <p class="text-sm text-gray-600 mb-4 flex-1">Run on internal battery with built-in GPS/BDS and Wi-Fi for clean, cable-free in-cabin NVH and order-tracking runs.</p>
+                                        <a href="#" class="text-[#0369a1] font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all">Explore Sound Power Solution <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </div>
+                                <!-- Card 3 -->
+                                <div class="rounded-xl overflow-hidden border border-gray-200 bg-white flex flex-col group">
+                                    <div class="h-48 bg-gray-100 relative overflow-hidden">
+                                        <img src="/Data-Aquisition/l3.webp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Appliances HVAC">
+                                        <span class="absolute top-4 left-4 bg-[#1e1b4b] text-white text-xs font-bold px-3 py-1 rounded">APPLIANCES & HVAC</span>
+                                    </div>
+                                    <div class="p-6 flex-1 flex flex-col">
+                                        <h3 class="text-xl font-bold text-[#1e1b4b] mb-3 leading-tight">Production-Line & Lab Acoustic Quality</h3>
+                                        <p class="text-sm text-gray-600 mb-4 flex-1">Zero fan noise (6W passive cooling) and 160 dB dynamic range capture subtle compressor tones and anomalous vibration.</p>
+                                        <a href="#" class="text-[#0369a1] font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all">Explore Anomaly Test Solution <i class="fas fa-arrow-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SECTION 5: Silent IP67 -->
+                        <div class="mt-16 pt-12 border-t border-gray-100">
+                            <h4 class="text-[#0f766e] font-bold text-xs tracking-widest uppercase mb-2">HARDWARE & OPEN SOFTWARE ECOSYSTEM</h4>
+                            <h2 class="text-3xl md:text-4xl font-extrabold text-[#1e1b4b] mb-4 leading-tight">Silent IP67 Hardware. Open Software Freedom.</h2>
+                            <p class="text-gray-600 mb-8 max-w-3xl leading-relaxed">Zero fan noise in acoustic chambers, full software flexibility without vendor lock-in.</p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="rounded-xl overflow-hidden border border-gray-200 bg-white flex flex-col group">
+                                    <div class="h-64 bg-gray-100 p-6 flex justify-center items-center relative overflow-hidden">
+                                        <img src="/Data-Aquisition/frame1.webp" class="h-full object-contain group-hover:scale-105 transition-transform duration-500" alt="IP67 Rugged">
+                                    </div>
+                                    <div class="p-6 border-t border-gray-100">
+                                        <h3 class="text-xl font-bold text-[#1e1b4b] mb-2">IP67 Rugged & Completely Fanless (6 W)</h3>
+                                        <p class="text-sm text-gray-600 leading-relaxed">Machined sealed aluminum enclosure rated IP67 and EN 60068 vibration/shock compliant. Passive 6 W thermal design eliminates background fan noise during ultra-low-noise acoustic tests.</p>
+                                    </div>
+                                </div>
+                                <div class="rounded-xl overflow-hidden border border-gray-200 bg-white flex flex-col group">
+                                    <div class="h-64 bg-gray-100 p-6 flex justify-center items-center relative overflow-hidden">
+                                        <img src="/Data-Aquisition/frame2.webp" class="h-full object-contain group-hover:scale-105 transition-transform duration-500" alt="OpenTest Software">
+                                    </div>
+                                    <div class="p-6 border-t border-gray-100">
+                                        <h3 class="text-xl font-bold text-[#1e1b4b] mb-2">OpenTest Software · Native openDAQ & SDK</h3>
+                                        <p class="text-sm text-gray-600 leading-relaxed">Plug into <span class="text-[#0369a1] font-semibold">OpenTest</span> for instant channel setup, FFT, octave, and electroacoustic analysis-or integrate straight into Python, C++, and existing automation lines via native openDAQ and SDK.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                       
+                    `;
+                } else {
+                    // Standard Layout
+                    headerHtml = `
+                        <div class="flex flex-col justify-center">
+                            ${product.badge ? `<span class="badge-new bg-red-500 text-white text-[10px] font-bold px-3 py-1 rounded-full mb-3 inline-block w-max tracking-wider">${product.badge}</span>` : ''}
+                            <h1 class="text-2xl md:text-3xl font-bold mb-4 leading-tight">${product.name}</h1>
+
+                            <div class="desc-wrap mb-6">
+                                ${descHtml}
+                            </div>
+
+                            <button onclick="openQuoteModal('${product.name}')" class="quote-btn w-max text-white font-semibold text-sm py-3 px-7 rounded-xl">
+                                <span><i class="fas fa-paper-plane mr-2 text-xs"></i>Add to Quote</span>
+                            </button>
+                        </div>
+                    `;
+                }
+
+                // Construct Main HTML
                 container.innerHTML = `
-                    <div class="grid md:grid-cols-2 gap-8 md:gap-12 mb-12">
+                    <div class="grid lg:grid-cols-2 gap-8 md:gap-12 mb-10">
                         <!-- Image Section -->
                         <div>
                             <div class="main-image-container">
                                 <img id="main-product-image" src="${product.images[0]}" alt="${product.name}">
+                                ${productId === '2' ? `
+                                <div class="floating-3d-btn" onclick="alert('3D Viewer Loading...')">
+                                    <div class="dot"></div>
+                                    <i class="fas fa-cube"></i>
+                                    Live 3D · Rotate & Explore
+                                </div>
+                                ` : ''}
                             </div>
                             <div class="thumbnail-container">
                                 ${thumbnailsHtml}
                             </div>
                         </div>
-                        
+
                         <!-- Info Section -->
-                        <div class="flex flex-col justify-center">
-                            ${product.badge ? `<span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded mb-3 inline-block w-max">${product.badge}</span>` : ''}
-                            <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4 leading-tight">${product.name}</h1>
-                            
-                            <div class="mb-8">
-                                ${descHtml}
-                            </div>
-                            
-                            <button onclick="alert('Quote request added!')" class="w-max bg-[#1e1b4b] hover:bg-[#312e81] text-white font-bold py-3 px-8 rounded-lg transition duration-300 shadow-md">
-                                Add to Quote
-                            </button>
-                        </div>
+                        ${headerHtml}
                     </div>
 
+                    <!-- Custom Sections for Product 2 (Below Hero) -->
+                    ${customProduct2Sections}
+
                     <!-- Accordions -->
-                    <div class="mt-8 border-t border-gray-200">
-                        
+                    <div class="mt-8 border-t border-gray-100 pt-2">
+
                         <!-- Downloads -->
                         <div class="accordion-item">
                             <div class="accordion-header" onclick="toggleAccordion(this)">
-                                <span>Downloads</span>
+                                <span><i class="fas fa-download mr-2 text-indigo-500 text-xs"></i>Downloads</span>
                                 <i class="fas fa-chevron-down"></i>
                             </div>
                             <div class="accordion-content">
-                                <div class="pb-4">${downloadsHtml}</div>
+                                <div class="accordion-inner">
+                                    <div class="pb-4 px-2">${downloadsHtml}</div>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Highlights -->
                         <div class="accordion-item">
                             <div class="accordion-header" onclick="toggleAccordion(this)">
-                                <span>Product Highlights</span>
+                                <span><i class="fas fa-star mr-2 text-indigo-500 text-xs"></i>Product Highlights</span>
                                 <i class="fas fa-chevron-down"></i>
                             </div>
                             <div class="accordion-content">
-                                <div class="py-6">${highlightsHtml}</div>
+                                <div class="accordion-inner">
+                                    <div class="py-4 px-1">${highlightsHtml}</div>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Specs -->
                         <div class="accordion-item">
                             <div class="accordion-header" onclick="toggleAccordion(this)">
-                                <span>Technical Specifications</span>
+                                <span><i class="fas fa-cog mr-2 text-indigo-500 text-xs"></i>Technical Specifications</span>
                                 <i class="fas fa-chevron-down"></i>
                             </div>
                             <div class="accordion-content">
-                                <div class="py-6">
-                                    <div class="specs-grid">${specsHtml}</div>
+                                <div class="accordion-inner">
+                                    <div class="py-4 px-2">
+                                        <div class="specs-grid">${specsHtml}</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -387,46 +1415,120 @@
                         <!-- Features -->
                         <div class="accordion-item">
                             <div class="accordion-header" onclick="toggleAccordion(this)">
-                                <span>Main Features</span>
+                                <span><i class="fas fa-check-circle mr-2 text-indigo-500 text-xs"></i>Main Features</span>
                                 <i class="fas fa-chevron-down"></i>
                             </div>
                             <div class="accordion-content">
-                                <div class="py-6 flex flex-wrap gap-2">${featuresHtml}</div>
+                                <div class="accordion-inner">
+                                    <div class="py-4 px-2 flex flex-wrap gap-1">${featuresHtml}</div>
+                                </div>
                             </div>
                         </div>
 
                     </div>
                 `;
-                
+
                 // Auto open first accordion (Downloads)
                 const firstAccordion = document.querySelector('.accordion-header');
-                if(firstAccordion) toggleAccordion(firstAccordion);
+                if (firstAccordion) toggleAccordion(firstAccordion);
 
             } else {
-                container.innerHTML = `<div class="text-center py-10"><h2 class="text-2xl font-bold text-gray-800">Product Not Found</h2></div>`;
+                container.innerHTML = `
+                    <div class="text-center py-16">
+                        <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-indigo-100 to-purple-100 flex items-center justify-center">
+                            <i class="fas fa-box-open text-3xl text-indigo-400"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">Product Not Found</h2>
+                        <p class="text-gray-500 text-sm mb-6">The product you're looking for doesn't exist or has been moved.</p>
+                        <button onclick="goBack(event)" class="back-btn inline-flex items-center text-indigo-600 font-medium">
+                            <i class="fas fa-arrow-left mr-2"></i> Go Back
+                        </button>
+                    </div>
+                `;
             }
         });
 
+        // Toggle Configuration Checkboxes
+        function toggleConfig(element) {
+            document.querySelectorAll('.config-box').forEach(box => box.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
         // Change Main Image
         function changeMainImage(src, element) {
-            document.getElementById('main-product-image').src = src;
+            const mainImg = document.getElementById('main-product-image');
+            mainImg.style.opacity = '0';
+            mainImg.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                mainImg.src = src;
+                mainImg.style.opacity = '1';
+                mainImg.style.transform = 'scale(1)';
+            }, 150);
             document.querySelectorAll('.thumbnail-box').forEach(box => box.classList.remove('active'));
             element.classList.add('active');
         }
 
         // Accordion Toggle
         function toggleAccordion(headerElement) {
+            const item = headerElement.closest('.accordion-item');
             const content = headerElement.nextElementSibling;
-            const icon = headerElement.querySelector('i');
-            
-            if (content.style.maxHeight) {
-                content.style.maxHeight = null;
-                icon.style.transform = 'rotate(0deg)';
-            } else {
-                content.style.maxHeight = content.scrollHeight + "px";
-                icon.style.transform = 'rotate(180deg)';
-            }
+            item.classList.toggle('open');
+            content.classList.toggle('open');
         }
+
+        // ==========================================
+        // QUOTE MODAL & WHATSAPP LOGIC
+        // ==========================================
+        function openQuoteModal(productName) {
+            document.getElementById('quoteProduct').value = productName;
+            const modal = document.getElementById('quoteModal');
+            const content = document.getElementById('quoteModalContent');
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeQuoteModal() {
+            const modal = document.getElementById('quoteModal');
+            const content = document.getElementById('quoteModalContent');
+
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Handle Form Submit to WhatsApp
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const whatsappNumber = "918793505677";
+
+            const product = document.getElementById('quoteProduct').value;
+            const name = document.getElementById('quoteName').value;
+            const phone = document.getElementById('quotePhone').value;
+            const message = document.getElementById('quoteMessage').value;
+
+            let text = `*New Quote Request*\n\n`;
+            text += `*Product:* ${product}\n`;
+            text += `*Name:* ${name}\n`;
+            text += `*Phone:* ${phone}\n`;
+
+            if (message.trim() !== "") {
+                text += `*Message:* ${message}\n`;
+            }
+
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+            window.open(whatsappUrl, '_blank');
+
+            closeQuoteModal();
+            this.reset();
+        });
     </script>
 </body>
 </html>

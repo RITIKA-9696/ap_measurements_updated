@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noise Measurement & Calibrators - CRYSOUND</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Include Script (Header/Footer) -->
+    <script src="../include.js"></script>
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom Header/Footer CSS -->
+    <link rel="stylesheet" href="/Header/header.css">
+    <link rel="stylesheet" href="/Footer/footer.css">
+
+    <style>
+        /* Base Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: #f6f7fb; color: #374151; line-height: 1.55; overflow-x: hidden; }
+        img { max-width: 100%; }
+
+        /* Brand Colors */
+        .text-brand { color: #120A4B; }
+        .bg-brand { background-color: #120A4B; }
+
+        /* ==========================================
+           KEYFRAMES (CSS only)
+           ========================================== */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+        @keyframes rowIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes badgePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); } 50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); } }
+        @keyframes growLine { from { width: 0; } to { width: 30px; } }
+
+        /* ==========================================
+           HERO
+           ========================================== */
+        .page-hero {
+            background-color: #120A4B;
+            background-image: radial-gradient(circle at 80% 20%, #2a1f8f 0%, #120A4B 60%);
+            padding: 2.5rem 0 3.5rem;
+            color: #fff;
+        }
+        .page-hero .eyebrow {
+            color: #60a5fa; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.14em;
+            text-transform: uppercase; display: flex; align-items: center; gap: 0.5rem;
+            animation: fadeInUp 0.6s ease 0.05s both;
+        }
+        .page-hero .eyebrow::before { content: ''; height: 2px; background: #60a5fa; animation: growLine 0.8s ease 0.3s both; }
+        .page-hero h1 { animation: fadeInUp 0.6s ease 0.15s both; }
+        .page-hero p { animation: fadeInUp 0.6s ease 0.25s both; }
+
+        .hero-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; animation: fadeInUp 0.6s ease 0.35s both; }
+        .hero-links a {
+            font-size: 0.75rem; font-weight: 600; color: #fff; text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.35); padding: 0.4rem 0.9rem; border-radius: 999px;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+        .hero-links a:hover { background: #fff; color: #120A4B; transform: translateY(-2px); }
+
+        /* ==========================================
+           CATEGORY SECTIONS
+           ========================================== */
+        .category { padding-top: 2.5rem; scroll-margin-top: 90px; }
+        .category-head { margin-bottom: 1.1rem; animation: fadeInUp 0.6s ease both; }
+        .category-head h2 { font-size: 1.25rem; font-weight: 700; color: #120A4B; display: flex; align-items: center; gap: 0.6rem; }
+        .category-head h2 .count {
+            font-size: 0.68rem; font-weight: 700; color: #3b82f6; background: #eaf2ff;
+            padding: 2px 9px; border-radius: 999px;
+        }
+        .category-head h2::after {
+            content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, #d9dcea, transparent);
+        }
+        .category-head p { font-size: 0.82rem; color: #6b7280; margin-top: 0.25rem; }
+
+        /* Cards grid */
+        .cards-grid { display: grid; gap: 0.85rem; grid-template-columns: 1fr; }
+        @media (min-width: 540px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .cards-grid.cols-4 { grid-template-columns: repeat(4, 1fr); } }
+        @media (min-width: 1024px) { .cards-grid.cols-2 { grid-template-columns: repeat(2, 1fr); max-width: 50%; } }
+        @media (min-width: 540px) and (max-width: 1023px) { .cards-grid.cols-2 { max-width: 100%; } }
+
+        /* Product card */
+        .p-card {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            outline: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            animation: fadeInUp 0.6s ease both;
+        }
+        .p-card:nth-child(1) { animation-delay: 0.10s; }
+        .p-card:nth-child(2) { animation-delay: 0.20s; }
+        .p-card:nth-child(3) { animation-delay: 0.30s; }
+        .p-card:nth-child(4) { animation-delay: 0.40s; }
+        .p-card:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(18, 10, 75, 0.12); border-color: #cfd0ee; }
+        .p-card:focus-visible { box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.45); }
+        .p-card.active { border-color: #120A4B; box-shadow: 0 0 0 2px #120A4B, 0 14px 28px rgba(18, 10, 75, 0.15); }
+
+        .p-img {
+            height: 120px;
+            background: linear-gradient(145deg, #f3f4f9, #e9ebf4);
+            display: flex; align-items: center; justify-content: center;
+            padding: 0.6rem; color: #9ca3af; font-size: 2rem; overflow: hidden;
+        }
+        .p-img img { max-height: 100%; max-width: 100%; object-fit: contain; transition: transform 0.4s ease; }
+        .p-card:hover .p-img img { transform: scale(1.06); }
+
+        .p-badge {
+            position: absolute; top: 8px; left: 8px;
+            background: #ef4444; color: #fff; font-size: 0.65rem; font-weight: 700;
+            padding: 2px 8px; border-radius: 4px; z-index: 1;
+            animation: popIn 0.5s ease 0.3s both, badgePulse 2s ease-in-out 1s infinite;
+        }
+
+        .p-body { padding: 0.75rem 0.85rem 0.85rem; display: flex; flex-direction: column; flex: 1; }
+        .p-code { font-size: 0.68rem; font-weight: 700; color: #3b82f6; letter-spacing: 0.05em; }
+        .p-name { font-size: 0.86rem; font-weight: 700; color: #120A4B; line-height: 1.3; margin: 0.15rem 0 0.45rem; }
+        .p-meta { font-size: 0.7rem; color: #6b7280; margin-bottom: 0.35rem; }
+        .p-meta strong { display: block; color: #1f2937; font-size: 0.76rem; font-weight: 600; }
+
+        .p-toggle {
+            margin-top: auto; display: flex; align-items: center; justify-content: space-between;
+            padding-top: 0.55rem; border-top: 1px solid #f0f1f5;
+            font-size: 0.74rem; font-weight: 600; color: #120A4B;
+        }
+        .p-toggle i { transition: transform 0.3s ease; font-size: 0.68rem; }
+        .p-card.active .p-toggle i { transform: rotate(180deg); }
+        .p-card.active .p-toggle span { color: #3b82f6; }
+
+        /* ==========================================
+           EXPAND PANEL (below each category's cards)
+           ========================================== */
+        .detail-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.45s ease, margin-top 0.45s ease;
+            scroll-margin-top: 90px;
+        }
+        .detail-panel.open { grid-template-rows: 1fr; margin-top: 1rem; }
+        .detail-inner { overflow: hidden; min-height: 0; }
+        .detail-box {
+            background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px;
+            padding: 1rem 1.1rem 1.15rem; box-shadow: 0 10px 26px rgba(18, 10, 75, 0.07);
+        }
+        .detail-box.swap { animation: fadeIn 0.4s ease both; }
+        .detail-head {
+            display: flex; align-items: flex-start; justify-content: space-between;
+            gap: 0.75rem; padding-bottom: 0.7rem; margin-bottom: 0.8rem;
+            border-bottom: 1px solid #eef0f5; flex-wrap: wrap;
+        }
+        .detail-head h3 { font-size: 1rem; font-weight: 700; color: #120A4B; line-height: 1.3; }
+        .detail-head .code { font-size: 0.72rem; color: #6b7280; }
+        .detail-desc { font-size: 0.8rem; color: #4b5563; margin-bottom: 0.9rem; max-width: 720px; }
+
+        .close-btn {
+            width: 30px; height: 30px; border-radius: 50%; border: 1px solid #e5e7eb;
+            background: #fff; color: #6b7280; cursor: pointer; font-size: 0.8rem; flex-shrink: 0;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+        .close-btn:hover { background: #120A4B; color: #fff; transform: rotate(90deg); }
+
+        .spec-title { font-size: 0.76rem; font-weight: 700; color: #120A4B; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.45rem; }
+
+        /* Spec tables */
+        .spec-tables { display: grid; grid-template-columns: 1fr; gap: 0; }
+        @media (min-width: 768px) { .spec-tables.two-col { grid-template-columns: 1fr 1fr; gap: 0 2rem; } }
+        .spec-table { width: 100%; border-collapse: collapse; }
+        .spec-table td { padding: 0.5rem 0.4rem; border-bottom: 1px solid #f1f2f6; font-size: 0.78rem; vertical-align: top; }
+        .spec-table td:first-child { color: #6b7280; width: 42%; }
+        .spec-table td:last-child { color: #1f2937; font-weight: 500; word-break: break-word; }
+        .spec-table tr { transition: background-color 0.2s ease; animation: rowIn 0.4s ease both; }
+        .spec-table tr:hover { background-color: #f8f7ff; }
+
+        /* Feature tags */
+        .feature-tag {
+            display: inline-block; background: #f3f4f6; color: #374151;
+            padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.74rem; font-weight: 500;
+            margin: 0 0.4rem 0.4rem 0; border: 1px solid #e5e7eb;
+            transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+            animation: popIn 0.4s ease both;
+        }
+        .feature-tag:hover { transform: translateY(-2px); background: #eef2ff; border-color: #120A4B; }
+
+        .quote-btn { transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease; }
+        .quote-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(18, 10, 75, 0.3); background-color: #1e1565; }
+        .quote-btn:active { transform: translateY(0); }
+
+        /* ==========================================
+           CTA STRIP
+           ========================================== */
+        .cta-strip {
+            background-color: #120A4B;
+            background-image: radial-gradient(circle at 20% 50%, #2a1f8f 0%, #120A4B 65%);
+            border-radius: 16px; color: #fff; padding: 1.4rem 1.5rem;
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .cta-strip:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(18, 10, 75, 0.25); }
+        .cta-strip h3 { font-size: 1.05rem; font-weight: 700; }
+        .cta-strip p { font-size: 0.8rem; color: #c7cbe6; }
+        .cta-btn {
+            background: #fff; color: #120A4B; font-weight: 700; font-size: 0.8rem;
+            padding: 0.55rem 1.2rem; border-radius: 8px; border: none; cursor: pointer;
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+        .cta-btn:hover { transform: translateY(-2px); background: #eaf2ff; }
+
+        /* ==========================================
+           RESPONSIVE TWEAKS
+           ========================================== */
+        @media (max-width: 640px) {
+            .page-hero { padding: 2rem 0 2.75rem; }
+            .category { padding-top: 2rem; }
+            .category-head h2 { font-size: 1.1rem; }
+            .detail-box { padding: 0.85rem; }
+            .detail-head { flex-direction: column; align-items: stretch; }
+            .detail-head .head-actions { justify-content: space-between; }
+            .spec-table td { font-size: 0.74rem; }
+            .p-img { height: 110px; }
+        }
+        @media (min-width: 1536px) {
+            .max-w-page { max-width: 1400px; }
+        }
+
+        /* Respect reduced-motion settings */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER INCLUDE -->
+    <div data-include="/Header/header.html"></div>
+
+    <!-- HERO -->
+    <section class="page-hero pt-24 md:pt-28">
+        <div class="container mx-auto px-4 md:px-8 max-w-6xl max-w-page">
+            <div class="eyebrow mb-2">Acoustic Testing</div>
+            <h1 class="text-2xl md:text-4xl font-bold mb-2 leading-tight">Noise Measurement</h1>
+            <p class="text-gray-300 text-sm max-w-xl">Sound level meters and calibrators for accurate, traceable noise measurement. Click any model to view its details.</p>
+            <div class="hero-links">
+                <a href="#noise-measurement">Noise Measurement</a>
+                <a href="#calibrators">Calibrators</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES (injected by JS) -->
+    <main class="container mx-auto px-4 md:px-8 max-w-6xl max-w-page pb-10" id="categories"></main>
+
+    <!-- CTA -->
+    <section class="container mx-auto px-4 md:px-8 max-w-6xl max-w-page pb-14">
+        <div class="cta-strip">
+            <div>
+                <h3>Need help choosing a model?</h3>
+                <p>Tell us your application and our engineers will recommend a setup.</p>
+            </div>
+            <button type="button" class="cta-btn" onclick="alert('Inquiry request sent!')">Contact Us</button>
+        </div>
+    </section>
+
+    <!-- FOOTER INCLUDE -->
+    <div data-include="/Footer/footer.html"></div>
+
+    <script>
+        // ==========================================
+        // CATEGORY + PRODUCT DATA
+        // NOTE: names, codes, images and specs below are SAMPLE data.
+        // Replace them with your real product information.
+        // ==========================================
+        const categories = [
+            {
+                id: 'noise-measurement',
+                title: 'Noise Measurement',
+                subtitle: 'Sound level meters, dosimeters and monitors for field and lab use.',
+                cols: 4,
+                products: [
+                                        {
+                        id: 'nm1',
+                        code: 'CRY2832-2',
+                        name: 'Pro Sound Level Meter with Noise Analysis Software',
+                        badge: 'NEW',
+                        img: '/Noise-Measurements/2832_noise.webp',
+                        meta: [
+                            { label: 'Applicable Standards', value: 'IEC 61672-1:2013 Class 2' },
+                            { label: 'Measuring Parameter', value: 'Lp, Leq,t, Lmax, Lmin, Lpeak, SEL, LN (N=5, 10, 50, 90, 95), SD' },
+                            { label: 'Time Weighting', value: 'F, S, I' }
+                        ],
+                        description: 'A precision handheld meter for environmental, occupational and product noise measurement.',
+                        specs: [
+                            ['Applicable Standards', 'IEC 61672-1:2013 Class 2'],
+                            ['Measuring Parameter', 'Lp, Leq,t, Lmax, Lmin, Lpeak, SEL, LN (N=5, 10, 50, 90, 95), SD'],
+                            ['Time Weighting', 'F, S, I'],
+                            ['Frequency Weighting', 'A, C, Z'],
+                            ['Measurement Range', '30–130 dBA'],
+                            ['Frequency Range', '20 Hz – 8 kHz'],
+                            ['Microphone', 'Self-developed detachable condenser microphone'],
+                            ['Noise Floor', '≤23 dB'],
+                            ['Sampling Rate', '48k Hz'],
+                            ['A/D Resolution', '24 - bit']
+                        ],
+                        features: ['Real-time octave analysis', 'Data logging', 'Rugged housing']
+                    },
+                                        {
+                        id: 'nm2',
+                        code: 'CRY2831',
+                        name: 'Class 2 Sound Level Meter',
+                        badge: 'NEW',
+                        img: '/Noise-Measurements/CRY2831.webp',
+                        meta: [
+                            { label: 'Applicable Standards', value: 'IEC 61672-1:2013' },
+                            { label: 'Accuracy', value: 'Class 2' },
+                            { label: 'Measurement Range', value: '29 dB ~ 138 dB' }
+                        ],
+                        description: 'A simple, reliable meter for general noise surveys and workplace checks.',
+                        specs: [
+                            ['Applicable Standards', 'IEC 61672-1:2013'],
+                            ['Accuracy', 'Class 2'],
+                            ['Measurement Range', '29 dB ~ 138 dB'],
+                            ['Frequency Range', '20Hz ~ 12.5kHz'],
+                            ['Time Weighting', 'F, S'],
+                            ['Frequency Weighting', 'A, C, Z'],
+                            ['Measuring Parameter', 'Lp, Lmax'],
+                            ['Interface', 'AC/DC'],
+                            ['Microphone', 'CRY321 (-32±2 dBV/Pa)'],
+                            ['Pre-amplifier', 'CRY2830PA'],
+                            ['Display', '128 × 64 LCD Display'],
+                            ['Reference Level', '94 dB @ 1kHz / 114 dB @ 1kHz'],
+                            ['Sampling Rate', '48k Hz'],
+                            ['Power Supply', '4 × AA Batteries'],
+                            ['Operating Temperature Range', '-10 to +50 °C'],
+                            ['Humidity Range', '≤ 90% RH'],
+                            ['Product Weight', '300g'],
+                            ['Product Size', '249 × 76 × 30 mm']
+                        ],
+                        features: ['One-button operation', 'Lightweight', 'Long battery life']
+                    },
+                                        {
+                        id: 'nm3',
+                        code: 'CRY2851',
+                        name: 'Sound Level Meter',
+                        badge: 'NEW',
+                        img: '/Noise-Measurements/CRY2851.webp',
+                        meta: [
+                            { label: 'Microphone type', value: 'CRY333' },
+                            { label: 'Open circuit Sensitivity', value: '50mV/Pa(-26dB re 1 V/Pa)±2dB' },
+                            { label: 'Frequency range', value: '3.15Hz~20kHz(±2dB)' }
+                        ],
+                        description: 'A high-performance sound level meter for comprehensive acoustic analysis.',
+                        specs: [
+                            ['Microphone type', 'CRY333'],
+                            ['Open circuit Sensitivity', '50mV/Pa(-26dB re 1 V/Pa)±2dB'],
+                            ['Frequency range', '3.15Hz~20kHz(±2dB)'],
+                            ['Self-generated noise level', '≤16dBA'],
+                            ['Statistics', 'LN (L1-L99)'],
+                            ['Linear Operating Range', '21 dBA ~ 143 dBA'],
+                            ['Frequency range', '10Hz~20kHz'],
+                            ['Internal noise', '≤18dBA'],
+                            ['Applicable standards', 'GB/T3785.1-2010 Class 1 ;IEC61672-1: 2013 Class 1'],
+                            ['Certified', 'CE,CPA,CCEP'],
+                            ['Weighting filters', 'Frequency weighting: A, C, Z'],
+                            ['Time constants', 'Time Weighting: S, F, I'],
+                            ['Measuring Parameter', 'Lp, Lmax, Lmin, Leq, Lpeak, LN(1-99), SD, EA, LAE(SEL), 1/1 OCT, 1/3 OCT, FFT'],
+                            ['Measurement function', 'SLM, Statistic, 1/1Octave(16~20kHz), 1/3Octave(10~20kHz), FFT'],
+                            ['Statistics', 'LN (L1-L99)'],
+                            ['Communication Interfaces', 'Ethernet/Bluetooth/WiFi'],
+                            ['Memory', 'Internal 8GB, external SD card, supports 32GB/64GB'],
+                            ['GPS', 'Time synchronization and localization'],
+                            ['Reference Level', '94dB@1kHz/114dB@1kHz'],
+                            ['Calibration', 'Sound Calibrator Class 1'],
+                            ['Environment', 'Temperature 23℃ ;Pressure 101.325kPa ; Humidity 50% RH'],
+                            ['Battery', '6600mAh lithium battery'],
+                            ['Operation Time', '17h(screen,BT,WiFi off)'],
+                            ['Charging Time', '4h'],
+                            ['External Power Supply', 'USB Type C'],
+                            ['External Power Supply', '5V DC'],
+                            ['Operating temperature range', '-20~+60℃'],
+                            ['Humidity range', '≤90% RH'],
+                            ['Weight', '460g'],
+                            ['Size', 'L*W*H=260mm*90mm*40mm'],
+                            ['Display', '4-inch TFT-LCD 480(RGB)*800'],
+                            ['Operation', 'Touch /Button']
+                        ],
+                        features: ['Compact and wearable', 'Alarm on threshold', 'Shift reports']
+                    },
+                                        {
+                        id: 'nm4',
+                        code: 'CRY2833',
+                        name: 'Sound Level Meter',
+                        badge: '',
+                        img: '/Noise-Measurements/CRY2833.webp',
+                        meta: [
+                            { label: 'Operating Temperature Range', value: '-20~+60℃' },
+                            { label: 'Humidity Range', value: '≤90% RH' },
+                            { label: 'Reference Level', value: '94dB@1kHz/114dB@1kHz' }
+                        ],
+                        description: 'A versatile Class 1 sound level meter for field and laboratory noise assessments.',
+                        specs: [
+                            ['Operating Temperature Range', '-20~+60℃'],
+                            ['Humidity Range', '≤90% RH'],
+                            ['Reference Level', '94dB@1kHz/114dB@1kHz'],
+                            ['Calibration', 'Sound Calibrator Class 1'],
+                            ['Environment', 'Temperature 23℃, Pressure 101.325kPa, Humidity 50% RH'],
+                            ['Microphone Type', 'CRY333'],
+                            ['Open Circuit Sensitivity', '50mV/Pa(-26dB re 1 V/Pa)±1.5dB'],
+                            ['Frequency Range', '10Hz~20kHz(±2dB)'],
+                            ['Self-generated Noise Level', '≤17dBA'],
+                            ['Weight', '330g (With battery)'],
+                            ['Size', 'L×W×H=249×76×30.5mm'],
+                            ['Display', '320×240 TFT Display'],
+                            ['Operation', 'Button'],
+                            ['Battery', '4×AA battery'],
+                            ['External Power Supply', '5V USB-C or DC'],
+                            ['Linear Operating Range', '25dBA ~ 140 dBA'],
+                            ['Frequency Range', '10Hz~20kHz'],
+                            ['Internal Noise', '≤17dBA'],
+                            ['Applicable Standards', 'IEC61672-1: 2013 Class 1'],
+                            ['Weighting Filters', 'Frequency Weighting: A, C, Z'],
+                            ['Time Constants', 'Time Weighting: S, F, I'],
+                            ['Measuring Parameter', 'Lp, Leq,t, Lpeak, Leq,T, Lmax, Lmin, SEL, LN(N=5, 10, 50, 90, 95), SD, E'],
+                            ['Measurement Function', 'Integral Measurement, Statistical Analysis, 1/1 Oct (Optional), 1/3 Oct (Optional)'],
+                            ['Statistics', 'L5, L10, L50, L90, L95'],
+                            ['Communication Interfaces', 'AC/DC, USB, RS232, BT/WiFi or GPS (Select one)'],
+                            ['Memory', 'MicroSD Card 32 GB (removable & upgradeable up to 64 GB)']
+                        ],
+                        features: ['24/7 unattended operation', 'Remote alerts', 'Weatherproof']
+                    }
+                ]
+            },
+            {
+                id: 'calibrators',
+                title: 'Calibrators',
+                subtitle: 'Acoustic calibrators for checking microphones and sound level meters.',
+                cols: 2,
+                products: [
+                                        {
+                        id: 'cal1',
+                        code: 'CRY3016',
+                        name: 'Sound Calibrator',
+                        badge: 'NEW',
+                        img: '/Noise-Measurements/calibrator_!.webp',
+                        meta: [
+                            { label: 'Frequency', value: '1000 Hz' },
+                            { label: 'Sound Pressure Levels (SPL)', value: '94 dB / 114 dB' },
+                            { label: 'Compliance Standard', value: 'IEC 60942:2017 Class 1' }
+                        ],
+                        description: 'A high-accuracy calibrator for checking microphones and sound level meters.',
+                        specs: [
+                            ['Frequency', '1000 Hz'],
+                            ['Sound Pressure Levels (SPL)', '94 dB / 114 dB'],
+                            ['Compliance Standard', 'IEC 60942:2017 Class 1'],
+                            ['Frequency Accuracy', '< 0.5 Hz'],
+                            ['SPL Accuracy', '< 0.2 dB'],
+                            ['Short-term Level Variation', '< 0.05 dB'],
+                            ['THD+N', '< 2%'],
+                            ['Supported Microphones', '1" (1/2", 1/4" and 1/8" with adaptor)'],
+                            ['Operating Temperature', '-10 °C to +50 °C (14 °F to 122 °F)'],
+                            ['Operating Pressure', '65 kPa ~ 108 kPa'],
+                            ['Operating Humidity Range', '0 to 90%RH no condensation'],
+                            ['Storage Temperature', '-10 °C to +50 °C (14 °F to 122 °F)'],
+                            ['Power', 'Built-in Lithium Battery, USB-C (5V, 1A)'],
+                            ['Dimension', '75mm×75mm×30mm'],
+                            ['Weight', '145g']
+                        ],
+                        features: ['Dual Sound Pressure Level Calibration', 'IEC 60942:2017 Class 1']
+                    },
+                                        {
+                        id: 'cal2',
+                        code: 'CRY3018',
+                        name: 'Sound Calibrator',
+                        badge: 'NEW',
+                        img: '/Noise-Measurements/calibrator_2.webp',
+                        meta: [
+                            { label: 'Frequencies', value: '1000 Hz, 250 Hz' },
+                            { label: 'Sound Pressure Levels (SPL)', value: '94 dB / 114 dB' },
+                            { label: 'Compliance Standard', value: 'IEC 60942:2017 Class 1' }
+                        ],
+                        description: 'A flexible calibrator with several levels and frequencies for routine verification.',
+                        specs: [
+                            ['Frequencies', '1000 Hz, 250 Hz'],
+                            ['Sound Pressure Levels (SPL)', '94 dB / 114 dB'],
+                            ['Compliance Standard', 'IEC 60942:2017 Class 1'],
+                            ['Frequency Accuracy', '< 0.5 Hz'],
+                            ['SPL Accuracy', '< 0.2 dB'],
+                            ['Short-term Level Variation', '< 0.05 dB'],
+                            ['THD+N', '< 2%'],
+                            ['Supported Microphones', '1" (1/2", 1/4" and 1/8" with adaptor)'],
+                            ['Operating Temperature', '-10 °C to +50 °C (14 °F to 122 °F)'],
+                            ['Operating Pressure', '65 kPa ~ 108 kPa'],
+                            ['Operating Humidity Range', '0 to 90%RH no condensation'],
+                            ['Storage Temperature', '-10 °C to +50 °C (14 °F to 122 °F)'],
+                            ['Power', 'Built-in Lithium Battery, USB-C (5V, 1A)'],
+                            ['Dimension', '75mm×75mm×30mm'],
+                            ['Weight', '145g']
+                        ],
+                        features: ['Dual-Frequency Calibration', 'Dual Sound Pressure Level Calibration', 'IEC 60942:2017 Class 1']
+                    }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // RENDER CATEGORIES + CARDS
+        // ==========================================
+        const root = document.getElementById('categories');
+        const activeByCategory = {};
+
+        function renderCategories() {
+            root.innerHTML = categories.map(cat => `
+                <section class="category" id="${cat.id}">
+                    <div class="category-head">
+                        <h2>${cat.title} <span class="count">${cat.products.length} products</span></h2>
+                        <p>${cat.subtitle}</p>
+                    </div>
+                    <div class="cards-grid cols-${cat.cols}" id="cards-${cat.id}">
+                        ${cat.products.map(p => `
+                            <div class="p-card" data-cat="${cat.id}" data-id="${p.id}" role="button" tabindex="0" aria-expanded="false">
+                                ${p.badge ? `<span class="p-badge">${p.badge}</span>` : ''}
+                                <div class="p-img"><img src="${p.img}" alt="${p.code}"></div>
+                                <div class="p-body">
+                                    <div class="p-code">${p.code}</div>
+                                    <div class="p-name">${p.name}</div>
+                                    ${p.meta.map(m => `<div class="p-meta">${m.label}<strong>${m.value}</strong></div>`).join('')}
+                                    <div class="p-toggle"><span>View Details</span><i class="fas fa-chevron-down"></i></div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="detail-panel" id="panel-${cat.id}">
+                        <div class="detail-inner">
+                            <div class="detail-box" id="box-${cat.id}"></div>
+                        </div>
+                    </div>
+                </section>
+            `).join('');
+
+            // Image fallback (icon) if an image fails to load
+            root.querySelectorAll('.p-img img').forEach(img => {
+                img.addEventListener('error', () => {
+                    img.parentNode.innerHTML = '<i class="fas fa-volume-high"></i>';
+                });
+            });
+
+            // Card events
+            root.querySelectorAll('.p-card').forEach(card => {
+                card.addEventListener('click', () => toggleProduct(card.dataset.cat, card.dataset.id));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleProduct(card.dataset.cat, card.dataset.id);
+                    }
+                });
+            });
+        }
+
+        // ==========================================
+        // RENDER DETAILS
+        // ==========================================
+        function buildTable(rows, startIndex) {
+            return `<table class="spec-table"><tbody>${rows.map((r, i) => `
+                <tr style="animation-delay:${((startIndex + i) * 0.02).toFixed(2)}s">
+                    <td>${r[0]}</td>
+                    <td>${r[1]}</td>
+                </tr>`).join('')}</tbody></table>`;
+        }
+
+        function renderDetails(catId, p) {
+            const box = document.getElementById('box-' + catId);
+            const twoCol = p.specs.length > 6;
+            const half = Math.ceil(p.specs.length / 2);
+
+            const tablesHtml = twoCol
+                ? `<div class="spec-tables two-col">${buildTable(p.specs.slice(0, half), 0)}${buildTable(p.specs.slice(half), half)}</div>`
+                : `<div class="spec-tables">${buildTable(p.specs, 0)}</div>`;
+
+            const featuresHtml = p.features && p.features.length
+                ? `<div class="mt-4">
+                       <div class="spec-title">Main Features</div>
+                       <div class="flex flex-wrap">${p.features.map((f, i) => `<span class="feature-tag" style="animation-delay:${(i * 0.08).toFixed(2)}s">${f}</span>`).join('')}</div>
+                   </div>`
+                : '';
+
+            box.innerHTML = `
+                <div class="detail-head">
+                    <div>
+                        <h3>${p.name}</h3>
+                        <div class="code">${p.code}</div>
+                    </div>
+                    <div class="head-actions flex items-center gap-2">
+                       <button type="button" class="quote-btn bg-brand text-white text-xs font-semibold px-4 py-2 rounded-lg" onclick="window.location.href='/contact.html'">Get a Quote</button>
+                        <button type="button" class="close-btn" aria-label="Close details" onclick="closePanel('${catId}')"><i class="fas fa-xmark"></i></button>
+                    </div>
+                </div>
+                ${p.description ? `<p class="detail-desc">${p.description}</p>` : ''}
+                <div class="spec-title">Technical Specifications</div>
+                ${tablesHtml}
+                ${featuresHtml}
+            `;
+
+            // retrigger the fade when switching products
+            box.classList.remove('swap');
+            void box.offsetWidth;
+            box.classList.add('swap');
+        }
+
+        // ==========================================
+        // TOGGLE LOGIC (independent per category)
+        // ==========================================
+        function setActiveCard(catId, id) {
+            document.querySelectorAll('.p-card[data-cat="' + catId + '"]').forEach(c => {
+                const isActive = c.dataset.id === id;
+                c.classList.toggle('active', isActive);
+                c.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+            });
+        }
+
+        function toggleProduct(catId, id) {
+            if (activeByCategory[catId] === id) {
+                closePanel(catId);
+                return;
+            }
+            const cat = categories.find(c => c.id === catId);
+            const product = cat && cat.products.find(p => p.id === id);
+            if (!product) return;
+
+            activeByCategory[catId] = id;
+            setActiveCard(catId, id);
+            renderDetails(catId, product);
+
+            const panel = document.getElementById('panel-' + catId);
+            panel.classList.add('open');
+
+            setTimeout(() => {
+                panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 150);
+        }
+
+        function closePanel(catId) {
+            activeByCategory[catId] = null;
+            setActiveCard(catId, null);
+            document.getElementById('panel-' + catId).classList.remove('open');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderCategories);
+    </script>
+</body>
+
+</html>
