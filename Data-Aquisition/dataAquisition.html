@@ -1039,6 +1039,71 @@
                 transform: none;
             }
         }
+
+        /* =====================================================================
+           LAYOUT SAFETY - guarantees full-width layout on every screen
+           (fixes content being squeezed into a narrow column on phones)
+           ===================================================================== */
+        html {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Every page block and every injected header/footer wrapper spans the full width */
+        section,
+        [data-include],
+        [data-include] > footer {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .container {
+            width: 100%;
+        }
+
+        .container.mx-auto,
+        .max-w-6xl.mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .max-w-6xl {
+            width: 100%;
+        }
+
+        /* Grid / flex children may shrink instead of forcing a wider layout */
+        .grid > *,
+        .flex > * {
+            min-width: 0;
+        }
+
+        /* The page's own slide-in menu must never take up space or show when closed */
+        .mobile-menu {
+            left: auto;
+            visibility: hidden;
+            pointer-events: none;
+            box-shadow: none;
+        }
+
+        .mobile-menu.active {
+            visibility: visible;
+            pointer-events: auto;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+        }
     </style>
 </head>
 

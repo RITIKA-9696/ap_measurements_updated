@@ -1,4 +1,4 @@
-/* header.css - Header Specific Styles */
+/* header.css - Header Specific Styles (single source of truth, fully responsive) */
 * {
     margin: 0;
     padding: 0;
@@ -12,6 +12,26 @@
     --gray-light: #f3f4f6;
     --gray: #6b7280;
     --gray-dark: #374151;
+
+    /* Space the fixed header occupies (used to offset page content & mobile menu) */
+    --header-offset: 4.75rem;
+}
+
+@media (min-width: 640px) {
+    :root { --header-offset: 5.25rem; }
+}
+
+@media (min-width: 1024px) {
+    :root { --header-offset: 6rem; }
+}
+
+/* Keep page content clear of the fixed header on every screen size */
+body.pt-16 {
+    padding-top: var(--header-offset);
+}
+
+html {
+    scroll-padding-top: var(--header-offset);
 }
 
 /* Header Base Styles */
@@ -35,32 +55,263 @@
     background-color: var(--primary-dark);
 }
 
-/* Mega Menu Styles */
-.mega-menu {
+/* ===== Header bar ===== */
+header.fixed img {
+    max-width: 55vw;
+}
+
+/* Keep the floating header centered on ultra-wide screens */
+@media (min-width: 1700px) {
+    header.fixed {
+        left: 0;
+        right: 0;
+        max-width: 1600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* ===== Desktop navigation ===== */
+header .nav-separator {
+    width: 1px;
+    height: 20px;
+    background: gray;
+    margin: 0 8px;
+}
+
+header .nav-link {
+    position: relative;
+    color: #313647;
+    font-weight: 500;
+    padding: 8px 16px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+header .nav-link:hover { color: #ea580c; }
+header .nav-link.active { color: #ea580c; }
+
+header .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 2px;
+    background-color: #ea580c;
+    border-radius: 1px;
+}
+
+/* ===== Mega menu (desktop) ===== */
+header .mega-menu {
     position: absolute;
     top: 100%;
     left: 50%;
-    transform: translateX(-50%) translateY(-20px);
-    width: 95vw;
-    max-width: 1000px;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-    opacity: 0;
+    margin-top: 1rem;
+    width: min(900px, 92vw);
+    max-height: calc(100vh - var(--header-offset) - 1.5rem);
+    overflow-y: auto;
     visibility: hidden;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: 1000;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transform: translate(-50%, 10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    border-top: 3px solid #ea580c;
+    background: #ffffff !important;
+    z-index: 50;
 }
 
-.mega-menu-item:hover .mega-menu {
+/* Invisible bridge so the menu doesn't close while the pointer crosses the gap */
+header .mega-menu::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1.25rem;
+    height: 1.25rem;
+}
+
+header .group:hover .mega-menu,
+header .group:focus-within .mega-menu {
     opacity: 1;
     visibility: visible;
-    transform: translateX(-50%) translateY(0);
+    transform: translate(-50%, 0);
 }
 
-/* Mobile Sidebar Styles */
+header .mega-menu a {
+    color: #4b5563;
+}
+
+header .mega-menu a:hover {
+    color: #ea580c;
+}
+
+/* 1024px - 1180px: tighter nav so logo / nav / button never collide */
+@media (min-width: 1024px) and (max-width: 1180px) {
+    header .nav-link {
+        padding: 8px 10px;
+    }
+
+    header .nav-separator {
+        margin: 0 4px;
+    }
+
+    header .contact-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ===== Contact button ===== */
+header .contact-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #ea580c, #c2410c);
+    color: white;
+    padding: 8px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.2);
+    white-space: nowrap;
+}
+
+header .contact-btn:hover {
+    background: linear-gradient(135deg, #c2410c, #9a3412);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.3);
+}
+
+/* ===== Hamburger / close icon transitions ===== */
+#mobileBtn {
+    -webkit-tap-highlight-color: transparent;
+}
+
+#hamburgerIcon {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+#closeIcon {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.8);
+    position: absolute;
+}
+
+.hamburger-open #hamburgerIcon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.8);
+}
+
+.hamburger-open #closeIcon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+/* ===== Mobile full-screen menu (phones & tablets) ===== */
+#mobileMenu {
+    background: #ffffff;
+    height: 100vh;
+    height: 100dvh;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Content starts below the floating header, centered on tablets */
+#mobileMenu > div {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: calc(var(--header-offset) + 1rem) 1.25rem max(2.5rem, env(safe-area-inset-bottom));
+}
+
+@media (min-width: 640px) {
+    #mobileMenu > div {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+/* The header's hamburger already turns into an X, so the second close button is hidden */
+#closeBtn {
+    display: none;
+}
+
+#mobileMenu li > a,
+#productsToggle {
+    color: #1f2937;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+}
+
+#mobileMenu li > a:hover,
+#productsToggle:hover {
+    color: #ea580c;
+}
+
+#productsDropdown a {
+    color: #374151;
+}
+
+#productsDropdown a:hover {
+    color: #ea580c;
+}
+
+/* Tablets: show the three product groups in two columns */
+@media (min-width: 640px) and (max-width: 1023px) {
+    #productsDropdown:not(.hidden) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem 2rem;
+    }
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+    #mobileMenu ul {
+        row-gap: 1.25rem;
+    }
+
+    #mobileMenu li > a,
+    #productsToggle {
+        font-size: 1.25rem;
+    }
+
+    #productsDropdown {
+        padding-left: 0.75rem;
+    }
+
+    #productsDropdown a {
+        font-size: 1rem;
+        padding-top: 0.6rem;
+        padding-bottom: 0.6rem;
+    }
+}
+
+/* Landscape phones: menu scrolls, nothing is cut off */
+@media (max-height: 480px) and (orientation: landscape) {
+    #mobileMenu > div {
+        padding-top: calc(var(--header-offset) + 0.5rem);
+    }
+}
+
+/* The full-screen mobile menu never shows on desktop */
+@media (min-width: 1024px) {
+    #mobileMenu {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header *,
+    #mobileMenu,
+    #mobileMenu * {
+        transition: none !important;
+    }
+}
+
+/* ===== Legacy sidebar / overlay styles (kept for compatibility) ===== */
 .mobile-menu-overlay {
     position: fixed;
     top: 0;

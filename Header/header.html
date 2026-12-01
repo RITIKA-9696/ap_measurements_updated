@@ -2,114 +2,22 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title></title>
-    
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- All header styles live in header.css -->
     <link rel="stylesheet" href="./header.css">
-    <style>
-        .nav-separator {
-            width: 1px;
-            height: 20px;
-            background: gray;
-            margin: 0 8px;
-        }
-        
-        .nav-link {
-            position: relative;
-            color: #313647;
-            font-weight: 500;
-            padding: 8px 16px;
-            transition: all 0.3s ease;
-        }
-        
-        .nav-link:hover { color: #ea580c; }
-        .nav-link.active { color: #ea580c; }
-        .nav-link.active::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 24px;
-            height: 2px;
-            background-color: #ea580c;
-            border-radius: 1px;
-        }
-        
-        .mega-menu {
-            visibility: hidden;
-            opacity: 0;
-            transform: translateY(10px);
-            transition: all 0.3s ease;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            border-radius: 12px;
-            border-top: 3px solid #ea580c;
-            background: white;
-            width: 900px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-        
-        .group:hover .mega-menu {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0) translateX(-50%);
-        }
-        
-        .contact-btn {
-            background: linear-gradient(135deg, #ea580c, #c2410c);
-            color: white;
-            padding: 8px 24px;
-            border-radius: 8px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.2);
-        }
-        
-        .contact-btn:hover {
-            background: linear-gradient(135deg, #c2410c, #9a3412);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(234, 88, 12, 0.3);
-        }
-
-        /* Mobile menu smooth slide */
-        #mobileMenu {
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        /* Hamburger and Cross icon transitions */
-        #hamburgerIcon {
-            transition: transform 0.3s ease, opacity 0.3s ease;
-        }
-        
-        #closeIcon {
-            transition: transform 0.3s ease, opacity 0.3s ease;
-            opacity: 0;
-            transform: rotate(-90deg) scale(0.8);
-            position: absolute;
-        }
-        
-        .hamburger-open #hamburgerIcon {
-            opacity: 0;
-            transform: rotate(90deg) scale(0.8);
-        }
-        
-        .hamburger-open #closeIcon {
-            opacity: 1;
-            transform: rotate(0deg) scale(1);
-        }
-    </style>
 </head>
 <body>
     <!-- Header -->
-    <header class="fixed inset-x-0 top-0 z-50 bg-gray-300 backdrop-blur-md shadow-sm mx-6 mt-6 rounded-2xl border border-gray-100">
-        <div class="px-6 py-4 flex items-center justify-between">
-            
+    <header class="fixed inset-x-0 top-0 z-50 bg-gray-300 backdrop-blur-md shadow-sm mx-2 mt-2 sm:mx-4 sm:mt-3 lg:mx-6 lg:mt-4 rounded-xl lg:rounded-2xl border border-gray-100">
+        <div class="px-3 py-2 sm:px-5 lg:px-6 lg:py-3 flex items-center justify-between gap-3">
+
             <!-- Logo -->
-            <a href="/home.html">
-                <img src="/assets/logo.png" alt="Logo" class="h-14 w-auto object-contain">
+            <a href="/home.html" class="shrink-0">
+                <img src="/assets/logo.png" alt="Logo" class="h-10 sm:h-12 xl:h-14 w-auto object-contain">
             </a>
 
             <!-- Desktop Menu -->
@@ -170,14 +78,14 @@
             </div>
 
             <!-- Mobile Hamburger/Close Button -->
-            <button id="mobileBtn" class="lg:hidden p-4 rounded-xl hover:bg-gray-200 transition-colors z-50 relative w-12 h-12 flex items-center justify-center">
+            <button id="mobileBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden p-2 rounded-xl hover:bg-gray-200 transition-colors z-50 relative w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center shrink-0">
                 <!-- Hamburger Icon -->
-                <svg id="hamburgerIcon" class="w-8 h-8 text-gray-700 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg id="hamburgerIcon" class="w-7 h-7 sm:w-8 sm:h-8 text-gray-700 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
-                
+
                 <!-- Close Icon (X) -->
-                <svg id="closeIcon" class="w-8 h-8 text-gray-700 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <svg id="closeIcon" class="w-7 h-7 sm:w-8 sm:h-8 text-gray-700 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                 </svg>
             </button>
@@ -186,59 +94,59 @@
 
     <!-- Mobile Overlay Menu -->
     <div id="mobileMenu" class="fixed inset-0 bg-white z-40 transform translate-x-full overflow-y-auto">
-        <div class="px-6 py-8 mt-20">
-            <!-- Close Button -->
-            <button id="closeBtn" class="absolute top-8 right-6 p-3 rounded-lg hover:bg-gray-100 transition">
+        <div>
+            <!-- Close Button (hidden via CSS - the hamburger above turns into an X) -->
+            <button id="closeBtn" type="button" aria-label="Close menu" class="absolute top-8 right-6 p-3 rounded-lg hover:bg-gray-100 transition">
                 <svg class="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
 
-            <ul class="space-y-8 mt-12">
-                <li><a href="/home.html" class="text-2xl font-medium text-gray-800 hover:text-orange-600 block">Home</a></li>
+            <ul class="space-y-6 sm:space-y-8">
+                <li><a href="/home.html" class="text-xl sm:text-2xl font-medium text-gray-800 hover:text-orange-600 block">Home</a></li>
 
                 <li>
-                    <button id="productsToggle" class="w-full text-left text-2xl font-medium text-gray-800 hover:text-orange-600 flex items-center justify-between">
+                    <button id="productsToggle" type="button" class="w-full text-left text-xl sm:text-2xl font-medium text-gray-800 hover:text-orange-600 flex items-center justify-between">
                         Products
                         <svg id="productsArrow" class="w-6 h-6 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </button>
 
-                    <div id="productsDropdown" class="mt-6 space-y-8 pl-6 hidden">
+                    <div id="productsDropdown" class="mt-5 space-y-6 pl-4 sm:pl-6 hidden">
                         <div>
-                            <div class="text-orange-500 font-bold text-sm uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <div class="text-orange-500 font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
                                 <i class="fas fa-car-side"></i> Suspension Testing
                             </div>
-                            <a href="/EMA/ema.html" class="block py-3 text-lg text-gray-700 hover:text-orange-500">EMA</a>
-                            <a href="/Shock-Dyno/shock-dyno.html" class="block py-3 text-lg text-gray-700 hover:text-orange-500">Shock Dyno</a>
-                            <a href="/Spring Rate Tester/spring.html" class="block py-3 text-lg text-gray-700 hover:text-orange-500">Spring Rate Tester</a>
-                            <a href="/Suspension-Tool/suspension.html" class="block py-3 text-lg text-gray-700 hover:text-orange-500">Suspension Tools</a>
-                            <a href="/Adapter/adapter.html" class="block py-3 text-lg text-gray-700 hover:text-orange-500">Adapters</a>
+                            <a href="/EMA/ema.html" class="block py-3 text-base sm:text-lg text-gray-700 hover:text-orange-500">EMA</a>
+                            <a href="/Shock-Dyno/shock-dyno.html" class="block py-3 text-base sm:text-lg text-gray-700 hover:text-orange-500">Shock Dyno</a>
+                            <a href="/Spring Rate Tester/spring.html" class="block py-3 text-base sm:text-lg text-gray-700 hover:text-orange-500">Spring Rate Tester</a>
+                            <a href="/Suspension-Tool/suspension.html" class="block py-3 text-base sm:text-lg text-gray-700 hover:text-orange-500">Suspension Tools</a>
+                            <a href="/Adapter/adapter.html" class="block py-3 text-base sm:text-lg text-gray-700 hover:text-orange-500">Adapters</a>
                         </div>
                         <div>
-                            <div class="text-orange-500 font-bold text-sm uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <div class="text-orange-500 font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
                                 <i class="fas fa-database"></i> Data Logger
                             </div>
-                            <a href="/Data-Aquisition/dataAquisition.html" class="block py-3 text-lg text-gray-700 hover:text-orange-500">Data Acquisition System</a>
+                            <a href="/Data-Aquisition/dataAquisition.html" class="block py-3 text-base sm:text-lg text-gray-700 hover:text-orange-500">Data Acquisition System</a>
                         </div>
                         <div>
-                            <div class="text-orange-500 font-bold text-sm uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <div class="text-orange-500 font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
                                 <i class="fas fa-microchip"></i> Sensors
                             </div>
-                            <a href="/accelerometer.html" class="block py-3 text-lg text-gray-700 hover:text-orange-500">Accelerometer</a>
-                            <a href="/Impact-Hammer/hammer.html" class="block py-3 text-lg text-gray-700 hover:text-orange-500">Impact Hammer</a>
-                            <a href="#" class="block py-3 text-lg text-gray-700 hover:text-orange-500">Pressure Sensor</a>
-                            <a href="/Weighing-Scales/scale.html" class="block py-3 text-lg text-gray-700 hover:text-orange-500">Weighing Scales</a>
-                            <a href="/Microphones/microphones.html" class="block py-3 text-lg text-gray-700 hover:text-orange-500">Microphones</a>
-                            <a href="/Acoustic-Camera/acoustic.html" class="block py-3 text-lg text-gray-700 hover:text-orange-500">Acoustic Camera</a>
-                            <a href="/Noise-Measurements/noise.html" class="block py-3 text-lg text-gray-700 hover:text-orange-500">Noise Measurements and Calibrators</a>
+                            <a href="/accelerometer.html" class="block py-3 text-base sm:text-lg text-gray-700 hover:text-orange-500">Accelerometer</a>
+                            <a href="/Impact-Hammer/hammer.html" class="block py-3 text-base sm:text-lg text-gray-700 hover:text-orange-500">Impact Hammer</a>
+                            <a href="#" class="block py-3 text-base sm:text-lg text-gray-700 hover:text-orange-500">Pressure Sensor</a>
+                            <a href="/Weighing-Scales/scale.html" class="block py-3 text-base sm:text-lg text-gray-700 hover:text-orange-500">Weighing Scales</a>
+                            <a href="/Microphones/microphones.html" class="block py-3 text-base sm:text-lg text-gray-700 hover:text-orange-500">Microphones</a>
+                            <a href="/Acoustic-Camera/acoustic.html" class="block py-3 text-base sm:text-lg text-gray-700 hover:text-orange-500">Acoustic Camera</a>
+                            <a href="/Noise-Measurements/noise.html" class="block py-3 text-base sm:text-lg text-gray-700 hover:text-orange-500">Noise Measurements and Calibrators</a>
                         </div>
                     </div>
                 </li>
 
-                <li><a href="/about.html" class="text-2xl font-medium text-gray-800 hover:text-orange-600 block">About</a></li>
-                <li><a href="/contact.html" class="text-2xl font-medium text-gray-800 hover:text-orange-600 block">Contact Us</a></li>
+                <li><a href="/about.html" class="text-xl sm:text-2xl font-medium text-gray-800 hover:text-orange-600 block">About</a></li>
+                <li><a href="/contact.html" class="text-xl sm:text-2xl font-medium text-gray-800 hover:text-orange-600 block">Contact Us</a></li>
             </ul>
         </div>
     </div>
@@ -248,7 +156,7 @@
         // Header functionality
         function initHeader() {
             console.log('Initializing header functionality...');
-            
+
             const mobileBtn = document.getElementById('mobileBtn');
             const closeBtn = document.getElementById('closeBtn');
             const mobileMenu = document.getElementById('mobileMenu');
@@ -270,13 +178,14 @@
                 } else {
                     mobileBtn.classList.remove('hamburger-open');
                 }
+                mobileBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             }
 
             // Prevent body scroll when menu is open
             function lockScroll() {
                 document.body.style.overflow = 'hidden';
             }
-            
+
             function unlockScroll() {
                 document.body.style.overflow = '';
             }
@@ -329,6 +238,21 @@
                     productsArrow.classList.toggle('rotate-180');
                 });
             }
+
+            // Close the menu with the Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileMenu.classList.contains('translate-x-0')) {
+                    closeMobileMenu();
+                }
+            });
+
+            // If the screen is resized to desktop while the menu is open, close it
+            // (otherwise page scrolling would stay locked)
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 1024 && mobileMenu.classList.contains('translate-x-0')) {
+                    closeMobileMenu();
+                }
+            });
 
             // Initialize hamburger icon state
             toggleHamburgerIcon(false);
